@@ -7,7 +7,7 @@ I assume you have the [M2E Eclipse plug-in for Maven](http://www.eclipse.org/m2e
 
 1. Clone from [GitHub](https://github.com/Rothamsted/ondex-knet-builder) to your local directory. From now on, `ondex-knet-builder` will refer to the directory where you put this clone.
 1. Eclipse -> File -> Import -> Existing Maven Projects -> <the directory you cloned>
-  1. In the last step there, we recommend to select all (ie, Maven main project and sub-modules), to put everything under a working set (there are many modules, better to keep things tidy), to resolve namespace projects (advanced options) and to use a 'name template' like 'knet::[artifactId]', to assign Eclipse names consistently and avoid clashes with other projects (e.g., other KNetMiner versions/copies)
+  1. In the last step there, we recommend to select all (ie, Maven main project and sub-modules), to put everything under a working set (there are many modules, better to keep things tidy), to resolve namespace projects (advanced options) and to use a 'name template' like 'knet::[artifactId]', to assign Eclipse names consistently and avoid clashes with other projects (e.g., other KNetMiner versions/copies). In the follow, we will assume you have used this name pattern, so we will make references like `knet::installer` (which corresponds to `<artifactId>installer</artifactId>`).
 
 
 
@@ -42,5 +42,52 @@ Basically, it's the same trick as above. Once you've built KNetBuilder, the comm
 TODO: I don't know how to run the integrator alone, outside of ONDEX. Once we know this, it's the same trick as above.
 
 
-## Starting ONDEX from Eclipse
+### Maven JUnit tests
+
+This is still based on the Java debugger protocol, the difference here is that Maven Surefire has its own parameters to enable the debugger: 
+
+```bash
+mvn test -Dtest='MyClass#myMethod' -Dmaven.surefire.debug
+```
+The the `-Dtest` parameter is standard Surefire syntax, it is able to understand that you want to run the tests in a single class, and a single method in this class (with the '#', if the method name is unique, the class name can be omitted, alternatively you can pass the [FQN](https://en.wikipedia.org/wiki/Fully_qualified_name) of the class). The debug parameter will start the debugger listener on the 5005 default port. Setting up Eclipse works as above.
+
+
+## Starting/Debugging ONDEX from Eclipse
+Eclipse has Run/Debug configurations for doing that. A configuration basically tells Eclipse which project you start from, which other dependencies you need to see during your debugging, how the JVM should be started (with the Java `main()` method, from a JUnit test, starting a web application under Tomcat, etc).
+
+So, in the case of ONDEX, go to the project `knet::ovtk2`, find and right-click on the class `net.sourceforge.ondex.ovtk2.Main` and then click 'Debug As...'. Here, give a significant title to the configuration (e.g., ONDEX), and, in the arguments section, set something like this as VM arguments:
+
+```bash
+-Xmx12G
+-Dondex.dir=/home/exuser/ondex-knet-builder/installer/target/ondex/data 
+-Dovtk.dir=/home/exuser/ondex-knet-builder/installer/target/ondex/config 
+-Dplugin.scan.lib=false
+```
+
+That is, tell ONDEX where the `data/` directory and `config/` directory are, set these as the directories available in the distribution we have mentioned in the previous paragraph.
+
+Moreover, in the classpath section, click on 'User Entries', click the 'Advanced', create a new library named eg, 'ONDEX Plugins', having all the jars in `ondex-knet-builder/installer/target/plugins/`. Save and click on the bottom button 'Debug'. Everything should run as usually.
+
+The problem with this method is that you're linking the Eclipse configuration to already-made `.jars`. If you change any of their code from Eclipse, changes are not reflected immediately in the `.jars`, since you have to rebuild and replace them for that. Alternatively, you can go back to the Debug Configuration window, go back to the classpath session, add the project (Maven module) you want to debug and place it before the plug-ins library you configured at the previous step. Also, remove the corresponding `.jar` from that library (just in case, Java should give priority to the project anyway).
+
+### Integrator
+Works the same way. Define a debug configuration starting from the project `knet::ondex-integrator` and the class `net.sourceforge.ondex.OndexLauncherAll`. You also need to set up the parameters:
+
+  * Program arguments:
+```bash
+--plugins
+/home/exuser/ondex-knet-builder/installer/target/plugins
+--data
+/home/exuser/ondex-knet-builder/installer/target/ondex/data
+```
+
+  * VM arguments: something like ```-Xmx12G``` (2/3 of your total RAM should be good)
+
+You shouldn't need options in the classpath section. The same reasoning we made above about plug-ins apply here. If you want to debug your own plug-in, add it as a project and remove the corrsponding `.jar` from `plugins/`
+
+
+### Debug a JUnit test
+
+Similarly to the above cases, right-click on the test class or test method and issue Debug As -> JUnit Test. Possibly adjust configuration parameters as explained above.
+
 
