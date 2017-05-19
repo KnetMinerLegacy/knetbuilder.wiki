@@ -9,8 +9,12 @@ I assume you have the [M2E Eclipse plug-in for Maven](http://www.eclipse.org/m2e
 1. Eclipse -> File -> Import -> Existing Maven Projects -> <the directory you cloned>
   1. In the last step there, we recommend to select all (ie, Maven main project and sub-modules), to put everything under a working set (there are many modules, better to keep things tidy), to resolve namespace projects (advanced options) and to use a 'name template' like 'knet::[artifactId]', to assign Eclipse names consistently and avoid clashes with other projects (e.g., other KNetMiner versions/copies)
 
+
+
 ## Debugging command line executions
+
 ### ONDEX
+
 1. Build ONDEX from the command line. The cleanest way to do so is to `cd` to the root folder corresponding to the repository cloned above (e.g. `$HOME/ondex-knet-builder`) and issue `mvn clean install`.
   1. A quicker way is: `cd` into `installer` and run `mvn clean install` from there. However, this will pick dependencies from your [local Maven repository](https://maven.apache.org/settings.html) and, if not found there, from our [ONDEX repositories](http://ondex.rothamsted.ac.uk/nexus) and other external repositories.
 1. Once you have ONDEX built, `cd ondex-knet-builder/installer/target` and unzip the `.zip` that you should have in this directory.
@@ -24,14 +28,19 @@ and then run `./runme.sh`. You will see that the JVM stops, it has started a deb
 1. In Eclipse select Run -> Debug Configurations... -> Java Remote Application. Create a new item like 'ONDEX Remote', set `knet::launcher` as project, set the 5005 connection port. In the source section of this panel, add any projects that you need to debug and for which you need that this configuration is able to see the source code (e.g., if you're debugging a plug-in, add that plug-in there). This is not used to manage dependencies (tha is already being done by the JVM you launched at the previous step), but it's used by Eclipse to show you source files when the debugger tells it things like 'I'm stopped at this point'.
 1. Click on Run. You should see things moving on on the shell window. If you select the 'Debug Perspective' in Eclipse, you should see processes and threads that Eclipse sees running. You can stop them, single-step, set breakpoints etc, as usually.
 
+
 ### Debug from another host/server.
+
 The approach above is very general. You can repeat the described steps with any Java application, you can run any kind of application, including, for instance, a Tomcat Server, and you can even run an application from computer different than your work station (where Eclipse usually is). Because often you access external hosts/servers via ssh, the only additional step for such a scenario is that you initiate your ssh connection from your personal computer with a [port forwarding](https://help.ubuntu.com/community/SSH/OpenSSH/PortForwarding) option like: `-L 5005:localhost:5005`.
 
 ### ONDEX Workflow
+
 Basically, it's the same trick as above. Once you've built KNetBuilder, the command-line workflow is available in `ondex-knet-builder/ondex-mini/target/*.zip`, the `.zip` is unflattened to `ondex-mini/`.
 
 ### ONDEX Integrator
+
 TODO: I don't know how to run the integrator alone, outside of ONDEX. Once we know this, it's the same trick as above.
+
 
 ## Starting ONDEX from Eclipse
 
