@@ -11,7 +11,7 @@ I assume you have the [M2E Eclipse plug-in for Maven](http://www.eclipse.org/m2e
 
 
 
-## Debugging command line executions
+## Debugging command line executions
 
 ### ONDEX
 
