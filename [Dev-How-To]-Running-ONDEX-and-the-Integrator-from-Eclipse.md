@@ -24,3 +24,14 @@ and then run `./runme.sh`. You will see that the JVM stops, it has started a deb
 1. In Eclipse select Run -> Debug Configurations... -> Java Remote Application. Create a new item like 'ONDEX Remote', set `knet::launcher` as project, set the 5005 connection port. In the source section of this panel, add any projects that you need to debug and for which you need that this configuration is able to see the source code (e.g., if you're debugging a plug-in, add that plug-in there). This is not used to manage dependencies (tha is already being done by the JVM you launched at the previous step), but it's used by Eclipse to show you source files when the debugger tells it things like 'I'm stopped at this point'.
 1. Click on Run. You should see things moving on on the shell window. If you select the 'Debug Perspective' in Eclipse, you should see processes and threads that Eclipse sees running. You can stop them, single-step, set breakpoints etc, as usually.
 
+### Debug from another host/server.
+The approach above is very general. You can repeat the described steps with any Java application, you can run any kind of application, including, for instance, a Tomcat Server, and you can even run an application from computer different than your work station (where Eclipse usually is). Because often you access external hosts/servers via ssh, the only additional step for such a scenario is that you initiate your ssh connection from your personal computer with a [port forwarding](https://help.ubuntu.com/community/SSH/OpenSSH/PortForwarding) option like: `-L 5005:localhost:5005`.
+
+### ONDEX Workflow
+Basically, it's the same trick as above. Once you've built KNetBuilder, the command-line workflow is available in `ondex-knet-builder/ondex-mini/target/*.zip`, the `.zip` is unflattened to `ondex-mini/`.
+
+### ONDEX Integrator
+TODO: I don't know how to run the integrator alone, outside of ONDEX. Once we know this, it's the same trick as above.
+
+## Starting ONDEX from Eclipse
+
