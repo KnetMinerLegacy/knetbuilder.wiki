@@ -35,7 +35,7 @@ and then issue `./runme.sh` again. You will see that the JVM stops, it has start
 
 The approach above is very general. You can repeat the described steps with any Java application (and pretty much any IDE), including, for instance, a Tomcat Server. You can even run an application from a computer different than your workstation (where Eclipse usually is). Because often you access external hosts/servers via ssh, the only additional step for such a scenario is that you initiate your ssh connection from your personal computer with a [port forwarding](https://help.ubuntu.com/community/SSH/OpenSSH/PortForwarding) option like: `-L 5005:localhost:5005`.
 
-### ONDEX Workflow
+### ONDEX Workflow
 
 Basically, it's the same trick as above. Once you've built KNetBuilder, the command-line workflow is available in `ondex-knet-builder/ondex-mini/target/*.zip`, the `.zip` is unflattened to `ondex-mini/`.
 
@@ -90,6 +90,6 @@ Works the same way. Define a debug configuration starting from the project `knet
 You shouldn't need options in the classpath section. The same reasoning we made above about plug-ins applies here. If you want to debug your own plug-in, add it to the classpath as a project and remove the corresponding `.jar` from `plugins/`
 
 
-### Debug a JUnit test
+### Debug a JUnit test
 
 Similarly to the above cases, right-click on the test class or test method and issue Debug As -> JUnit Test. A new debug configuratin will be created, possibly adjust its parameters as explained above.
