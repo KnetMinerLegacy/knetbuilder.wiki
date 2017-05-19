@@ -71,6 +71,8 @@ That is, tell ONDEX where the `data/` directory and `config/` directory are, set
 
 Moreover, in the classpath section, click on 'User Entries', click the 'Advanced', create a new library named eg, 'ONDEX Plugins', having all the jars in `ondex-knet-builder/installer/target/plugins/` as content. Save and click on the bottom button 'Debug'. Everything should run as usually.
 
+As for the memory parameter above (`-Xmx12G`), give ONDEX as much as memory as possible, 2/3 of your total RAM should be enough.
+
 The problem with this method is that you're linking the Eclipse configuration to already-made `.jars`. If you change any of their code from Eclipse, changes are not reflected immediately in the `.jars`, you have to first rebuild and replace them for that. Alternatively, you can go back to the Debug Configuration window, go back to the classpath session, add the project (Maven module) you want to debug and place it before the plug-ins library you configured at the previous step. Also, remove the corresponding `.jar` from that library (just in case, Java should give priority to the project anyway).
 
 ### Integrator
@@ -85,7 +87,7 @@ Works the same way. Define a debug configuration starting from the project `knet
 ```
 (have a look to the main's class for a list of the parameters accepted by the Integrator).
 
-  * VM arguments: something like ```-Xmx12G``` (2/3 of your total RAM should be good)
+  * VM arguments: something like ```-Xmx12G``` (as above)
 
 You shouldn't need options in the classpath section. The same reasoning we made above about plug-ins applies here. If you want to debug your own plug-in, add it to the classpath as a project and remove the corresponding `.jar` from `plugins/`
 
