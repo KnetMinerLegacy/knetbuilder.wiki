@@ -94,4 +94,9 @@ You shouldn't need options in the classpath section. The same reasoning we made 
 
 ### Debug a JUnit test
 
-Similarly to the above cases, right-click on the test class or test method and issue Debug As -> JUnit Test. A new debug configuratin will be created, possibly adjust its parameters as explained above.
+Similarly to the above cases, right-click on the test class or test method and issue Debug As -> JUnit Test. A new debug configuration will be created, possibly adjust its parameters as explained above.
+
+
+### Note: To run Ondex Integrator via Netbeans IDE:
+ * In Netbeans, under `Ondex + Integrator/Workflow tool` module -> `Run` -> `VM Options`, set: `-Xmx6G -Dondex.dir="D:\Program Files (x86)\Ondex\data"`  (same as in the past, but could also use ondex.dir in installer/target/)
+ * under `Ondex + Integrator/Workflow tool` module -> `Run` -> `Arguments`, add: `--plugins "D:\GitHub_repos\ondex-knet-builder\installer\target\plugins"` (to use plugins built at runtime within repo)
