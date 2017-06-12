@@ -5,6 +5,7 @@ A genome-scale knowledge network (GSKN) is a requirement for KnetMiner. GSKNs ca
  - Linux server with 16GB RAM or more depending on the size of network
  - JAVA 8
  - Ondex-KnetBuilder [download](https://github.com/Rothamsted/ondex-knet-builder)
+ - Ondex-Full
 
 ## Data Requirements
  - Zea Mays GFF3 and peptite FASTA [download](http://knetminer.rothamsted.ac.uk/Zea_mays/html/release.html)
@@ -49,7 +50,7 @@ We will start with the gene and protein network since that is the most basic one
 
 ### Gene-Protein
 
-We'll store the gff3 file and the peptides fasta file in `organisms/Maize/Gene-Protein`. Unzip these files if they are zipped. ??Important: Remove all lines of the gff3-file that are not of type "gene", i.e., remove "repeat_region", "CDS", "exon" etc.?? We now need to create a basic workflow that instructs Onde-KnetBuilder to parse these two files and export into an Ondex Exchange Language (OXL). Here is how the workflow will look like:
+We'll store the gff3 file and the peptides fasta file in `organisms/Maize/Gene-Protein`. Unzip these files if they are zipped. ??Important: Remove all lines of the gff3-file that are not of type "gene", i.e., remove "repeat_region", "CDS", "exon" etc.?? We now need to create a basic workflow that instructs Ondex-KnetBuilder to parse these two files and export into the Ondex Exchange Language (OXL). Here is how the workflow will look like:
 
 ```XML
 <?xml version="1.0" encoding="UTF-8"?>
@@ -78,20 +79,20 @@ We'll store the gff3 file and the peptides fasta file in `organisms/Maize/Gene-P
       <Arg name="graphId">default</Arg>
     </Export>
     <Export name="graphinfo">
-      <Arg name="ExportFile">knetminer-data/organisms/Maize/Gene-Protein/Gene-Protein.xml</Arg>
+      <Arg name="ExportFile">knetminer-data/organisms/Maize/Gene-Protein/Gene-Protein-Stats.xml</Arg>
       <Arg name="graphId">default</Arg>
     </Export>
   </Workflow>
 </Ondex>
 ```
 
-In "FASTA and GFF3", set the GFF3 File and the Fasta File to what you've just downloaded and extracted for _Zea Mays_. In TaxId, set the taxonomy ID to the one your organism has - in this case, 4577. "Accession" and "DataSource" are two fields that help to link the data and track the provenance. In our case, we set both these parameters to "ENSEMBL".
+In the "fastagff" parser, set the GFF3 File and the Fasta File to what you've just downloaded and extracted for _Zea Mays_. In TaxId, set the taxonomy ID to the one your organism has - in this case, 4577. "Accession" and "DataSource" are two fields that help to link the data and track the provenance. In our case, we set both these parameters to "ENSEMBL".
 
-As you can see, the steps and plugins are the same. You can either run these steps in Ondex' Integrator by clicking "File -> Open" and opening the xml, or by using ondex-mini:
+Save the workflow to a file (e.g. my_workflow.xml) and run the Ondex-KnetBuilder CLI:
 
-    bash ondex-mini/runme.sh tlnetminer/organisms/BrassicaOleracea/Gene_Protein/Gene_Protein.xml
+  bash runme.sh knetminer-data/organisms/Maize/Gene-Protein/my_workflow.xml
 
-This will give you the same results. Once you have finished loading the gff3 file, test the resulting graph in Ondex whether everything was loaded correctly - are the genes and proteins connected via a relation? Are the names and labels correct?
+This should create the file Gene-Oritein.oxl that you can open and explore in Ondex GUI. Are the gene and protein numbers same as in the gff and fasta file? Are the gene and protein concepts connected via a relation? Are the names and labels correct?
 
 It should look like this:
 
@@ -118,7 +119,7 @@ And the XML report should have something like:
       </relationTypes>
 ```
 
-With malformed gff3 files you may have 0 enc(odes) relations. I've had that happen with a gff3 file where the 'Alias' field had the same name as the peptides in the proteins fasta, not the first ID field.
+If you can not see relations between genes and proteins then the parser was not able to establish the link automatically and you need to provide the gene-protein mapping as an additional parameter "Mapping File". 
 
 If everything looks OK, congratulations, you have your beginner's network of genes connected to the proteins they encode.
 
@@ -449,3 +450,5 @@ In GUI
 
 In this case, we'll use the Ondex plugin "FASTA and GFF3". Start Ondex using `bash ondex/runme.sh`, click on "Start a new graph", click on "Tools", and then "Integrator". As the plugin is currently "experimental" you cannot automatically see it - therefore, click on "Configure" in the Integrator window and remove the tick at "Show stable plugins only". Under "Parser", you should see three groups now: "Discontinued", "Stable" and "Experimental". Click on "Experimental" and double-click on "FASTA and GFF3". On the right side, you should now see two "steps": "New memory graph" and "FASTA and GFF3". This is the way workflows are handled, you can string as many steps together as you'd like.
 Lastly in the Integrator Tool, open "Export" (first element in the list of plugins), open "Stable", and click "OXL Export". Set the "Export File" to something like `organisms/BrassicaOleracea/Gene_Protein/Gene_Protein.oxl`.
+
+As you can see, the steps and plugins are the same. You can either run these steps in Ondex' Integrator by clicking "File -> Open" and opening the xml:
