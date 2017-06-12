@@ -144,25 +144,66 @@ We'll use the Ondex TAB parser to load this data. We open the previous workflow 
       <Arg name="GraphName">default</Arg>
       <Arg name="graphId">default</Arg>
     </Graph>
-	
-	<Parser name="tabParser2">
+    <Parser name="tabParser2">
       <Arg name="InputFile">knetminer-data/organisms/Maize/Protein-Domain/mart_export.txt</Arg>
       <Arg name="configFile">knetminer-data/organisms/Maize/Protein-Domain/config.xml</Arg>
       <Arg name="graphId">default</Arg>
     </Parser>
-	
-	<Export name="oxl">
+    <Export name="oxl">
       <Arg name="pretty">true</Arg>
       <Arg name="ExportIsolatedConcepts">true</Arg>
       <Arg name="GZip">true</Arg>
       <Arg name="ExportFile">knetminer-data/organisms/Maize/Protein-Domain/Protein-Domain.oxl</Arg>
       <Arg name="graphId">default</Arg>
     </Export>
-	
-	</Workflow>
+  </Workflow>
 </Ondex>
 ```
 
+The `tabParser2` is a generic tabular parser that can be easily configured. Here the 
+
+```xml
+<?xml version = "1.0" encoding = "UTF-8" ?>
+<parser 
+	xmlns = "http://www.ondex.org/xml/schema/tab_parser"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+
+	<delimiter>\t</delimiter>
+	<quote>"</quote>
+	<encoding>UTF-8</encoding>
+	<start-line>1</start-line>
+	
+	<concept id = "prot">
+		<class>Protein</class>
+		<data-source>ENSEMBL</data-source>
+		<accession data-source="ENSEMBL">
+		       <column index='0' />
+		</accession>
+	</concept>
+
+	<concept id = "protDomain">
+		<class>ProtDomain</class>
+		<data-source>ENSEMBL</data-source>
+		<name preferred="true">
+		        <column index='3' />
+		</name>
+		<name>
+			<column index='1' />
+		</name>
+		<accession data-source="IPRO">
+			<column index='2' />
+		</accession>
+		<attribute name="Description" type="TEXT"> 
+			<column index='4' />
+		</attribute>
+	</concept>
+
+	<relation source-ref="prot" target-ref="protDomain">
+		<type>has_domain</type>
+	</relation>
+
+</parser>
+```
 
 ## Connecting the sub-networks into one big network
 
