@@ -1,20 +1,19 @@
-This document will guide you through connecting a relatively complete knowledge network to load into the server of KnetMiner.
+A genome-scale knowledge network (GSKN) can be created using either the Ondex-KnetBuilder graphical user interface (GUI) or command line interface (CLI). This guide will use the CLI version and give an overview of the main steps involved in building a GSKN as input into KnetMiner. 
 
-## Required knowledge
 
-How to use a shell, how to download entire folders from the WWW, how to create folders, how to run scripts
+## Requirements
+ - Linux server with 16GB RAM or more depending on the size of network
+ - JAVA 8
+ - [Ondex-KnetBuilder](https://github.com/Rothamsted/ondex-knet-builder)
 
-## Software needed
-
-We only need Ondex which you can download for free [here](http://www.ondex.org/verify.php). For larger networks, it is advisable to use ondex-mini on a server with > 15 GB of RAM (link will be added later)
 
 ## Data needed
 
-In this case, we'll work with _Brassica oleracea_ ([see Ensembl](http://plants.ensembl.org/Brassica_oleracea/Info/Index)) which we'll then link to the already created _Arabidopsis thaliana_ network. The taxonomy ID is 109376, you will need to enter that one into the config.xml in KnetMiner's server. Download the peptides and the gene gff3 from [here](ftp://ftp.ensemblgenomes.org/pub/plants/release-26/fasta/brassica_oleracea/pep/) and [here](ftp://ftp.ensemblgenomes.org/pub/plants/release-26/gff3/brassica_oleracea/), this will be our simplest network, the one linking genes to their respective proteins.
+In this case, we'll work with _Brassica oleracea_ ([see Ensembl](http://plants.ensembl.org/Brassica_oleracea/Info/Index)) which we'll then link to the already created _Arabidopsis thaliana_ network. The taxonomy ID is 109376. Download the peptides and the gene gff3 from [here](ftp://ftp.ensemblgenomes.org/pub/plants/release-26/fasta/brassica_oleracea/pep/) and [here](ftp://ftp.ensemblgenomes.org/pub/plants/release-26/gff3/brassica_oleracea/), this will be our simplest network, the one linking genes to their respective proteins.
 
 ## Folder structure
 
-Since we will create a few smaller "sub"-networks it is useful to create folders for each subnetwork. "Officially" each organism's project is structured like this (you can see it "in action" [here](https://ondex.rothamsted.ac.uk/QTLNetMiner/releasenotes/))
+Since we will create a few smaller "sub"-networks it is useful to create folders for each subnetwork. "Officially" each organism's project is structured like this:
 
 ```
 knetminer
@@ -24,25 +23,24 @@ knetminer
 |   |-- BioMart (this folder contains all homology information from BioMart)
 |   x-- Decypher (this folder contains all homology information from manual BLAST or Decypher runs)
 |
-|-- ontologies (this folder contains all information from GeneOntology, i.e., `ec2go.txt, gene_ontology.1_2.obo, interpro2go.txt, pfam2go.txt` which you can download [here](http://geneontology.org/page/downloads)
+|-- ontologies (this folder contains all information from Gene Ontology, i.e., `ec2go.txt, gene_ontology.1_2.obo, interpro2go.txt, pfam2go.txt` which you can download [here](http://geneontology.org/page/downloads)
 | 
 |-- organisms (this folder contains all organism-specific information, we will store most work here)
 |   |
 |   |-- Brassicaoleracea (this is our newly created folder in which we'll work)
-|   |   |-- Gene_Protein (this will contain the gene to protein network)
-|   |   x-- Protein_Domain (this will contain any protein domain information we can gather)
+|   |   |-- Gene-Protein (this will contain the gene to protein network)
+|   |   x-- Protein-Domain (this will contain any protein domain information we can gather)
 |   |       |-- Protein_InterPro (all protein domains from InterPro we can find)
 |   |       x-- Protein_PFam  (all protein domains from PFam)
+|   |   |-- pubmed (this folder contains all species-specific publications from MEDLINE/PubMed) 
 |   |
 |   x-- Wheat (etc.)
 |
-|-- pubmed (this folder contains all MEDLINE/PubMed entries for Arabidopsis, download from https://ondex.rothamsted.ac.uk/QTLNetMiner/releasenotes/pubmed/ )
+|-- references (this folder contains reviewed proteomes from UniProtKB and a yeast knowledge network)
 |
-|-- references (this folder contains all completed knowledge graphs, at the time of this writing, it's A. thaliana and UniProtKB, you can download all data from https://ondex.rothamsted.ac.uk/QTLNetMiner/releasenotes/references/ )
-|
-x-- xnets (this folder contains the final workflows which will pull all of the above folders together)
-    |-- brassnet (this folder will contain the final workflow to pull all Brassica oleracea data together)
-    x-- wheatnet (etc.)
+x-- knets (contains final workflows and GSKNs for KnetMiner)
+    |-- Brassica (this folder contains the final workflow and GSKN for Brassica oleracea)
+    x-- Wheat (etc.)
 ```
 
 For the rest of this document we'll go through each of these folders.
@@ -55,9 +53,9 @@ We will start with the gene and protein network since that is the most basic one
 
 We are now in `organisms/BrassicaOleracea/Gene_Protein`. Here we'll store the gff3 file and the peptides fasta file of _Brassica oleracea_ from [here](ftp://ftp.ensemblgenomes.org/pub/plants/release-26/fasta/brassica_oleracea/pep/) and [here](ftp://ftp.ensemblgenomes.org/pub/plants/release-26/gff3/brassica_oleracea/). Gunzip these files (optional, this example does not use zipped files). Important: Remove all lines of the gff3-file that are not of type "gene", i.e., remove "repeat_region", "CDS", "exon" etc.
 
-In Ondex, you can create a knowledge network in three ways: Using the point-and-click interface and the Integrator tool, using an XML file, and using the Ondex console. The point-and-click interface is the easiest to use, but you run into problems with larger datasets that you need to analyse on remote servers. The XML file is a bit more complicated to write, but as long as you keep the Ondex Integrator tool open you should be fine. The Ondex console is best kept for those tasks where there is no Ondex plugin yet, or for simple tab-delimited formats where a plugin would be a bit overkill.
 
-In this case, we'll use a (currently experimental) plugin called "FASTA and GFF3". Start Ondex using `bash ondex/runme.sh`, click on "Start a new graph", click on "Tools", and then "Integrator". As the plugin is currently "experimental" you cannot automatically see it - therefore, click on "Configure" in the Integrator window and remove the tick at "Show stable plugins only". Under "Parser", you should see three groups now: "Discontinued", "Stable" and "Experimental". Click on "Experimental" and double-click on "FASTA and GFF3". On the right side, you should now see two "steps": "New memory graph" and "FASTA and GFF3". This is the way workflows are handled, you can string as many steps together as you'd like.
+
+In this case, we'll use the Ondex plugin "FASTA and GFF3". Start Ondex using `bash ondex/runme.sh`, click on "Start a new graph", click on "Tools", and then "Integrator". As the plugin is currently "experimental" you cannot automatically see it - therefore, click on "Configure" in the Integrator window and remove the tick at "Show stable plugins only". Under "Parser", you should see three groups now: "Discontinued", "Stable" and "Experimental". Click on "Experimental" and double-click on "FASTA and GFF3". On the right side, you should now see two "steps": "New memory graph" and "FASTA and GFF3". This is the way workflows are handled, you can string as many steps together as you'd like.
 
 In "FASTA and GFF3", set the GFF3 File and the Fasta File to what you've just downloaded and extracted for _B. oleracea_. In TaxId, set the taxonomy ID to the one your organism has - in this case, 109376. "Accession" and "DataSource" are two fields that describe where you can find more information on these genes.
 
