@@ -43,27 +43,13 @@ knetminer
 
 For the rest of this document we'll go through each of these folders.
 
-### Organisms
+## Organisms
 
 We will start with the gene and protein network since that is the most basic one we will build the entire network on.
 
 ### Gene-Protein
 
-We are now in `organisms/BrassicaOleracea/Gene_Protein`. Here we'll store the gff3 file and the peptides fasta file of _Brassica oleracea_ from [here](ftp://ftp.ensemblgenomes.org/pub/plants/release-26/fasta/brassica_oleracea/pep/) and [here](ftp://ftp.ensemblgenomes.org/pub/plants/release-26/gff3/brassica_oleracea/). Gunzip these files (optional, this example does not use zipped files). Important: Remove all lines of the gff3-file that are not of type "gene", i.e., remove "repeat_region", "CDS", "exon" etc.
-
-
-
-In this case, we'll use the Ondex plugin "FASTA and GFF3". Start Ondex using `bash ondex/runme.sh`, click on "Start a new graph", click on "Tools", and then "Integrator". As the plugin is currently "experimental" you cannot automatically see it - therefore, click on "Configure" in the Integrator window and remove the tick at "Show stable plugins only". Under "Parser", you should see three groups now: "Discontinued", "Stable" and "Experimental". Click on "Experimental" and double-click on "FASTA and GFF3". On the right side, you should now see two "steps": "New memory graph" and "FASTA and GFF3". This is the way workflows are handled, you can string as many steps together as you'd like.
-
-In "FASTA and GFF3", set the GFF3 File and the Fasta File to what you've just downloaded and extracted for _B. oleracea_. In TaxId, set the taxonomy ID to the one your organism has - in this case, 109376. "Accession" and "DataSource" are two fields that describe where you can find more information on these genes.
-
-Whatever you enter in "Accession" will be used as a link in the final graph to an external database - for example, if you enter "TAIR", then all genes and protein IDs will have a link to the TAIR database. In Ondex there is a file storing all possible external links (to which you can add your own databases, just restart Ondex afterwards), see `ondex/data/importdata/htmlaccessionlink/mappings.txt`.
-
-"DataSource" describes where you downloaded the data from.
-
-Lastly in the Integrator Tool, open "Export" (first element in the list of plugins), open "Stable", and click "OXL Export". Set the "Export File" to something like `organisms/BrassicaOleracea/Gene_Protein/Gene_Protein.oxl`.
-
-ALTERNATIVE: You can do the same thing using an XML file (which is better for reproducing results), here is an example file to load gff3 and fasta file:
+We'll store the gff3 file and the peptides fasta file in `organisms/Maize/Gene-Protein`. Unzip these files if they are zipped. ??Important: Remove all lines of the gff3-file that are not of type "gene", i.e., remove "repeat_region", "CDS", "exon" etc.?? We now need to create a basic workflow that instructs Onde-KnetBuilder to parse these two files and export into an Ondex Exchange Language (OXL). Here is how the workflow will look like:
 
 ```XML
 <?xml version="1.0" encoding="UTF-8"?>
@@ -74,29 +60,32 @@ ALTERNATIVE: You can do the same thing using an XML file (which is better for re
       <Arg name="graphId">default</Arg>
     </Graph>
     <Parser name="fastagff">
-      <Arg name="GFF3 File">qtlnetminer/organisms/BrassicaOleracea/Gene-Protein/Brassica_oleracea.v2.1.26.gene.gff3</Arg>
-      <Arg name="Fasta File">qtlnetminer/organisms/BrassicaOleracea/Gene-Protein/Brassica_oleracea.v2.1.26.pep.all.fa</Arg>
-      <Arg name="TaxId">109376</Arg>
-      <Arg name="Accession">ENSEMBL_PLANTS</Arg>
-      <Arg name="DataSource">Bolbase</Arg>
-      <Arg name="Column of the genes">1</Arg>
-      <Arg name="Column of the proteins">3</Arg>
+      <Arg name="GFF3 File">knetminer-data/organisms/Maize/Gene-Protein/genes.gff3</Arg>
+      <Arg name="Fasta File">knetminer-data/organisms/Maize/Gene-Protein/pep.all.fa</Arg>
+      <Arg name="Mapping File">knetminer-data/organisms/Maize/Gene-Protein/mart_export.txt</Arg>
+      <Arg name="TaxId">4577</Arg>
+      <Arg name="Accession">ENSEMBL</Arg>
+      <Arg name="DataSource">ENSEMBL</Arg>
+      <Arg name="Column of the genes">0</Arg>
+      <Arg name="Column of the proteins">1</Arg>
       <Arg name="graphId">default</Arg>
     </Parser>
     <Export name="oxl">
       <Arg name="pretty">true</Arg>
       <Arg name="ExportIsolatedConcepts">true</Arg>
       <Arg name="GZip">true</Arg>
-      <Arg name="ExportFile">qtlnetminer/organisms/BrassicaOleracea/Gene_Protein/Gene_Protein.oxl</Arg>
+      <Arg name="ExportFile">knetminer-data/organisms/Maize/Gene-Protein/Gene-Protein.oxl</Arg>
       <Arg name="graphId">default</Arg>
     </Export>
     <Export name="graphinfo">
-      <Arg name="ExportFile">qtlnetminer/organisms/BrassicaOleracea/Gene_Protein/Gene_Protein2.xml</Arg>
+      <Arg name="ExportFile">knetminer-data/organisms/Maize/Gene-Protein/Gene-Protein.xml</Arg>
       <Arg name="graphId">default</Arg>
     </Export>
   </Workflow>
 </Ondex>
 ```
+
+In "FASTA and GFF3", set the GFF3 File and the Fasta File to what you've just downloaded and extracted for _Zea Mays_. In TaxId, set the taxonomy ID to the one your organism has - in this case, 4577. "Accession" and "DataSource" are two fields that help to link the data and track the provenance. In our case, we set both these parameters to "ENSEMBL".
 
 As you can see, the steps and plugins are the same. You can either run these steps in Ondex' Integrator by clicking "File -> Open" and opening the xml, or by using ondex-mini:
 
@@ -455,3 +444,8 @@ It would not be wise to run this XML file on a laptop, it's best to use ondex-mi
 ```
 
 The final OXL (in this case named `qtlnetminer/xnets/brassnet/BrassOleNet_2015.oxl`) will be used in the KnetMiner server.
+
+In GUI
+
+In this case, we'll use the Ondex plugin "FASTA and GFF3". Start Ondex using `bash ondex/runme.sh`, click on "Start a new graph", click on "Tools", and then "Integrator". As the plugin is currently "experimental" you cannot automatically see it - therefore, click on "Configure" in the Integrator window and remove the tick at "Show stable plugins only". Under "Parser", you should see three groups now: "Discontinued", "Stable" and "Experimental". Click on "Experimental" and double-click on "FASTA and GFF3". On the right side, you should now see two "steps": "New memory graph" and "FASTA and GFF3". This is the way workflows are handled, you can string as many steps together as you'd like.
+Lastly in the Integrator Tool, open "Export" (first element in the list of plugins), open "Stable", and click "OXL Export". Set the "Export File" to something like `organisms/BrassicaOleracea/Gene_Protein/Gene_Protein.oxl`.
