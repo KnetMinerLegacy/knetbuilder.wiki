@@ -136,7 +136,7 @@ You can (optionally) remove lines without InterPro domains using
 
 We'll use the Ondex TAB parser to load this data. We open the previous workflow and add a new data parsing step. The language used in the console is similar to Javascript, here is the code to create a graph out of the InterPro data:
 
-'''xml
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <Ondex version="3.0">
   <Workflow>
@@ -161,7 +161,7 @@ We'll use the Ondex TAB parser to load this data. We open the previous workflow 
 	
 	</Workflow>
 </Ondex>
-'''
+```
 
 
 ## Connecting the sub-networks into one big network
