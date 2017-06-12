@@ -136,13 +136,14 @@ You can (optionally) remove lines without InterPro domains using
 
 The TAB file looks like this
 
-```tab
-Protein stable ID	Pfam ID	Interpro ID	Interpro Short Description	Interpro Description
-GRMZM5G836994_P01	PF01348	IPR002866	Maturase_MatK	Maturase MatK
-GRMZM5G836994_P01	PF01348	IPR024937	Domain_X	Domain X
-GRMZM5G836994_P01	PF01348	IPR024942	Maturase_MatK_N	Maturase MatK, N-terminal domain
-```
-We'll use the Ondex TAB parser to load this data. We open the previous workflow and add a new data parsing step. The language used in the console is similar to Javascript, here is the code to create a graph out of the InterPro data:
+| Protein stable ID | Pfam ID | Interpro ID | Interpro Short Description | Interpro Description |
+|--- | --- | --- | --- | --- |
+|GRMZM5G836994_P01 |PF01348| IPR002866| Maturase_MatK |Maturase MatK |
+|GRMZM5G836994_P01 |PF01348| IPR024937| Domain_X | Domain X |
+|Zm00001d024998_P093 |PF02785|IPR000022|Carboxyl_trans| Carboxyl transferase|
+
+
+We are going to transform the data into a new network using following workflow: 
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -168,7 +169,8 @@ We'll use the Ondex TAB parser to load this data. We open the previous workflow 
 </Ondex>
 ```
 
-The `tabParser2` is a generic tabular parser that can be easily configured. Here the 
+
+The `tabParser2` is a generic tabular parser that can be easily configured with `configFile`:
 
 ```xml
 <?xml version = "1.0" encoding = "UTF-8" ?>
@@ -215,7 +217,7 @@ The `tabParser2` is a generic tabular parser that can be easily configured. Here
 
 ## Connecting the sub-networks into one big network
 
-At this stage, we have at least three networks - one linking genes to proteins, one linking proteins to PFam domains and one linking _B. oleracea_ proteins to InterPro domains. For ease of working we'll merge these three networks into one using XML:
+At this stage, we have at least two networks - one linking genes to proteins and one linking proteins to domains. For ease of working we'll merge these three networks into one using XML:
 
 ```XML
 <?xml version="1.0" encoding="UTF-8"?>
@@ -266,7 +268,7 @@ At this stage, we have at least three networks - one linking genes to proteins, 
   </Workflow>
 </Ondex>
 ```
-This will compare the names of all concepts/nodes in the network and merge them if they are identical. After running this XML either using Ondex-mini or Ondex, you have one network showing the PFam and InterPro domains for all proteins encoded by their respective genes.
+This will compare the accessions of all concepts/nodes in the network and merge them if they are identical. After running this XML either using Ondex-mini or Ondex, you have one single network linking genes, proteins and domains.
 
 The Brassicaoleracea_Report.xml is XML without any linebreaks, here's a piece of Python to pretty-print the XML:
 
@@ -309,17 +311,9 @@ http://plants.ensembl.org/biomart/martview?VIRTUALSCHEMANAME=plants_mart_26&ATTR
 Clicking on that URL should re-generate your table, useful for the future. **IMPORTANT**: as you can see, this URL uses the database "plants_mart_26". When BioMart updates its databases, the old versions seem to get deleted. So if you try to access this table in the feature and get an error, check which database version they've updated to (30? 33?) and replace the number in plants_mart_26 by the appropriate number. The link should then work again (of course, you will get slightly different results since the database has changed).
 
 Let's load that table into Ondex. 
-Here's the code to create a graph out of it:
+Here's the TAB configuration to create a graph out of it:
 
-```Javascript
-p = new PathParser(getActiveGraph(), new DelimitedFileReader("qtlnetminer/homology/BioMart/Boleracea_Arabidopsis.txt", "\\t+",1));
-c1 = p.newConceptPrototype(defAccession(0,"ENSEMBL_PLANTS",false), defDataSource("ENSEMBL_PLANTS"), defCC("Protein"));
-c2 = p.newConceptPrototype(defAccession(1,"TAIR",false), defDataSource("TAIR"), defCC("Protein"));
-
-p.newRelationPrototype(c1, c2, defRT("ortho"), defEvidence("EnsemblCompara"), defAttribute(2, "Homology_type", "TEXT", false), defAttribute(3, "%Identity_Arabidopsis", "NUMBER", false), defAttribute(4, "%Identity_Boleracea", "NUMBER", false), defAttribute(5, "Orthology_confidence", "NUMBER", false));
-
-s = p.parse();
-```
+`TODO`
 
 Change the path and the data accessions and sources to the ones you have for your data, this should work for _Brassica_ (new concept prototype called c1) and _Arabidopsis_ (c2). If you've used exactly the same order of columns like the above table, then you don't need to change anything in the creation of the new relation prototype. This will run for about 30s on any regular laptop and create a new graph.
 
@@ -500,7 +494,7 @@ It would not be wise to run this XML file on a laptop, it's best to use ondex-mi
 
 The final OXL (in this case named `qtlnetminer/xnets/brassnet/BrassOleNet_2015.oxl`) will be used in the KnetMiner server.
 
-In GUI
+## This can be a separate wiki page explaining how to do all that with the Ondex Integrator
 
 In this case, we'll use the Ondex plugin "FASTA and GFF3". Start Ondex using `bash ondex/runme.sh`, click on "Start a new graph", click on "Tools", and then "Integrator". As the plugin is currently "experimental" you cannot automatically see it - therefore, click on "Configure" in the Integrator window and remove the tick at "Show stable plugins only". Under "Parser", you should see three groups now: "Discontinued", "Stable" and "Experimental". Click on "Experimental" and double-click on "FASTA and GFF3". On the right side, you should now see two "steps": "New memory graph" and "FASTA and GFF3". This is the way workflows are handled, you can string as many steps together as you'd like.
 Lastly in the Integrator Tool, open "Export" (first element in the list of plugins), open "Stable", and click "OXL Export". Set the "Export File" to something like `organisms/BrassicaOleracea/Gene_Protein/Gene_Protein.oxl`.
