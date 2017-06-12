@@ -1,4 +1,4 @@
-A genome-scale knowledge network (GSKN) can be created using either the Ondex-KnetBuilder graphical user interface (GUI) or command line interface (CLI). This guide will use the CLI version and give an overview of the main steps involved in building a GSKN as input into KnetMiner. 
+A genome-scale knowledge network (GSKN) is a requirement for KnetMiner. GSKNs can be created using either the Ondex-KnetBuilder graphical user interface (GUI) or command line interface (CLI). This guide will use the CLI version and give an overview of the main steps involved in building a GSKN. 
 
 
 ## Requirements
@@ -9,7 +9,7 @@ A genome-scale knowledge network (GSKN) can be created using either the Ondex-Kn
 
 ## Data needed
 
-In this case, we'll work with _Brassica oleracea_ ([see Ensembl](http://plants.ensembl.org/Brassica_oleracea/Info/Index)) which we'll then link to the already created _Arabidopsis thaliana_ network. The taxonomy ID is 109376. Download the peptides and the gene gff3 from [here](ftp://ftp.ensemblgenomes.org/pub/plants/release-26/fasta/brassica_oleracea/pep/) and [here](ftp://ftp.ensemblgenomes.org/pub/plants/release-26/gff3/brassica_oleracea/), this will be our simplest network, the one linking genes to their respective proteins.
+In this case, we'll work with _Zea Mays_ ([see Ensembl](http://plants.ensembl.org/Zea_mays/Info/Index)) and link to a pre-integrated _Arabidopsis thaliana_ network. Links to all datasets are provided [here](http://knetminer.rothamsted.ac.uk/Zea_mays/html/release.html).
 
 ## Folder structure
 
@@ -20,27 +20,25 @@ knetminer
 |
 |-- homology (parental folder for all homology related information)
 |   |
-|   |-- BioMart (this folder contains all homology information from BioMart)
-|   x-- Decypher (this folder contains all homology information from manual BLAST or Decypher runs)
+|   |-- BioMart (homology information from BioMart)
+|   |-- Decypher (BLAST or Decypher outputs)
 |
-|-- ontologies (this folder contains all information from Gene Ontology, i.e., `ec2go.txt, gene_ontology.1_2.obo, interpro2go.txt, pfam2go.txt` which you can download [here](http://geneontology.org/page/downloads)
+|-- ontologies ()
 | 
-|-- organisms (this folder contains all organism-specific information, we will store most work here)
+|-- organisms (organism-specific information)
 |   |
-|   |-- Brassicaoleracea (this is our newly created folder in which we'll work)
-|   |   |-- Gene-Protein (this will contain the gene to protein network)
-|   |   x-- Protein-Domain (this will contain any protein domain information we can gather)
-|   |       |-- Protein_InterPro (all protein domains from InterPro we can find)
-|   |       x-- Protein_PFam  (all protein domains from PFam)
-|   |   |-- pubmed (this folder contains all species-specific publications from MEDLINE/PubMed) 
+|   |-- Maize (this is our newly created folder in which we'll work)
+|   |   |-- Gene-Protein (gene-protein network)
+|   |   |-- Protein-Domain (protein-domain network)
+|   |   |-- pubmed (species-specific publications from MEDLINE/PubMed) 
 |   |
-|   x-- Wheat (etc.)
+|   |-- Arabidopsis ()
 |
 |-- references (this folder contains reviewed proteomes from UniProtKB and a yeast knowledge network)
 |
-x-- knets (contains final workflows and GSKNs for KnetMiner)
-    |-- Brassica (this folder contains the final workflow and GSKN for Brassica oleracea)
-    x-- Wheat (etc.)
+x-- knets (workflows and GSKNs for KnetMiner)
+    |-- Maize (Ondex workflow for building MaizeKNET)
+    |-- Arabidopsis (the Arabidopsis GSKN is here)
 ```
 
 For the rest of this document we'll go through each of these folders.
@@ -49,7 +47,7 @@ For the rest of this document we'll go through each of these folders.
 
 We will start with the gene and protein network since that is the most basic one we will build the entire network on.
 
-### Gene_Protein
+### Gene-Protein
 
 We are now in `organisms/BrassicaOleracea/Gene_Protein`. Here we'll store the gff3 file and the peptides fasta file of _Brassica oleracea_ from [here](ftp://ftp.ensemblgenomes.org/pub/plants/release-26/fasta/brassica_oleracea/pep/) and [here](ftp://ftp.ensemblgenomes.org/pub/plants/release-26/gff3/brassica_oleracea/). Gunzip these files (optional, this example does not use zipped files). Important: Remove all lines of the gff3-file that are not of type "gene", i.e., remove "repeat_region", "CDS", "exon" etc.
 
