@@ -1,15 +1,14 @@
 A genome-scale knowledge network (GSKN) is a requirement for KnetMiner. GSKNs can be created using either the Ondex-KnetBuilder graphical user interface (GUI) or command line interface (CLI). This guide will use the CLI version and give an overview of the main steps involved in building a GSKN. 
 
 
-## Requirements
+## Software Requirements
  - Linux server with 16GB RAM or more depending on the size of network
  - JAVA 8
- - [Ondex-KnetBuilder](https://github.com/Rothamsted/ondex-knet-builder)
+ - Ondex-KnetBuilder [download](https://github.com/Rothamsted/ondex-knet-builder)
 
-
-## Data needed
-
-In this case, we'll work with _Zea Mays_ ([see Ensembl](http://plants.ensembl.org/Zea_mays/Info/Index)) and link to a pre-integrated _Arabidopsis thaliana_ network. Links to all datasets are provided [here](http://knetminer.rothamsted.ac.uk/Zea_mays/html/release.html).
+## Data Requirements
+ - Zea Mays GFF3 and peptite FASTA [download](http://knetminer.rothamsted.ac.uk/Zea_mays/html/release.html)
+ - Arabidopsis knowledge networks [dowload]()
 
 ## Folder structure
 
