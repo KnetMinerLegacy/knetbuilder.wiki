@@ -38,8 +38,8 @@ knetminer
 |
 |-- knets (workflows and GSKNs for KnetMiner)
 |   |
-    |-- Maize (Ondex workflow for building MaizeKNET)
-    |-- Arabidopsis (the Arabidopsis GSKN is here)
+|   |-- Maize (Ondex workflow for building MaizeKNET)
+|   |-- Arabidopsis (the Arabidopsis GSKN is here)
 ```
 
 For the rest of this document we'll go through each of these folders.
