@@ -134,6 +134,14 @@ You can (optionally) remove lines without InterPro domains using
     awk '{if ($2 != "")  print}' Protein_Interpro.txt > Fixed_Protein_Interpro.txt
     mv Fixed_Protein_Interpro.txt Protein_Interpro.txt
 
+The TAB file looks like this
+
+```tab
+Protein stable ID	Pfam ID	Interpro ID	Interpro Short Description	Interpro Description
+GRMZM5G836994_P01	PF01348	IPR002866	Maturase_MatK	Maturase MatK
+GRMZM5G836994_P01	PF01348	IPR024937	Domain_X	Domain X
+GRMZM5G836994_P01	PF01348	IPR024942	Maturase_MatK_N	Maturase MatK, N-terminal domain
+```
 We'll use the Ondex TAB parser to load this data. We open the previous workflow and add a new data parsing step. The language used in the console is similar to Javascript, here is the code to create a graph out of the InterPro data:
 
 ```xml
