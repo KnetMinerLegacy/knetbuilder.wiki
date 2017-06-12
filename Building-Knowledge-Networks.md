@@ -23,7 +23,7 @@ knetminer
 |   |-- BioMart (homology information from BioMart)
 |   |-- Decypher (BLAST or Decypher outputs)
 |
-|-- ontologies ()
+|-- ontologies (GO, TO, ec2go etc.)
 | 
 |-- organisms (organism-specific information)
 |   |
@@ -34,9 +34,10 @@ knetminer
 |   |
 |   |-- Arabidopsis ()
 |
-|-- references (this folder contains reviewed proteomes from UniProtKB and a yeast knowledge network)
+|-- references (reviewed proteomes from UniProtKB)
 |
-x-- knets (workflows and GSKNs for KnetMiner)
+|-- knets (workflows and GSKNs for KnetMiner)
+|   |
     |-- Maize (Ondex workflow for building MaizeKNET)
     |-- Arabidopsis (the Arabidopsis GSKN is here)
 ```
