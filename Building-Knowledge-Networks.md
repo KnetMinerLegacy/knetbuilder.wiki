@@ -86,13 +86,17 @@ We'll store the gff3 file and the peptides fasta file in `organisms/Maize/Gene-P
 </Ondex>
 ```
 
-In the "fastagff" parser, set the GFF3 File and the Fasta File to what you've just downloaded and extracted for _Zea Mays_. In TaxId, set the taxonomy ID to the one your organism has - in this case, 4577. "Accession" and "DataSource" are two fields that help to link the data and track the provenance. In our case, we set both these parameters to "ENSEMBL".
+Fastagff parser
+ - Set GFF3 and Fasta File to what you've just downloaded.
+ - Set TaxId to the taxonomy ID of your organism.
+ - Set Accession to where the cross-reference database (xref).
+ - Set DataSource to where the data comes from (provenance).
 
-Save the workflow to a file (e.g. my_workflow.xml) and run the Ondex-KnetBuilder CLI:
+Save the workflow to a file (e.g. my_workflow.xml) and run ondex-mini:
 
   bash runme.sh knetminer-data/organisms/Maize/Gene-Protein/my_workflow.xml
 
-This should create the file Gene-Oritein.oxl that you can open and explore in Ondex GUI. Are the gene and protein numbers same as in the gff and fasta file? Are the gene and protein concepts connected via a relation? Are the names and labels correct?
+This should create the file Gene-Protein.oxl that you can open in the Ondex GUI. Check: Are the gene and protein numbers same as in the gff and fasta file? Are the gene and protein concepts connected via a relation? Are the names and labels correct?
 
 It should look like this:
 
@@ -119,9 +123,7 @@ And the XML report should have something like:
       </relationTypes>
 ```
 
-If you can not see relations between genes and proteins then the parser was not able to establish the link automatically and you need to provide the gene-protein mapping as an additional parameter "Mapping File". 
-
-If everything looks OK, congratulations, you have your beginner's network of genes connected to the proteins they encode.
+If you can not see relations between genes and proteins then the parser was not able to establish the link automatically and you need to provide the gene-protein mapping as an additional parameter "Mapping File". If everything looks OK, congratulations, you have your beginner's network of genes connected to the proteins they encode.
 
 ## Adding protein domains
 
@@ -132,32 +134,35 @@ You can (optionally) remove lines without InterPro domains using
     awk '{if ($2 != "")  print}' Protein_Interpro.txt > Fixed_Protein_Interpro.txt
     mv Fixed_Protein_Interpro.txt Protein_Interpro.txt
 
-We'll use the Ondex Console to load this data. Open Ondex using `bash ondex/runme.sh`, click on "Start a new graph", and open the console using "Tools -> Console". The language used in the console is similar to Javascript, here is the code to create a graph out of the InterPro data:
+We'll use the Ondex TAB parser to load this data. We open the previous workflow and add a new data parsing step. The language used in the console is similar to Javascript, here is the code to create a graph out of the InterPro data:
 
-```Javascript
-p = new PathParser(getActiveGraph(), new DelimitedFileReader("qtlnetminer/organisms/BrassicaOleracea/Protein_Domain/Protein_InterPro/Protein_InterPro.txt", "\\t+",1));
-c1 = p.newConceptPrototype(defAccession(0,"ENSEMBL_PLANTS",false), defDataSource("ENSEMBL_PLANTS"), defCC("Protein"));
-c2 = p.newConceptPrototype(defAccession(1,"IPRO",false), defCC("ProtDomain"), defDataSource("ENSEMBL"), defName(2), defAttribute(3, "Description", "TEXT", true));
+'''xml
+<?xml version="1.0" encoding="UTF-8"?>
+<Ondex version="3.0">
+  <Workflow>
+    <Graph name="memorygraph">
+      <Arg name="GraphName">default</Arg>
+      <Arg name="graphId">default</Arg>
+    </Graph>
+	
+	<Parser name="tabParser2">
+      <Arg name="InputFile">knetminer-data/organisms/Maize/Protein-Domain/mart_export.txt</Arg>
+      <Arg name="configFile">knetminer-data/organisms/Maize/Protein-Domain/config.xml</Arg>
+      <Arg name="graphId">default</Arg>
+    </Parser>
+	
+	<Export name="oxl">
+      <Arg name="pretty">true</Arg>
+      <Arg name="ExportIsolatedConcepts">true</Arg>
+      <Arg name="GZip">true</Arg>
+      <Arg name="ExportFile">knetminer-data/organisms/Maize/Protein-Domain/Protein-Domain.oxl</Arg>
+      <Arg name="graphId">default</Arg>
+    </Export>
+	
+	</Workflow>
+</Ondex>
+'''
 
-p.newRelationPrototype(c1, c2, defRT("has_domain"));
-s = p.parse();
-```
-
-Click "File -> Save Graph as" in `organisms/BrassicaOleracea/Protein_Domain/Protein_InterPro/Protein_InterPro.oxl`.Now you have a network showing all InterPro domains for all proteins. Let's do the same for PFam domains.
-
-Go to BioMart, but instead of selecting InterPro just select "Protein stable ID" for _B. oleracea_ and "Pfam ID". The resulting table should have two columns only. Save that table into `organisms/BrassicaOleracea/Protein_Domain/Protein_PFam/Protein_Pfam.txt`. We will parse it using the Ondex Console again:
-
-```Javascript
-
-p = new PathParser(getActiveGraph(), new DelimitedFileReader("qtlnetminer/organisms/Brassicaoleracea/Protein_Domain/Protein_PFam/Protein_Pfam_fixed.txt", "\\t+",1));
-c1 = p.newConceptPrototype(defAccession(0,"ENSEMBL_PLANTS",false), defDataSource("ENSEMBL_PLANTS"), defCC("Protein"));
-c2 = p.newConceptPrototype(defAccession(1,"PFAM",false), defCC("ProtDomain"), defDataSource("ENSEMBL"), defName(1));
-
-p.newRelationPrototype(c1, c2, defRT("has_domain"));
-s = p.parse();
-```
-
-Now you have a similar network to the above one, but just connecting PFam domains instead of InterPro domains. Save the resulting graph: `organisms/BrassicaOleracea/Protein_Domain/Protein_PFam/Protein_Pfam.oxl`.
 
 ## Connecting the sub-networks into one big network
 
