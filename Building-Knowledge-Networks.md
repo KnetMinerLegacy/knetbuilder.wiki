@@ -50,7 +50,7 @@ We will start with the gene and protein network since that is the most basic one
 
 ### Gene-Protein
 
-We'll store the gff3 file and the peptides fasta file in `organisms/Maize/Gene-Protein`. Unzip these files if they are zipped. ??Important: Remove all lines of the gff3-file that are not of type "gene", i.e., remove "repeat_region", "CDS", "exon" etc.?? We now need to create a basic workflow that instructs Ondex-KnetBuilder to parse these two files and export into the Ondex Exchange Language (OXL). Here is how the workflow will look like:
+We'll store the gff3 file and the peptides fasta file in `organisms/Maize/Gene-Protein`. Unzip these files if they are zipped. We now need to create a basic workflow that instructs Ondex-KnetBuilder to parse these two files and export into the Ondex Exchange Language (OXL). Here is how the workflow will look like:
 
 ```XML
 <?xml version="1.0" encoding="UTF-8"?>
@@ -94,7 +94,7 @@ Fastagff parser
 
 Save the workflow to a file (e.g. my_workflow.xml) and run ondex-mini:
 
-  bash runme.sh knetminer-data/organisms/Maize/Gene-Protein/my_workflow.xml
+  `bash runme.sh knetminer-data/organisms/Maize/Gene-Protein/my_workflow.xml`
 
 This should create the file Gene-Protein.oxl that you can open in the Ondex GUI. Check: Are the gene and protein numbers same as in the gff and fasta file? Are the gene and protein concepts connected via a relation? Are the names and labels correct?
 
@@ -127,7 +127,7 @@ If you can not see relations between genes and proteins then the parser was not 
 
 ## Adding protein domains
 
-Now let's add some protein domains. You can get domains from [BioMart](http://plants.ensembl.org/biomart/martview/b0290503aa21e7aa6465382793942ba3),  choose "Brassica oleracea". Click on "Features", de-select everything under "Gene Attributes" and select only "Protein stable ID". Open "Protein Domains" and select "InterPro ID", "InterPro short description" and "InterPro description". You'll see a few example rows. Click on "Results" in the top left corner and you'll see the beginning of the table, download the whole table using the "Go" button into `organisms/Brassicaoleracea/Protein_Domain/Protein_InterPro/Protein_InterPro.txt`.
+Now let's add some protein domains. You can get domains from [BioMart](http://plants.ensembl.org/biomart/martview/),  choose "Zea Mays". Click on "Features", de-select everything under "Gene Attributes" and select only "Protein stable ID". Open "Protein Domains" and select "InterPro ID", "InterPro short description" and "InterPro description". You'll see a few example rows. Click on "Results" in the top left corner and you'll see the beginning of the table, download the whole table using the "Go" button into `organisms/Brassicaoleracea/Protein_Domain/Protein_InterPro/Protein_InterPro.txt`.
 
 You can (optionally) remove lines without InterPro domains using 
 
@@ -143,7 +143,7 @@ The TAB file looks like this
 |Zm00001d024998_P093 |PF02785|IPR000022|Carboxyl_trans| Carboxyl transferase|
 
 
-We are going to transform the data into a new network using following workflow: 
+We are going to create a network from the above table using following workflow: 
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -215,9 +215,15 @@ The `tabParser2` is a generic tabular parser that can be easily configured with 
 </parser>
 ```
 
+For more information on the Tabular Parser go [here](). 
+
 ## Connecting the sub-networks into one big network
 
-At this stage, we have at least two networks - one linking genes to proteins and one linking proteins to domains. For ease of working we'll merge these three networks into one using XML:
+At this stage, we have at least two networks - one linking genes to proteins and one linking proteins to domains. For ease of working we'll merge these three networks into one by running:
+
+`bash runme.sh my_workflow_2.xml`
+
+where my_workflow_2.xml looks like this:
 
 ```XML
 <?xml version="1.0" encoding="UTF-8"?>
@@ -229,10 +235,6 @@ At this stage, we have at least two networks - one linking genes to proteins and
     </Graph>
     <Parser name="oxl">
       <Arg name="InputFile">qtlnetminer/organisms/Brassicaoleracea/Gene_Protein/Gene_Protein.oxl</Arg>
-      <Arg name="graphId">default</Arg>
-    </Parser>
-    <Parser name="oxl">
-      <Arg name="InputFile">qtlnetminer/organisms/Brassicaoleracea/Protein_Domain/Protein_InterPro/Protein_InterPro_fixed.oxl</Arg>
       <Arg name="graphId">default</Arg>
     </Parser>
     <Parser name="oxl">
@@ -268,7 +270,7 @@ At this stage, we have at least two networks - one linking genes to proteins and
   </Workflow>
 </Ondex>
 ```
-This will compare the accessions of all concepts/nodes in the network and merge them if they are identical. After running this XML either using Ondex-mini or Ondex, you have one single network linking genes, proteins and domains.
+This will compare the accessions of all concepts/nodes in the network and merge them if they are identical. The output is a single network linking genes, proteins and domains.
 
 The Brassicaoleracea_Report.xml is XML without any linebreaks, here's a piece of Python to pretty-print the XML:
 
@@ -302,35 +304,18 @@ Now there are a few lines where the _B. oleracea_ proteins did not show a homolo
 
     awk '{if ( $2 != "") print}' your_file > your_cleaned_file.txt
 
-Save that table under `homology/BioMart/Boleracea_Arabidopsis.txt`. At this point, it may be advisable to save the URL of the table you generated - on the BioMart page, click "URL" in the top right corner, and you'll get something like: 
+Save that table under `homology/BioMart/Boleracea_Arabidopsis.txt`. 
 
-```
-http://plants.ensembl.org/biomart/martview?VIRTUALSCHEMANAME=plants_mart_26&ATTRIBUTES=boleracea_eg_gene.default.homologs.ensembl_peptide_id|boleracea_eg_gene.default.homologs.athaliana_eg_homolog_ensembl_peptide|boleracea_eg_gene.default.homologs.athaliana_eg_orthology_type|boleracea_eg_gene.default.homologs.athaliana_eg_homolog_perc_id|boleracea_eg_gene.default.homologs.athaliana_eg_homolog_perc_id_r1|boleracea_eg_gene.default.homologs.athaliana_eg_homolog_is_tree_compliant&FILTERS=&VISIBLEPANEL=resultspanel
-```
-
-Clicking on that URL should re-generate your table, useful for the future. **IMPORTANT**: as you can see, this URL uses the database "plants_mart_26". When BioMart updates its databases, the old versions seem to get deleted. So if you try to access this table in the feature and get an error, check which database version they've updated to (30? 33?) and replace the number in plants_mart_26 by the appropriate number. The link should then work again (of course, you will get slightly different results since the database has changed).
-
-Let's load that table into Ondex. 
 Here's the TAB configuration to create a graph out of it:
 
 `TODO`
 
-Change the path and the data accessions and sources to the ones you have for your data, this should work for _Brassica_ (new concept prototype called c1) and _Arabidopsis_ (c2). If you've used exactly the same order of columns like the above table, then you don't need to change anything in the creation of the new relation prototype. This will run for about 30s on any regular laptop and create a new graph.
-
-Use Ondex' Keyword filter field on the top right to search for any single gene and see if the graph was created correctly (are the nodes named correctly? Is there a connection between the _Arabidopsis_ nodes and the _Brassica_ nodes?). If everything looks OK, export the graph using "File -> Save graph as.." to `homology/BioMart/Boleracea_Arabidopsis.oxl`. It's also advisable to copy/paste the above piece of code into something like `homology/BioMart/Boleracea_Arabidopsis_console.txt` for later. You've now finished your very first graph!
+Use Ondex' Keyword filter field on the top right to search for any single gene and see if the graph was created correctly (are the nodes named correctly? Is there a connection between the _Arabidopsis_ nodes and the _Brassica_ nodes?). If everything looks OK, export the graph using "File -> Save graph as.." to `homology/BioMart/Boleracea_Arabidopsis.oxl`. 
 
 Let's repeat the same thing using homology to _Brassica rapa_: Use the _Brassica oleracea_ dataset, click "Protein stable IDs", and click _Brassica rapa_'s "Homology type", "% identity", "Brassica rapa % identity" and "Orthology confidence [0 low, 1 high]". You'll get a similar table to the above one, export it to tab-delimited text-file in `homology/BioMart/Boleracea_Brapa.txt`, delete the empty lines, and load it into Ondex using slightly changed code to the above:
 
-```Javascript
-p = new PathParser(getActiveGraph(), new DelimitedFileReader("qtlnetminer/homology/BioMart/Boleracea_Brapa.txt", "\\t+",1));
-c1 = p.newConceptPrototype(defAccession(0,"ENSEMBL_PLANTS",false), defDataSource("ENSEMBL_PLANTS"), defCC("Protein"));
-c2 = p.newConceptPrototype(defAccession(1,"ENSEMBL_PLANTS",false), defDataSource("ENSEMBL_PLANTS"), defCC("Protein"));
 
-p.newRelationPrototype(c1, c2, defRT("ortho"), defEvidence("EnsemblCompara"), defAttribute(2, "Homology_type", "TEXT", false), defAttribute(3, "%Identity_Brapa", "NUMBER", false), defAttribute(4, "%Identity_Boleracea", "NUMBER", false), defAttribute(5, "Orthology_confidence", "NUMBER", false));
-s = p.parse();
-```
-
-As you can see, the column names have changed. Save the code in `homology/BioMart/Boleracea_Brapa_console.txt`, save the graph in `homology/BioMart/Boleracea_Brapa.oxl`.
+As you can see, the column names have changed. Save the graph in `homology/BioMart/Boleracea_Brapa.oxl`.
 
 OPTIONAL: Depending on the organism you use, you can load as many homologies as you'd like in this step.
 
