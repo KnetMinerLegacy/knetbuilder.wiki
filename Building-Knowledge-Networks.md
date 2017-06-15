@@ -397,17 +397,17 @@ We will use all of this information to connect the concepts in the knowledge gra
 </parser>
 ```
 
-This will insert all of the BLAST details like e-value etc. as attributes to the relation (edges) in the knowledge graph. For posterity, save the code under `homology/Decypher/Boleracea_Bnapus_Decypher_console.txt` and save the resulting knowledge graph in `homology/Decypher/Boleracea_Bnapus_Decypher_BlastP.oxl`.
+This will add all BLAST statistics like score, e-value etc. as attributes to the relation (edges) in the knowledge graph.
 
-OPTIONAL: You can of course run BLAST against many more databases and insert the results here - currently, the _Brassica oleracea_ graph also contains Decypher results using the UniProtKB database.
+OPTIONAL: You can of course run BLAST against many more databases and insert the results here.
 
 ## Putting it all into one massive network
 
-You can now merge all of the above, plus the pre-made networks for _A. thaliana_ and UniProtKB from Rothamsted Research using this XML file. If you're missing any of the Arabidopsis or Plants files, you can download them from [here](https://ondex.rothamsted.ac.uk/QTLNetMiner/releasenotes/)
+You can now merge all of the above, plus the pre-integrated network for _A. thaliana_ and UniProtKB from Rothamsted Research using this XML worklfow. 
 
-It would not be wise to run this XML file on a laptop, it's best to use ondex-mini to run it on a server with about 15 to 20 GB of RAM. It is also not recommended to open the resulting network in Ondex, it's better to load the final OXL file into the QTLNetMiner software and then to interact with the network using the web interface.
 
-```XML
+
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <Ondex version="3.0">
   <Workflow>
@@ -415,107 +415,77 @@ It would not be wise to run this XML file on a laptop, it's best to use ondex-mi
       <Arg name="GraphName">default</Arg>
       <Arg name="graphId">default</Arg>
     </Graph>
-    <Parser name="oxl">
-      <Arg name="InputFile">qtlnetminer/organisms/Brassicaoleracea/Brassicaoleracea.oxl</Arg>
+    
+    <!-- Gene-Protein -->
+    <Parser name="fastagff">
+      <Arg name="GFF3 File">knetminer-data/organisms/Maize/Gene-Protein/genes.gff3</Arg>
+      <Arg name="Fasta File">knetminer-data/organisms/Maize/Gene-Protein/pep.all.fa</Arg>
+      <Arg name="Mapping File">knetminer-data/organisms/Maize/Gene-Protein/mart_export.txt</Arg>
+      <Arg name="TaxId">4577</Arg>
+      <Arg name="Accession">ENSEMBL</Arg>
+      <Arg name="DataSource">ENSEMBL</Arg>
+      <Arg name="Column of the genes">0</Arg>
+      <Arg name="Column of the proteins">1</Arg>
       <Arg name="graphId">default</Arg>
     </Parser>
-    <Parser name="oxl">
-      <Arg name="InputFile">qtlnetminer/references/Arabidopsis/Arabidopsis.oxl</Arg>
+	
+    <!-- Protein Domain -->
+    <Parser name="tabParser2">
+      <Arg name="InputFile">knetminer-data/organisms/Maize/Protein-Domain/mart_export.txt</Arg>
+      <Arg name="configFile">knetminer-data/organisms/Maize/Protein-Domain/config.xml</Arg>
       <Arg name="graphId">default</Arg>
     </Parser>
-    <Parser name="oxl">
-      <Arg name="InputFile">qtlnetminer/references/Plants/Plants.oxl</Arg>
+
+    <!-- Homology -->
+    <Parser name="tabParser2">
+      <Arg name="InputFile">knetminer-data/homology/BioMart/Maize_Arabidopsis.txt</Arg>
+      <Arg name="configFile">knetminer-data/homology/BioMart/Maize_Arabidopsis_config.xml</Arg>
       <Arg name="graphId">default</Arg>
     </Parser>
+	
+    <!-- Blast-->
+    <Parser name="tabParser2">
+	<Arg name="InputFile">knetminer-data/homology/Decypher/Maize_UniProtPlants_Decypher-SW.tab</Arg>
+	<Arg name="configFile">knetminer-data/homology/Decypher/config.xml</Arg>
+	<Arg name="graphId">default</Arg>   
+    </Parser>
+
+    <!-- Arabidopsis knowledge network from Rothamsted -->
     <Parser name="oxl">
-      <Arg name="InputFile">qtlnetminer/homology/BioMart/Boleracea_Arabidopsis.oxl</Arg>
+      <Arg name="InputFile">knetminer-data/knets/Arabidopsis/ArabidopsisKNET_201705.oxl</Arg>
       <Arg name="graphId">default</Arg>
     </Parser>
-    <Parser name="oxl">
-      <Arg name="InputFile">qtlnetminer/homology/BioMart/Boleracea_Brapa.oxl</Arg>
-      <Arg name="graphId">default</Arg>
-    </Parser>
-    <Parser name="oxl">
-       <Arg name="InputFile">qtlnetminer/homology/Decypher/Boleracea_Plants_Decypher_BlastP.oxl</Arg>
-       <Arg name="graphId">default</Arg>
-    </Parser>-->
-    <Parser name="oxl">
-       <Arg name="InputFile">qtlnetminer/homology/Decypher/Boleracea_Bnapus_Decypher_BlastP.oxl</Arg>
-       <Arg name="graphId">default</Arg>
-    </Parser>-->
-    <Parser name="genericobo">
-      <Arg name="OboType">GO</Arg>
-      <Arg name="Obsoletes">false</Arg>
-      <Arg name="InputFile">qtlnetminer/ontologies/gene_ontology.1_2.obo</Arg>
-      <Arg name="graphId">default</Arg>
-    </Parser>
+	
+    <!-- Mapping -->
     <Mapping name="lowmemoryaccessionbased">
       <Arg name="IgnoreAmbiguity">false</Arg>
       <Arg name="RelationType">collapse_me</Arg>
       <Arg name="WithinDataSourceMapping">true</Arg>
       <Arg name="graphId">default</Arg>
-      <Arg name="ConceptClassRestriction">Protein</Arg>
-      <Arg name="DataSourceRestriction">TAIR</Arg>
-      <Arg name="DataSourceRestriction">UNIPROTKB</Arg>
-      <Arg name="DataSourceRestriction">ENSEMBL_PLANTS</Arg>
     </Mapping>
-    <Mapping name="lowmemoryaccessionbased">
-      <Arg name="IgnoreAmbiguity">false</Arg>
-      <Arg name="RelationType">collapse_me</Arg>
-      <Arg name="WithinDataSourceMapping">false</Arg>
-      <Arg name="graphId">default</Arg>
-      <Arg name="ConceptClassRestriction">BioProc</Arg>
-      <Arg name="ConceptClassRestriction">MolFunc</Arg>
-      <Arg name="ConceptClassRestriction">CelComp</Arg>
-      <Arg name="DataSourceRestriction">GO</Arg>
-    </Mapping>
-    <Mapping name="lowmemoryaccessionbased">
-      <Arg name="IgnoreAmbiguity">false</Arg>
-      <Arg name="RelationType">collapse_me</Arg>
-      <Arg name="WithinDataSourceMapping">true</Arg>
-      <Arg name="graphId">default</Arg>
-      <Arg name="ConceptClassRestriction">Publication</Arg>
-      <Arg name="ConceptClassRestriction">ProtDomain</Arg>
-      <Arg name="ConceptClassRestriction">EC</Arg>
-    </Mapping>
+    
     <Transformer name="relationcollapser">
       <Arg name="CloneAttributes">true</Arg>
       <Arg name="CopyTagReferences">true</Arg>
       <Arg name="graphId">default</Arg>
       <Arg name="RelationType">collapse_me</Arg>
     </Transformer>
-    <Mapping name="external2go">
-      <Arg name="InputFile">qtlnetminer/ontologies/ec2go.txt</Arg>
-      <Arg name="fromCV">EC</Arg>
-      <Arg name="fromConceptClass">EC</Arg>
-      <Arg name="graphId">default</Arg>
-    </Mapping>
-    <Mapping name="external2go">
-      <Arg name="InputFile">qtlnetminer/ontologies/interpro2go.txt</Arg>
-      <Arg name="fromCV">IPRO</Arg>
-      <Arg name="fromConceptClass">ProtDomain</Arg>
-      <Arg name="graphId">default</Arg>
-    </Mapping>
-    <Mapping name="external2go">
-      <Arg name="InputFile">qtlnetminer/ontologies/pfam2go.txt</Arg>
-      <Arg name="fromCV">PFAM</Arg>
-      <Arg name="fromConceptClass">ProtDomain</Arg>
-      <Arg name="graphId">default</Arg>
-    </Mapping>
+
+    <!-- Export knowledge network -->
     <Export name="oxl">
       <Arg name="pretty">true</Arg>
       <Arg name="ExportIsolatedConcepts">true</Arg>
       <Arg name="GZip">true</Arg>
-      <Arg name="ExportFile">qtlnetminer/xnets/brassnet/BrassOleNet_2015.oxl</Arg>
+      <Arg name="ExportFile">knetminer-data/knets/Maize/MaizeKNET.oxl</Arg>
       <Arg name="graphId">default</Arg>
     </Export>
-    <Export name="graphinfo">
-      <Arg name="ExportFile">qtlnetminer/xnets/brassnet/BrassOleNet_Report.xml</Arg>
-      <Arg name="graphId">default</Arg>
-    </Export>
+
   </Workflow>
 </Ondex>
+
+
 ```
+It's important to ensure that the PC or server which runs the workflow have sufficient memory available (15-20 GB RAM). The resulting network will be very large but it still can be opened in Ondex if sufficient memory is available. Ondex wont be able to visualise the entire network but it can produce a useful metagraph and provide simple search and filter tools for first-pass quality checks before deploying the network in KnetMiner for further checks.
 
 The final OXL (in this case named `qtlnetminer/xnets/brassnet/BrassOleNet_2015.oxl`) will be used in the KnetMiner server.
 
