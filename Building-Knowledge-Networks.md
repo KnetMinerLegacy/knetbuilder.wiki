@@ -101,7 +101,7 @@ This should create the file Gene-Protein.oxl that you can open in Ondex Desktop.
 
 It should look like this:
 
-![Ondex Metagraph and Legend](hhttps://user-images.githubusercontent.com/5624714/27186069-2e37e446-51df-11e7-8ec4-128a227dae94.png)
+![Ondex Metagraph and Legend](https://user-images.githubusercontent.com/5624714/27186069-2e37e446-51df-11e7-8ec4-128a227dae94.png)
 
 
 
