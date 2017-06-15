@@ -1,5 +1,4 @@
-The KnetMiner tool requires as input a genome-scale knowledge network (GSKN). Here we describe the steps involved in building a GSKN for a new species and linking it up with model species networks created by the Hassani-Pak lab at [Rothamsted](https://www.rothamsted.ac.uk/computational-and-analytical-sciences). GSKNs can be created using either the Ondex Desktop or Command Line Interface (CLI). This guide will use the Ondex CLI to build networks and Ondex Desktop to inspects networks. 
-
+The KnetMiner tool requires as input a genome-scale knowledge network (GSKN). Here we provide an overview of the steps involved in building a GSKN for a new species and linking it up with model species networks as published in [Hassani-Pak et al. 2016](http://www.sciencedirect.com/science/article/pii/S2212066116300308). GSKNs can be created using either the Ondex Desktop or Command Line Interface (CLI). This guide will use the Ondex CLI to build networks and Ondex Desktop to inspects networks. 
 
 ## Software Requirements
  - Linux server with 16GB RAM or more
@@ -9,7 +8,7 @@ The KnetMiner tool requires as input a genome-scale knowledge network (GSKN). He
 
 ## Data Requirements
  - Zea Mays GFF3 and peptite FASTA [download](http://knetminer.rothamsted.ac.uk/Zea_mays/html/release.html)
- - Arabidopsis knowledge networks [request here]()
+ - Arabidopsis knowledge network v.102016 [download](https://rrescloud.rothamsted.ac.uk/index.php/s/02b658dd5647c41beab4febd640f4c19)
 
 ## Folder structure
 The example data and workflows shown here rely on specific folder structure which you might want to adapt for your own  organism's project:
@@ -48,7 +47,17 @@ Here we describe how to build a core network of genes, proteins and domains for 
 
 ### Gene-Protein
 
-We are going to build a gene-protein network first. Download the gff3 and protein fasta files, and unzip if they are zipped. We now need to create a basic workflow that instructs Ondex-CLI to parse these two files and export into the Ondex Exchange Language (OXL). Here is how the workflow will look like:
+We are going to build a gene-protein network first. Download the gff3 and protein fasta files, and unzip if they are zipped. We now need to create a basic workflow that instructs Ondex-CLI to parse these two files and export into the Ondex Exchange Language (OXL). 
+
+Fastagff parser
+ - GFF3 File: Path to GFF3
+ - Fasta File: Path to peptide FASTA 
+ - Mapping File: Path to tabular id mapping file. Required if protein ids are not equal to gene_id.x
+ - TaxId [Int]: Taxonomy ID of your organism
+ - Accession [String]: Cross-reference database (xref)
+ - DataSource [String]: Data origin (provenance)
+
+Here is how the workflow will look like:
 
 ```XML
 <?xml version="1.0" encoding="UTF-8"?>
@@ -84,14 +93,6 @@ We are going to build a gene-protein network first. Download the gff3 and protei
 </Ondex>
 ```
 
-Fastagff parser
- - GFF3 File: Path to GFF3
- - Fasta File: Path to peptide FASTA 
- - Mapping File: Path to tabular id mapping file. Required if protein ids are not equal to gene_id.x
- - TaxId [Int]: Taxonomy ID of your organism
- - Accession [String]: Cross-reference database (xref)
- - DataSource [String]: Data origin (provenance)
-
 Save the workflow to a file (e.g. my_workflow.xml) and run Ondex-CLI:
 
   `bash runme.sh knetminer-data/organisms/Maize/Gene-Protein/my_workflow.xml`
@@ -126,7 +127,7 @@ And the XML report should have something like:
 If you can not see relations between genes and proteins then the parser was not able to establish the link automatically and you need to provide the gene-protein id mapping as an additional parameter "Mapping File". If everything looks OK, congratulations, you have your beginner's network of genes connected to the proteins they encode.
 
 
-### Adding protein domains
+### Protein-Domains
 
 Now let's add some protein domains. You can get domains from [BioMart](http://plants.ensembl.org/biomart/martview/),  choose "Zea Mays". Click on "Features", de-select everything under "Gene Attributes" and select only "Protein stable ID". Open "Protein Domains" and select "InterPro ID", "InterPro short description" and "InterPro description". You'll see a few example rows. Click on "Results" in the top left corner and you'll see the beginning of the table, download the whole table using the "Go" button into `organisms/Brassicaoleracea/Protein_Domain/Protein_InterPro/Protein_InterPro.txt`.
 
@@ -144,33 +145,7 @@ The TAB file looks like this
 |Zm00001d024998_P093 |PF02785|IPR000022|Carboxyl_trans| Carboxyl transferase|
 
 
-We are going to create a network from the above table using following workflow: 
-
-```xml
-<?xml version="1.0" encoding="UTF-8"?>
-<Ondex version="3.0">
-  <Workflow>
-    <Graph name="memorygraph">
-      <Arg name="GraphName">default</Arg>
-      <Arg name="graphId">default</Arg>
-    </Graph>
-    <Parser name="tabParser2">
-      <Arg name="InputFile">knetminer-data/organisms/Maize/Protein-Domain/mart_export.txt</Arg>
-      <Arg name="configFile">knetminer-data/organisms/Maize/Protein-Domain/config.xml</Arg>
-      <Arg name="graphId">default</Arg>
-    </Parser>
-    <Export name="oxl">
-      <Arg name="pretty">true</Arg>
-      <Arg name="ExportIsolatedConcepts">true</Arg>
-      <Arg name="GZip">true</Arg>
-      <Arg name="ExportFile">knetminer-data/organisms/Maize/Protein-Domain/Protein-Domain.oxl</Arg>
-      <Arg name="graphId">default</Arg>
-    </Export>
-  </Workflow>
-</Ondex>
-```
-
-
+For more information on the Tabular Parser go [here](). 
 The `tabParser2` is a generic tabular parser that can be easily configured with `configFile`:
 
 ```xml
@@ -216,59 +191,117 @@ The `tabParser2` is a generic tabular parser that can be easily configured with 
 </parser>
 ```
 
-For more information on the Tabular Parser go [here](). 
 
+We are going to create a network from the above table using following workflow: 
 
-## Connecting the sub-networks into one big network
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<Ondex version="3.0">
+  <Workflow>
+    <Graph name="memorygraph">
+      <Arg name="GraphName">default</Arg>
+      <Arg name="graphId">default</Arg>
+    </Graph>
+    <Parser name="tabParser2">
+      <Arg name="InputFile">knetminer-data/organisms/Maize/Protein-Domain/mart_export.txt</Arg>
+      <Arg name="configFile">knetminer-data/organisms/Maize/Protein-Domain/config.xml</Arg>
+      <Arg name="graphId">default</Arg>
+    </Parser>
+    <Export name="oxl">
+      <Arg name="pretty">true</Arg>
+      <Arg name="ExportIsolatedConcepts">true</Arg>
+      <Arg name="GZip">true</Arg>
+      <Arg name="ExportFile">knetminer-data/organisms/Maize/Protein-Domain/Protein-Domain.oxl</Arg>
+      <Arg name="graphId">default</Arg>
+    </Export>
+  </Workflow>
+</Ondex>
+```
 
-At this stage, we have at least two networks - one linking genes to proteins and one linking proteins to domains. For ease of working we'll merge these three networks into one by running:
+## Orhtologs and BLAST
 
-This will compare the accessions of all concepts/nodes in the network and merge them if they are identical. The output is a single network linking genes, proteins and domains.
+Or next goal is to create networks for public homology information and for our own private BLAST data.
 
-The Brassicaoleracea_Report.xml is XML without any linebreaks, here's a piece of Python to pretty-print the XML:
+### Ensembl Homology
 
-    python -c 'import lxml.etree as etree; x = etree.parse("Boleracea_report.xml"); print etree.tostring(x, pretty_print = True)'
+To download the public data we use Ensembl [BioMart](http://plants.ensembl.org/biomart/martview/) and choose "Zea Mays". 
 
-(depends on lxml)
-
-## Homology
-
-Next, we'll see whether we can connect some homologous proteins to our _B. oleracea_ proteins.
-
-### BioMart
-
-Here we'll get the required data from BioMart and transform it into a Ondex network connecting _B. oleracea_'s proteins to their homologues. First, go on [BioMart](http://plants.ensembl.org/biomart/martview/b0290503aa21e7aa6465382793942ba3) and choose "Brassica oleracea". 
-
-Click on "attributes", click on "Homologs", for now we'll get the homologs for _A. thaliana_. Under "Gene", de-select everything under "Gene Attributes" and select only "Protein stable ID". Then open "Orthologs" and select "Arabidopsis thaliana protein stable ID", "Homology type", "% identity", "Arabidopsis thaliana % identity" and "Orthology confidence [0 low, 1 high]". 
+Click on "attributes", click on "Homologs", for now we'll get the homologs for _A. thaliana_. Under "Gene", unselect everything under "Gene Attributes" and select only "Protein stable ID". Then open "Orthologs" and select "Arabidopsis thaliana protein stable ID", "Homology type", "% identity", "Arabidopsis thaliana % identity" and "Orthology confidence [0 low, 1 high]". 
 
 Then, scroll back up and click "Results" on the top left corner. You'll see a few example results, click on "Export all results to"'s "Go" button to get all results as a tab-delimited file. The header of that file should look something like this:
 
 ```
-Protein stable ID	Arabidopsis thaliana protein stable ID	Homology type	% identity	Arabidopsis thaliana % identity	Orthology confidence [0 low, 1 high]
-Bo7g103870.1	AT4G15630.1	ortholog_many2many	86	86	1
-Bo7g103870.1	AT4G15620.1	ortholog_many2many	84	84	1
-Bo7g104070.1	AT4G15880.1	ortholog_one2many	75	71	1
-Bo7g104270.1					
-Bo7g104470.1	AT4G16490.1	ortholog_one2many	87	84	1
+Protein stable ID	Arabidopsis thaliana protein or transcript stable ID	Arabidopsis thaliana homology type	%id. target Arabidopsis thaliana gene identical to query gene	%id. query gene identical to target Arabidopsis thaliana gene
+GRMZM5G800780_P01	ATCG00720.1	ortholog_one2one	90.0862	97.2093
+GRMZM5G862955_P01	ATMG00160.1	ortholog_one2one	47.7024	83.8462
+GRMZM5G862955_P02	ATMG00160.1	ortholog_one2one	47.7024	83.8462
+GRMZM5G855343_P01	ATCG00820.1	ortholog_one2one	61.9718	47.8261
+GRMZM5G801074_P01	ATCG00640.1	ortholog_one2one	74.2424	74.2424
 (etc.)
 ```
 
-Now there are a few lines where the _B. oleracea_ proteins did not show a homology to _A. thaliana_ like 'Bo7g104270.1' here, delete these using any tool or programming language you like, here in AWK:
+Lines with a Maize protein but no Arabidopsis ortholog should be deleted:
 
-    awk '{if ( $2 != "") print}' your_file > your_cleaned_file.txt
-
-Save that table under `homology/BioMart/Boleracea_Arabidopsis.txt`. 
-
-Here's the TAB configuration to create a graph out of it:
-
-`TODO`
-
-Use Ondex' Keyword filter field on the top right to search for any single gene and see if the graph was created correctly (are the nodes named correctly? Is there a connection between the _Arabidopsis_ nodes and the _Maize_ nodes?). If everything looks OK, export the graph using "File -> Save graph as.." to `homology/BioMart/Maize_Arabidopsis.oxl`. 
+    awk '{if ( $2 != "") print}' your_file > cleaned_biomart_export.txt
 
 
-### Decypher
+The tabular configuration will look like this:
 
-This folder contains Decypher BLAST outputs. You can also use "standard" BLAST  as long as you slightly change the Ondex tabular config. For this example, we'll describe a Decypher run against all reviewed plant proteins in [UniProtKB](http://www.uniprot.org/uniprot/?query=taxonomy%3A33090+NOT+taxonomy%3A3702+AND+reviewed%3Ayes). After running Decypher, we received a table like this:
+```xml
+<?xml version = "1.0" encoding = "UTF-8" ?>
+<parser 
+	xmlns = "http://www.ondex.org/xml/schema/tab_parser"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+
+	<delimiter>\t</delimiter>
+	<quote>"</quote>
+	<encoding>UTF-8</encoding>
+	<start-line>1</start-line>
+	
+	<concept id="protL">
+		<class>Protein</class>
+		<data-source>EnsemblCompara</data-source>
+		<name preferred="true">
+			<column index='0' />
+		</name>
+		<accession data-source="ENSEMBL">
+			<column index='0' />
+		</accession>
+	</concept>
+	
+	<concept id="protR">
+		<class>Protein</class>
+		<data-source>EnsemblCompara</data-source>
+		<name preferred="true">
+			<column index='1' />
+		</name>
+		<accession data-source="TAIR">
+			<column index='1' />
+		</accession>
+	</concept>
+	
+	<relation source-ref="protL" target-ref="protR">
+		<type>ortho</type>
+		<evidence>EnsemblCompara</evidence>
+		<attribute name="ALGORITHM" type="TEXT">Compara-GeneTrees</attribute>
+		<attribute name="Homology_type" type="TEXT">
+			<column index='2' />
+		</attribute>
+		<attribute name="%Identity_Arabidopsis" type="NUMBER">
+			<column index='3' />
+		</attribute>
+		<attribute name="%Identity_Maize" type="NUMBER">
+			<column index='4' />
+		</attribute>
+	</relation>
+</parser>
+```
+
+### BLAST data
+
+Here we show how to import Decypher BLAST results against all reviewed plant proteins in [UniProtKB](http://www.uniprot.org/uniprot/?query=taxonomy%3A33090+NOT+taxonomy%3A3702+AND+reviewed%3Ayes). You can also use "standard" BLAST  as long as you adapt the Ondex tabular config to be compatible with the BLAST tabular output. 
+
+The Decypher-BLAST data looks like this:
 
 ```
 QUERYLOCUS	TARGETLOCUS	SCORE	SIGNIFICANCE	PERCENTALIGNMENT	PERCENTQUERY	PERCENTTARGET	QUERYSTART	QUERYEND	TARGETSTART	TARGETEND	QUERYLENGTH	TARGETLENGTH
@@ -280,7 +313,7 @@ AT2G27490.4	Q94DR2	791.00	1.3e-101	63	62	63	1	227	1	227	232	230
 (etc.)
 ```
 
-We will use all of this information to connect the concepts in the knowledge graph, this is the Ondex Tabular Parser configuration to create a protein-protein network for the above table:
+This is the tabular parser configuration for the above table:
 
 ```xml
 <?xml version = "1.0" encoding = "UTF-8" ?>
@@ -352,9 +385,12 @@ We will use all of this information to connect the concepts in the knowledge gra
 
 This will add all BLAST statistics like score, e-value etc. as attributes to the relation (edges) in the knowledge graph.
 
-OPTIONAL: You can of course run BLAST against many more databases and insert the results here.
+OPTIONAL: You can of course run BLAST against many more databases and add the results here.
 
-## Putting it all into one massive network
+
+## Integrating all networks into one massive network
+
+At this stage, we have at least two networks - one linking genes to proteins and one linking proteins to domains. For ease of working we'll merge these three networks into one by running:
 
 You can now merge all of the above, plus the pre-integrated network for _A. thaliana_ and UniProtKB from Rothamsted Research using this XML worklfow. 
 
