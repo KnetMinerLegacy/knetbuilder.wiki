@@ -310,51 +310,91 @@ Here's the TAB configuration to create a graph out of it:
 
 `TODO`
 
-Use Ondex' Keyword filter field on the top right to search for any single gene and see if the graph was created correctly (are the nodes named correctly? Is there a connection between the _Arabidopsis_ nodes and the _Brassica_ nodes?). If everything looks OK, export the graph using "File -> Save graph as.." to `homology/BioMart/Boleracea_Arabidopsis.oxl`. 
+Use Ondex' Keyword filter field on the top right to search for any single gene and see if the graph was created correctly (are the nodes named correctly? Is there a connection between the _Arabidopsis_ nodes and the _Maize_ nodes?). If everything looks OK, export the graph using "File -> Save graph as.." to `homology/BioMart/Maize_Arabidopsis.oxl`. 
 
-Let's repeat the same thing using homology to _Brassica rapa_: Use the _Brassica oleracea_ dataset, click "Protein stable IDs", and click _Brassica rapa_'s "Homology type", "% identity", "Brassica rapa % identity" and "Orthology confidence [0 low, 1 high]". You'll get a similar table to the above one, export it to tab-delimited text-file in `homology/BioMart/Boleracea_Brapa.txt`, delete the empty lines, and load it into Ondex using slightly changed code to the above:
-
-
-As you can see, the column names have changed. Save the graph in `homology/BioMart/Boleracea_Brapa.oxl`.
-
-OPTIONAL: Depending on the organism you use, you can load as many homologies as you'd like in this step.
 
 ### Decypher
 
-This folder contains homologies based on Decypher BLAST runs. You can also use "standard" BLAST here as long as you slightly change the code used in Ondex. For this example, we'll describe a Decypher run against the _Brassica napus_ Darmor proteins from [Genoscope](http://www.genoscope.cns.fr/brassicanapus/data/Brassica_napus.annotation_v5.pep.fa.gz). After running Decypher, we received a table like this:
+This folder contains Decypher BLAST outputs. You can also use "standard" BLAST  as long as you slightly change the Ondex tabular config. For this example, we'll describe a Decypher run against all reviewed plant proteins in [UniProtKB](http://www.uniprot.org/uniprot/?query=taxonomy%3A33090+NOT+taxonomy%3A3702+AND+reviewed%3Ayes). After running Decypher, we received a table like this:
 
 ```
-QUERYLOCUS      TARGETLOCUS     SCORE   SIGNIFICANCE    PERCENTALIGNMENT        PERCENTQUERY    PERCENTTARGET   QUERYSTART      QUERYEND        TARGETSTART     TARGETEND       QUERYLENGTH     TARGETLENGTH    ALIGNMENTLENGTH
-Bo00285s010.1   GSBRNA2T00118962001     326.25  6.4e-089        40      33      29      110     574     114     577     575     657     475
-Bo00285s020.1   GSBRNA2T00102232001     162.15  8.0e-040        65      25      12      1       126     1       130     333     680     131
-Bo00285s050.1   GSBRNA2T00088828001     142.12  5.3e-034        90      28      22      82      157     27      102     240     301     76
+QUERYLOCUS	TARGETLOCUS	SCORE	SIGNIFICANCE	PERCENTALIGNMENT	PERCENTQUERY	PERCENTTARGET	QUERYSTART	QUERYEND	TARGETSTART	TARGETEND	QUERYLENGTH	TARGETLENGTH
+AT3G05780.1	P93648	2795.00	0.000000	64	62	60	92	923	69	958	924	964
+AT3G05780.1	Q0J032	1106.00	2.2e-144	41	26	27	354	920	314	872	924	884
+AT3G05780.1	O04979	1089.00	4.9e-142	41	25	26	354	913	315	869	924	887
+AT3G05780.1	P93647	1089.00	4.9e-142	41	25	26	354	920	315	873	924	885
+AT2G27490.4	Q94DR2	791.00	1.3e-101	63	62	63	1	227	1	227	232	230
 (etc.)
 ```
 
-Again, save the table with BLAST results as `homology/Decypher/Boleracea_Bnapus_Decypher_BlastP.tab`. We will use all of this information to connect the concepts in the knowledge graph, this is the script to import the above table into Ondex using the Ondex console:
+We will use all of this information to connect the concepts in the knowledge graph, this is the Ondex Tabular Parser configuration to create a protein-protein network for the above table:
 
-```Javascript
-pp = new PathParser(getActiveGraph(), new DelimitedFileReader("qtlnetminer/homology/Decypher/Boleracea_Bnapus_Decypher_BlastP.tab", "\\t+", 1));
+```xml
+<?xml version = "1.0" encoding = "UTF-8" ?>
+<parser 
+	xmlns = "http://www.ondex.org/xml/schema/tab_parser"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
 
-c1 = pp.newConceptPrototype(defAccession(0,"ENSEMBL_PLANTS",false), defDataSource("ENSEMBL_PLANTS"), defCC("Protein"));
-c2 = pp.newConceptPrototype(defAccession(1,"GENOSCOPE",false), defDataSource("GENOSCOPE"), defCC("Protein"));
-
-pp.newRelationPrototype(c1, c2, defRT("h_s_s"), defEvidence("Decypher_Terra-BlastP")
-, defAttribute(2, "SCORE", "NUMBER", false)
-, defAttribute(3, "E-VALUE", "NUMBER", false)
-, defAttribute(4, "PERCENTALIGNMENT", "NUMBER", false)
-, defAttribute(5, "PERCENTQUERY", "NUMBER", false)
-, defAttribute(6, "PERCENTTARGET", "NUMBER", false)
-, defAttribute(7, "QUERYSTART", "NUMBER", false)
-, defAttribute(8, "QUERYEND", "NUMBER", false)
-, defAttribute(9, "TARGETSTART", "NUMBER", false)
-, defAttribute(10, "TARGETEND", "NUMBER", false)
-, defAttribute(11, "QUERYLENGTH", "NUMBER", false)
-, defAttribute(12, "TARGETLENGTH", "NUMBER", false)
-, defAttribute(13, "ALIGNMENTLENGTH", "NUMBER", false)
-);
-
-s = pp.parse();
+	<delimiter>\t</delimiter>
+	<quote>"</quote>
+	<encoding>UTF-8</encoding>
+	<start-line>1</start-line>
+	
+	<concept id="protL">
+		<class>Protein</class>
+		<data-source>Decypher</data-source>
+		<accession data-source="UNIPROTKB">
+			<column index='1' />
+		</accession>
+	</concept>
+	
+	<concept id="protR">
+		<class>Protein</class>
+		<data-source>Decypher</data-source>
+		<accession data-source="TAIR">
+			<column index='0' />
+		</accession>
+	</concept>
+	
+	<relation source-ref="protR" target-ref="protL">
+		<type>h_s_s</type>
+		<evidence>Decypher-SW</evidence>
+		<attribute name="ALGORITHM" type="TEXT">Smith-Waterman</attribute>
+		<attribute name="SCORE" type="NUMBER">
+			<column index='2' />
+		</attribute>
+		<attribute name="E-VALUE" type="NUMBER">
+			<column index='3' />
+		</attribute>
+		<attribute name="PERCENTALIGNMENT" type="NUMBER">
+			<column index='4' />
+		</attribute>
+		<attribute name="PERCENTQUERY" type="NUMBER">
+			<column index='5' />
+		</attribute>
+		<attribute name="PERCENTTARGET" type="NUMBER">
+			<column index='6' />
+		</attribute>
+		<attribute name="QUERYSTART" type="NUMBER">
+			<column index='7' />
+		</attribute>
+		<attribute name="QUERYEND" type="NUMBER">
+			<column index='8' />
+		</attribute>
+		<attribute name="TARGETSTART" type="NUMBER">
+			<column index='9' />
+		</attribute>
+		<attribute name="TARGETEND" type="NUMBER">
+			<column index='10' />
+		</attribute>
+		<attribute name="QUERYLENGTH" type="NUMBER">
+			<column index='11' />
+		</attribute>
+		<attribute name="TARGETLENGTH" type="NUMBER">
+			<column index='12' />
+		</attribute>
+	</relation>
+</parser>
 ```
 
 This will insert all of the BLAST details like e-value etc. as attributes to the relation (edges) in the knowledge graph. For posterity, save the code under `homology/Decypher/Boleracea_Bnapus_Decypher_console.txt` and save the resulting knowledge graph in `homology/Decypher/Boleracea_Bnapus_Decypher_BlastP.oxl`.
