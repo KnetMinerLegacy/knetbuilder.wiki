@@ -1,22 +1,21 @@
-A genome-scale knowledge network (GSKN) is a requirement for KnetMiner. GSKNs can be created using either the Ondex-KnetBuilder graphical user interface (GUI) or command line interface (CLI). This guide will use the CLI version and give an overview of the main steps involved in building a GSKN. 
+The KnetMiner tool requires as input a genome-scale knowledge network (GSKN). Here we describe the steps involved in building a GSKN for your species and linking it up with model species networks created by the Hassani-Pak lab at [Rothamsted](https://www.rothamsted.ac.uk/computational-and-analytical-sciences). GSKNs can be created using either the Ondex Desktop or Command Line Interface (CLI). This guide will use the Ondex CLI to build networks and Ondex Desktop to inspects networks. 
 
 
 ## Software Requirements
- - Linux server with 16GB RAM or more depending on the size of network
+ - Linux server with 16GB RAM or more
  - JAVA 8
- - Ondex-KnetBuilder [download](https://github.com/Rothamsted/ondex-knet-builder)
- - Ondex-Full
+ - Ondex-CLI [download](https://github.com/Rothamsted/ondex-knet-builder/wiki/Downloads)
+ - Ondex-Desktop [download](https://github.com/Rothamsted/ondex-knet-builder/wiki/Downloads)
 
 ## Data Requirements
  - Zea Mays GFF3 and peptite FASTA [download](http://knetminer.rothamsted.ac.uk/Zea_mays/html/release.html)
- - Arabidopsis knowledge networks [dowload]()
+ - Arabidopsis knowledge networks [request here]()
 
 ## Folder structure
-
-Since we will create a few smaller "sub"-networks it is useful to create folders for each subnetwork. "Officially" each organism's project is structured like this:
+The example data and workflows shown here rely on specific folder structure which you might want to adapt for your own  organism's project:
 
 ```
-knetminer
+knetminer-data
 |
 |-- homology (parental folder for all homology related information)
 |   |
@@ -42,15 +41,14 @@ knetminer
 |   |-- Arabidopsis (the Arabidopsis GSKN is here)
 ```
 
-For the rest of this document we'll go through each of these folders.
 
-## Organisms
+## Your Organism Data
 
-We will start with the gene and protein network since that is the most basic one we will build the entire network on.
+Here we describe how to build a core network of genes, proteins and domains for a particular organism. As example organism, we are going to use _Zea Mays_.
 
 ### Gene-Protein
 
-We'll store the gff3 file and the peptides fasta file in `organisms/Maize/Gene-Protein`. Unzip these files if they are zipped. We now need to create a basic workflow that instructs Ondex-KnetBuilder to parse these two files and export into the Ondex Exchange Language (OXL). Here is how the workflow will look like:
+We are going to build a gene-protein network first. Download the gff3 and protein fasta files, and unzip if they are zipped. We now need to create a basic workflow that instructs Ondex-CLI to parse these two files and export into the Ondex Exchange Language (OXL). Here is how the workflow will look like:
 
 ```XML
 <?xml version="1.0" encoding="UTF-8"?>
@@ -87,16 +85,18 @@ We'll store the gff3 file and the peptides fasta file in `organisms/Maize/Gene-P
 ```
 
 Fastagff parser
- - Set GFF3 and Fasta File to what you've just downloaded.
- - Set TaxId to the taxonomy ID of your organism.
- - Set Accession to where the cross-reference database (xref).
- - Set DataSource to where the data comes from (provenance).
+ - GFF3 File: Path to GFF3
+ - Fasta File: Path to peptide FASTA 
+ - Mapping File: Path to tabular id mapping file. Required if protein ids are not equal to gene_id.x
+ - TaxId [Int]: Taxonomy ID of your organism
+ - Accession [String]: Cross-reference database (xref)
+ - DataSource [String]: Data origin (provenance)
 
-Save the workflow to a file (e.g. my_workflow.xml) and run ondex-mini:
+Save the workflow to a file (e.g. my_workflow.xml) and run Ondex-CLI:
 
   `bash runme.sh knetminer-data/organisms/Maize/Gene-Protein/my_workflow.xml`
 
-This should create the file Gene-Protein.oxl that you can open in the Ondex GUI. Check: Are the gene and protein numbers same as in the gff and fasta file? Are the gene and protein concepts connected via a relation? Are the names and labels correct?
+This should create the file Gene-Protein.oxl that you can open in Ondex Desktop. Check: Are the gene and protein numbers same as in the gff and fasta file? Are the gene and protein concepts connected via a relation? Are the names and labels correct?
 
 It should look like this:
 
@@ -123,9 +123,10 @@ And the XML report should have something like:
       </relationTypes>
 ```
 
-If you can not see relations between genes and proteins then the parser was not able to establish the link automatically and you need to provide the gene-protein mapping as an additional parameter "Mapping File". If everything looks OK, congratulations, you have your beginner's network of genes connected to the proteins they encode.
+If you can not see relations between genes and proteins then the parser was not able to establish the link automatically and you need to provide the gene-protein id mapping as an additional parameter "Mapping File". If everything looks OK, congratulations, you have your beginner's network of genes connected to the proteins they encode.
 
-## Adding protein domains
+
+### Adding protein domains
 
 Now let's add some protein domains. You can get domains from [BioMart](http://plants.ensembl.org/biomart/martview/),  choose "Zea Mays". Click on "Features", de-select everything under "Gene Attributes" and select only "Protein stable ID". Open "Protein Domains" and select "InterPro ID", "InterPro short description" and "InterPro description". You'll see a few example rows. Click on "Results" in the top left corner and you'll see the beginning of the table, download the whole table using the "Go" button into `organisms/Brassicaoleracea/Protein_Domain/Protein_InterPro/Protein_InterPro.txt`.
 
@@ -217,59 +218,11 @@ The `tabParser2` is a generic tabular parser that can be easily configured with 
 
 For more information on the Tabular Parser go [here](). 
 
+
 ## Connecting the sub-networks into one big network
 
 At this stage, we have at least two networks - one linking genes to proteins and one linking proteins to domains. For ease of working we'll merge these three networks into one by running:
 
-`bash runme.sh my_workflow_2.xml`
-
-where my_workflow_2.xml looks like this:
-
-```XML
-<?xml version="1.0" encoding="UTF-8"?>
-<Ondex version="3.0">
-  <Workflow>
-    <Graph name="memorygraph">
-      <Arg name="GraphName">default</Arg>
-      <Arg name="graphId">default</Arg>
-    </Graph>
-    <Parser name="oxl">
-      <Arg name="InputFile">qtlnetminer/organisms/Brassicaoleracea/Gene_Protein/Gene_Protein.oxl</Arg>
-      <Arg name="graphId">default</Arg>
-    </Parser>
-    <Parser name="oxl">
-      <Arg name="InputFile">qtlnetminer/organisms/Brassicaoleracea/Protein_Domain/Protein_PFam/Protein_Pfam_fixed.oxl</Arg>
-      <Arg name="graphId">default</Arg>
-    </Parser>
-    <Mapping name="lowmemoryaccessionbased">
-      <Arg name="IgnoreAmbiguity">false</Arg>
-      <Arg name="RelationType">collapse_me</Arg>
-      <Arg name="WithinDataSourceMapping">true</Arg>
-      <Arg name="graphId">default</Arg>
-      <Arg name="ConceptClassRestriction">Gene</Arg>
-      <Arg name="ConceptClassRestriction">Protein</Arg>
-      <Arg name="DataSourceRestriction">ENSEMBL_PLANTS</Arg>
-    </Mapping>
-    <Transformer name="relationcollapser">
-      <Arg name="CloneAttributes">true</Arg>
-      <Arg name="CopyTagReferences">true</Arg>
-      <Arg name="graphId">default</Arg>
-      <Arg name="RelationType">collapse_me</Arg>
-    </Transformer>
-    <Export name="oxl">
-      <Arg name="pretty">true</Arg>
-      <Arg name="ExportIsolatedConcepts">true</Arg>
-      <Arg name="GZip">true</Arg>
-      <Arg name="ExportFile">qtlnetminer/organisms/Brassicaoleracea/Brassicaoleracea.oxl</Arg>
-      <Arg name="graphId">default</Arg>
-    </Export>
-    <Export name="graphinfo">
-      <Arg name="ExportFile">qtlnetminer/organisms/Brassicaoleracea/Brassicaoleracea_Report.xml</Arg>
-      <Arg name="graphId">default</Arg>
-    </Export>
-  </Workflow>
-</Ondex>
-```
 This will compare the accessions of all concepts/nodes in the network and merge them if they are identical. The output is a single network linking genes, proteins and domains.
 
 The Brassicaoleracea_Report.xml is XML without any linebreaks, here's a piece of Python to pretty-print the XML:
