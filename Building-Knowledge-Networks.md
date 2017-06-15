@@ -1,4 +1,4 @@
-The KnetMiner tool requires as input a genome-scale knowledge network (GSKN). Here we describe the steps involved in building a GSKN for your species and linking it up with model species networks created by the Hassani-Pak lab at [Rothamsted](https://www.rothamsted.ac.uk/computational-and-analytical-sciences). GSKNs can be created using either the Ondex Desktop or Command Line Interface (CLI). This guide will use the Ondex CLI to build networks and Ondex Desktop to inspects networks. 
+The KnetMiner tool requires as input a genome-scale knowledge network (GSKN). Here we describe the steps involved in building a GSKN for a new species and linking it up with model species networks created by the Hassani-Pak lab at [Rothamsted](https://www.rothamsted.ac.uk/computational-and-analytical-sciences). GSKNs can be created using either the Ondex Desktop or Command Line Interface (CLI). This guide will use the Ondex CLI to build networks and Ondex Desktop to inspects networks. 
 
 
 ## Software Requirements
