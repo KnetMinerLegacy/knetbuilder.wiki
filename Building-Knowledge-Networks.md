@@ -51,9 +51,9 @@ Here we describe how to build a core network of genes, proteins and domains for 
 
 ### Gene-Protein
 
-Download the gff3 and protein fasta files, and unzip if they are zipped. There is a Ondex parser plugin, called `fastagff`, that we can use to create a gene-protein network. The parser has following parameters:
+Download the gff3 and protein fasta files, and unzip if they are zipped. There is a Ondex parser plugin, called `fastagff`, that we can use to create a gene-protein network. The parser has the following parameters:
 
-*Fastagff parameters*
+*Fastagff parser parameters*:
  - GFF3 File: Path to GFF3
  - Fasta File: Path to peptide FASTA 
  - Mapping File: Path to tabular id mapping file. Required if protein ids are not equal to gene_id.x
@@ -101,7 +101,7 @@ To run the workflow go to the Ondex-CLI root folder and type:
 
   `bash runme.sh knetminer-data/organisms/Maize/Gene-Protein/my_workflow.xml`
 
-The above command requires the knetminer-data folder to be located within the Ondex-CLI root folder. Once the workflow has completed, it should create a `Gene-Protein.oxl` in the folder specified by the OXL Exporter. You can open this file in Ondex Desktop and use the Ondex Metagraph and Legend (see Figure below) for some useful information. Check: Are the gene and protein numbers same as in the gff and fasta file? Are the gene and protein concepts connected via a relation? Search for certain gene names and check if gene/protein names are correct?
+The above command requires the knetminer-data folder to be located within the Ondex-CLI root folder. Once the workflow has completed, it should create a `Gene-Protein.oxl` in the folder specified by the OXL Exporter. You can open this file in Ondex Desktop and use the Ondex Metagraph and Legend (see Figure below) for some useful information. _Check:_ Are the gene and protein numbers same as in the gff and fasta file? Are the gene and protein concepts connected via a relation? Search for certain gene names and check if gene/protein names are correct?
 
 ![Ondex Metagraph and Legend](https://user-images.githubusercontent.com/5624714/27186069-2e37e446-51df-11e7-8ec4-128a227dae94.png)
 
