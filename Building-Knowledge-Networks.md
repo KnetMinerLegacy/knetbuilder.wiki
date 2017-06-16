@@ -29,10 +29,10 @@ knetminer-data
 | 
 |-- organisms (organism-specific information)
 |   |
-|   |-- Maize (this is our newly created folder in which we'll work)
-|   |   |-- Gene-Protein (gene-protein network)
-|   |   |-- Protein-Domain (protein-domain network)
-|   |   |-- pubmed (species-specific publications from MEDLINE/PubMed) 
+|   |-- Maize (subfolders contain data, workflow and network)
+|   |   |-- Gene-Protein (maize gff3, fasta)
+|   |   |-- Protein-Domain (maize protein-domains in tabular format)
+|   |   |-- PubMed (maize publications from PubMed in XML format) 
 |   |
 |   |-- Arabidopsis ()
 |
@@ -40,8 +40,8 @@ knetminer-data
 |
 |-- knets (workflows and GSKNs for KnetMiner)
 |   |
-|   |-- Maize (Ondex workflow for building MaizeKNET)
-|   |-- Arabidopsis (the Arabidopsis GSKN is here)
+|   |-- Maize (Maize GSKN workflow and OXL file)
+|   |-- Arabidopsis (Arabidopsis GSKN workflow and OXL file)
 ```
 
 
