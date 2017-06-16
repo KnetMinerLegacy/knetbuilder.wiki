@@ -1,4 +1,4 @@
-The KnetMiner tool requires as input a genome-scale knowledge network (GSKN) as published in [Hassani-Pak et al. 2016](http://www.sciencedirect.com/science/article/pii/S2212066116300308). Here we provide an overview of the steps involved in building GSKNs for new species and linking it up with model species networks. GSKNs can be created using either the Ondex Desktop or Command Line Interface (CLI). This guide will use the Ondex CLI to build knowledge networks and Ondex Desktop to inspects them. 
+The KnetMiner web application requires as input a genome-scale knowledge network (GSKN) as published in [Hassani-Pak et al. 2016](http://www.sciencedirect.com/science/article/pii/S2212066116300308). Here we provide an overview of the steps involved in building GSKNs for new species and linking it up with model species networks. GSKNs can be created using either the Ondex Desktop or Command Line Interface (CLI). This guide will use the Ondex CLI to build knowledge networks and Ondex Desktop to inspects them. 
 
 ## Software Requirements
  - Linux server with 16GB RAM or more
@@ -47,7 +47,7 @@ knetminer-data
 
 ## Your Organism Data
 
-Here we describe how to build a core network of genes, proteins and domains for a particular organism. As example organism, we are going to use _Zea Mays_.
+Here we describe how to build a core network of genes, proteins and domains for a particular organism. As an example organism, we are going to use _Zea Mays_.
 
 ### Gene-Protein
 
