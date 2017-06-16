@@ -375,7 +375,13 @@ Again we skip the workflow to create a network with BLAST relations at this poin
 
 ## Integrating all networks into one massive network
 
-At this stage, we have described how to parse individual fasta/gff files and different tabular files into knowledge networks. The individual networks contain gene-[enc]-protein, protein-[has]-domain, protein-[ortho]-protein and protein-[blast]-protein relations. We are now going to merge these four networks into one Maize network and link it up to a pre-integrated reference network for Arabidopis and UniProt Plants. 
+At this stage, we have described how to parse individual fasta/gff files and different tabular files into knowledge networks. The individual networks contain following information types
+* gene-[enc]-protein
+* protein-[has]-domain
+* protein-[ortho]-protein
+* protein-[blast]-protein
+
+We are now going to merge these individual networks into one Maize network and link it up to a pre-integrated reference network for Arabidopis and UniProt Plants. 
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
