@@ -1,9 +1,9 @@
 There are two ways to run/debug ONDEX code from Eclipse (other IDEs should be similar to what we're going to describe here): one is by starting an ONDEX application (or Maven tests) from out of Eclipse, using the line commands and the [Java debugger protocol](http://docs.oracle.com/javase/1.5.0/docs/guide/jpda/jdwp-spec.html), the other is by starting an application (or a JUnit test) from within Eclipse, using a run/debug configuration.
 
 
-## Setting
+## Settings
 
-We will assume you have the [M2E Eclipse plug-in for Maven](http://www.eclipse.org/m2e/) and that you used it to import the ONDEX-Related projects you are interesed in by:
+We will assume you have the [M2E Eclipse plug-in for Maven](http://www.eclipse.org/m2e/) and that you've used it to import the ONDEX-Related projects you are interested in by the steps:
 
 1. Clone from [GitHub](https://github.com/Rothamsted/ondex-knet-builder) to your local directory. From now on, `ondex-knet-builder` will refer to the directory where you put this clone.
 1. Eclipse -> File -> Import -> Existing Maven Projects -> <the directory you cloned>
@@ -27,8 +27,8 @@ java -Xdebug -Xnoagent -Djava.compiler=NONE -Xrunjdwp:transport=dt_socket,server
 ```
 
 and then issue `./runme.sh` again. You will see that the JVM stops, it has started a debugger server, which is waiting for a connection from a client supporting the Java debugger protocol. This will be Eclipse and the protocol accepts commands like "let's go ahead", "set a breakpoint here", "run one line ahead only". You'll be able to send out these commands from Eclipse, the usual graphical way.
-1. In Eclipse select Run -> Debug Configurations... -> Java Remote Application. Create a new item like 'ONDEX Remote', set `knet::launcher` as project, set the 5005 connection port. In the source section of this panel, add any projects that you need to debug and for which you need that this configuration is able to see the source code (e.g., if you're debugging a plug-in, add that plug-in there). This is not used to manage dependencies (that is already being done by the JVM you launched at the previous step), but it's used by Eclipse to show you source files when the debugger tells it things like 'I'm stopped at this point'.
-1. Click on the `Run` button. You should see things moving on on the shell window. If you select the 'Debug Perspective' in Eclipse, you should see processes and threads that Eclipse sees running. You can stop them, watch variables and execution stack, single-step the execution, set breakpoints etc, as usually.
+1. In Eclipse, select Run -> Debug Configurations... -> Java Remote Application. Create a new item like 'ONDEX Remote', set `knet::launcher` as project, set the 5005 connection port. In the source section of this panel, add any projects that you need to debug and for which you need that this configuration is able to see the source code (e.g., if you're debugging a plug-in, add that plug-in there). This is not used to manage dependencies (that is already being done by the JVM you launched at the previous step), but it's used by Eclipse to show you source files when the debugger tells it things like 'I've stopped at this point'.
+1. Click on the `Run` button. You should see things moving on on the shell window. If you select the 'Debug Perspective' in Eclipse, you should see processes and threads that Eclipse sees running. You can stop them, watch variables and execution stack, single-step the execution, set breakpoints etc, as usual.
 
 
 ### Debug from another host/server.
@@ -94,11 +94,9 @@ You shouldn't need options in the classpath section. The same reasoning we made 
 
 ### Debug a JUnit test
 
-Similarly to the above cases, right-click on the test class or test method and issue Debug As -> JUnit Test. A new debug configuration will be created, possibly adjust its parameters as explained above.
+Similarly to the above cases, right-click on the test class or test method and issue `Debug As -> JUnit Test`. A new debug configuration will be created, possibly adjust its parameters as explained above.
 
 
-***
-
-### _Note:_ To run Ondex Integrator via **Netbeans** IDE:
- * In Netbeans, under `Ondex + Integrator/Workflow tool` module -> `Run` -> `VM Options`, set: `-Xmx6G -Dondex.dir="D:\Program Files (x86)\Ondex\data"`  (same as in the past, but could also use ondex.dir in installer/target/)
+### _Note_: To run Ondex Integrator via **Netbeans** IDE:
+ * In Netbeans, under `Ondex + Integrator/Workflow tool` module -> `Run` -> `VM Options`, set: `-Xmx6G -Dondex.dir="D:\Program Files (x86)\Ondex\data"`  (same as in the past, but could also use `ondex.dir` in `installer/target/`)
  * under `Ondex + Integrator/Workflow tool` module -> `Run` -> `Arguments`, add: `--plugins "D:\GitHub_repos\ondex-knet-builder\installer\target\plugins"` (to use plugins built at runtime within repo)
