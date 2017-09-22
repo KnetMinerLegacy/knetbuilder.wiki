@@ -1,6 +1,23 @@
-# OWL Parser Plugin - OWL Mapping Guide
+# OWL Parser Plugin - OWL Mapping Guide
 
-# Introduction
+* [OWL Parser Plugin \- OWL Mapping Guide](#owl-parser-plugin---owl-mapping-guide)
+* [Introduction](#introduction)
+  * [The Generic Parser Library](#the-generic-parser-library)
+  * [Spring\-based Configuration](#spring-based-configuration)
+* [The OWL Parser](#the-owl-parser)
+    * [Linkers](#linkers)
+    * [Roots in the OWLMapper](#roots-in-the-owlmapper)
+  * [Concept and Concept Class mappers](#concept-and-concept-class-mappers)
+  * [Text properties](#text-properties)
+  * [Accessions, Names, Data Sources](#accessions-names-data-sources)
+  * [Other OBO common mappers](#other-obo-common-mappers)
+* [Miscellanea](#miscellanea)
+  * [Relation Inverter](#relation-inverter)
+  * [Namespaces Helper](#namespaces-helper)
+  * [Default Jena model](#default-jena-model)
+  
+
+# Introduction
 
 The [OWL Parser plug-in](https://github.com/Rothamsted/ondex-knet-builder/tree/master/modules/owl-parser) (included in the [ONDEX Desktop](TODO) and [ONDEX command line](TODO) applications), allows to load and map [OWL ontologies](TODO), encoded as OWL files, into ONDEX, as knowledge networks. Currently OWL classes are mapped to ONDEX concepts, the ONDEX
 concept classes such concepts are instance of can be defined as constants (e.g., "Trait Ontology Term"), or can be mapped from the top-most classes in an OWL ontology (e.g., "GO Biological Process").
@@ -58,7 +75,7 @@ Elements of the OWL mapper configuration are the concept class mapper and the co
 `defaultOwlMapper` is the bean configured in the `default_mappings.xml` file. In downstream files this configuration is inherited to define the bean named `owlMapper`, which is the one the plugi-in picks up to start parsing an OWL document. In Spring this inheritance is polymorphic: if you define your custom `conceptMapper`, this will override the default and will be the one assigned to the corresponding property above, thanks to the fact it's named in the `ref` attribute.
 
 
-### linkers
+### Linkers
 
 Both the `owl:subClass` scanner and other scanners are configured in the OWL mapper by means of linkers, i.e., the `linkers` property of `OWLMapper`. For instance, this configuration follows suclasses and [part-of relationships](https://github.com/Rothamsted/ondex-knet-builder/blob/master/modules/owl-parser/src/main/java/net/sourceforge/ondex/parser/owl/OWLSomeScanner.java):
 
@@ -204,7 +221,9 @@ Here, the root classes are rarely used to directly instantiate annotations and a
 [OWLTopConceptClassMapper](https://github.com/Rothamsted/ondex-knet-builder/blob/master/modules/owl-parser/src/main/java/net/sourceforge/ondex/parser/owl/OWLTopConceptClassMapper.java) is the default concept class mapper that is used in such cases: this spawns a new concept class upon each new top class that the explorer mapper meets (i.e., when it meets classes like 'biological process') and then passes this concept class generated at the top of a subtree to all the subclasses that are reached from that top level (i.e., all the classes under the bio-process subtree become concepts that instantiate the bio-process concept class).
 This is repeated for each subtree (i.e., 'molecular function' and 'cellular compartment' subtrees receive their own concept classes; that happens thanks to the 'prototype' scope used in Spring configuration for the `OWLTopConceptClassMapper`-associated bean).
 
+
 ## Concept and Concept Class mappers
+
 As you have seen above, the `OWLMapper` is expected to be populated with a concept class mapper and a concept mapper. These turn an `owl:Class` in a `.owl` file into respective ONDEX entities. Most of OWL classes are interpreted as ONDEX concepts, a few might be mapped to concept classes, depending on the criteria configured in the previous section.
 
 We have already met an example of concept class mapper in the previous section, the `ConstantConceptClassMapper` used to define the 'trait ontology term'. Here it is another example, the already mentioned `OWLTopConceptClassMapper`:
@@ -234,7 +253,7 @@ A concept mapper (as many mappers in the parser architecture) works with the sam
 Internally, the `DefaultConceptMapper` has a method that receives a concept class mapper, which is then used upon the building of a new concept. The `OWLMapper` invokes that method using the the concept class mapper configured as explained above.
 
 
-## Text properties
+## Text properties
 
 In the mappers described above there are many string mappers like descriptionMapper. They're configured like:
 
@@ -248,7 +267,7 @@ In the mappers described above there are many string mappers like descriptionMap
 the `OWLTextMapper` receives an RDF node (e.g. the URI of an `owl:Class`) and then extracts the value of a literal OWL property attached to that node (`obo:IAO_0000115` in this case). So, you might configure different text mappers to extract different textual properties (e.g., `rdfs:label`, `rdfs:comment`). In the `default_mappings.xml` file this mechanism is used to define mapping of common OBO properties (e.g., `oboInOwl:hasExactSynonym`).
 
 
-## Accessions, Names, Data Sources
+## Accessions, Names, Data Sources
 
 Further mappers that you find in the default configuration files are:
 
@@ -356,7 +375,7 @@ defined as linker, so this bean, or your own extension, can be attached to an `O
 
   - part-of and regulation relationships. These are defined in a similar way, using either the `OWLEqIntersctScanner` or the [`OWLSomeScanner`](https://github.com/Rothamsted/ondex-knet-builder/blob/master/modules/owl-parser/src/main/java/net/sourceforge/ondex/parser/owl/OWLSomeScanner.java) (already mentioned above).
 
-# Miscellanea
+# Miscellanea
 
 ## Relation Inverter
 
@@ -378,7 +397,9 @@ This is currently used with the is-a relationship:
 
 The baseMapper property maps two concepts (about OWL classes) to a relation with constant type. This mapper is used by the `OWLMapper`, which calls it in the top-down order, that is, if there is a relation like `A rdfs:subClassOf B`, it invokes this relation mapper passing B, A (because it traverses the OWL hierarchy top-down). Without `InvertingConceptRelMapper`, this invocation would produce `B is-a A`, which is obviusly wrong and we fix the problem this way. The inverting mapper just invokes its base relation mapper reverting the parameters it receives.
 
-## Namespaces Helper
+
+## Namespaces Helper
+
 You might have already noticed expressions like `"#{ns.iri ( 'oboInOwl:hasExactSynonym' )}"`. This is Spring Beans syntax. `ns` is defined as an instance of [`NamespaceUtils`](TODO), which is a utility class to expand RDF/XML namespace-using URIs to their full form. A number of common namespaces are defined [here](TODO) and [here](TODO). As you can see, this is based on the [Java SPI mechanism](TODO). You can add further namespaces  (to be expanded later) in a Spring configuration this way:
 
 ```xml
