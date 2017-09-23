@@ -15,7 +15,7 @@
   * [Relation Inverter](#relation-inverter)
   * [Namespaces Helper](#namespaces-helper)
   * [Default Jena model](#default-jena-model)
-  
+
 
 # Introduction
 
@@ -401,7 +401,7 @@ The baseMapper property maps two concepts (about OWL classes) to a relation with
 
 ## Namespaces Helper
 
-You might have already noticed expressions like `"#{ns.iri ( 'oboInOwl:hasExactSynonym' )}"`. This is Spring Beans syntax. `ns` is defined as an instance of [`NamespaceUtils`](TODO), which is a utility class to expand RDF/XML namespace-using URIs to their full form. A number of common namespaces are defined [here](TODO) and [here](TODO). As you can see, this is based on the [Java SPI mechanism](TODO). You can add further namespaces  (to be expanded later) in a Spring configuration this way:
+You might have already noticed expressions like `"#{ns.iri ( 'oboInOwl:hasExactSynonym' )}"`. This is [Spring Beans syntax](https://docs.spring.io/spring-integration/reference/html/spel.html). `ns` is defined as an instance of [`NamespaceUtils`](https://github.com/marco-brandizi/rdfutils/blob/master/rdfutils-core/src/main/java/info/marcobrandizi/rdfutils/namespaces/NamespaceUtils.java), which is a utility class to expand RDF/XML namespace-using URIs to their full form. A number of common namespaces are defined [here](https://github.com/marco-brandizi/rdfutils/blob/master/rdfutils-core/src/main/java/info/marcobrandizi/rdfutils/namespaces/CommonNamespaces.java) and [here](https://github.com/Rothamsted/ondex-knet-builder/blob/master/modules/owl-parser/src/main/java/net/sourceforge/ondex/parser/owl/ONDEXNamespaces.java). As you can see, this is based on the [Java SPI mechanism](https://docs.oracle.com/javase/tutorial/sound/SPI-intro.html). You can add further namespaces  (to be expanded later) in a Spring configuration this way:
 
 ```xml
 <bean class="org.springframework.beans.factory.config.MethodInvokingFactoryBean">
@@ -422,7 +422,7 @@ You might have already noticed expressions like `"#{ns.iri ( 'oboInOwl:hasExactS
 
 TODO: I've never tested this approach.
 
-TO ONDEX developers: this is purely Spring-based. Another way is adding the [default namespaces in the OWL parser](TODO).
+TO ONDEX developers: this is the purely Spring-based way. An alternative is adding the [default namespaces in the OWL parser](https://github.com/Rothamsted/ondex-knet-builder/blob/master/modules/owl-parser/src/main/java/net/sourceforge/ondex/parser/owl/ONDEXNamespaces.java).
 
 
 ## Default Jena model
