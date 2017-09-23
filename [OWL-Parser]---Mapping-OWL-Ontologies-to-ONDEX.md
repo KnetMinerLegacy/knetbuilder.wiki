@@ -40,22 +40,23 @@ The OWL parser is one example of how the generic parser can be used to implement
 
 The Generic Parser Library is designed to be used with an [IoC container](https://docs.spring.io/spring/docs/current/spring-framework-reference/html/beans.html#beans-basics) for tasks like defining specific components to parse a file (e.g., the [OWL mapper](https://github.com/Rothamsted/ondex-knet-builder/blob/master/modules/owl-parser/src/main/java/net/sourceforge/ondex/parser/owl/OWLMapper.java), a CSV mapper) and its format-specific parameters, examples:
   - which columns in a CSV format must be mapped to concept names and what are the data sources for such names (hypothetical example, maybe we will rewrite the [CSV parser](https://github.com/Rothamsted/ondex-knet-builder/tree/master/modules/owl-parser) using this approach)
-  - mapping the different ways OWL ontologies represent accessions using properties like [`dcterms:identifier`](http://dublincore.org/documents/dcmi-terms/#terms-identifier), or more domain-specific properties like [`oboInOwl:id`](TODO).
+  - mapping the different ways OWL ontologies represent accessions using properties like `[dcterms:identifier](http://dublincore.org/documents/dcmi-terms/#terms-identifier)`, or more domain-specific properties like `[oboInOwl:id](http://www.geneontology.org/formats/oboInOwl)`.
 
-More specifically, we are already using [Spring Beans and its XML format](https://docs.spring.io/spring/docs/current/spring-framework-reference/html/beans.html) to configure the OWL parser with different OWL/OBO ontologies, as we show in the next sections. Since the components that are configured in Spring XML files are instances of [JavaBeans](https://en.wikipedia.org/wiki/JavaBeans), you can understand what you can put in such XML by looking at class interfaces. For instance, the bean [`defaultOwlMapper`](https://github.com/Rothamsted/ondex-knet-builder/blob/master/modules/owl-parser/src/main/assembly/resources/config/default_mappings.xml#L28) is based on the [OWLMapper JavaBean](https://github.com/Rothamsted/ondex-knet-builder/blob/master/modules/owl-parser/src/main/java/net/sourceforge/ondex/parser/owl/OWLMapper.java), hence the corresponding XML can have `<property name="rootsScanner">` as child element (`getRootsScanner()`/`setRootsScanner()` are public methods of the parent class).
+More specifically, we are already using [Spring Beans and its XML format](https://docs.spring.io/spring/docs/current/spring-framework-reference/html/beans.html) to configure the OWL parser with different OWL/OBO ontologies, as we show in the following sections. Since the components that are configured in Spring XML files are instances of [JavaBeans](https://en.wikipedia.org/wiki/JavaBeans), you can understand what you can put in such XML by looking at Java class and interface definitions. For instance, the bean [defaultOwlMapper](https://github.com/Rothamsted/ondex-knet-builder/blob/master/modules/owl-parser/src/main/assembly/resources/config/default_mappings.xml#L28) is based on the [OWLMapper JavaBean](https://github.com/Rothamsted/ondex-knet-builder/blob/master/modules/owl-parser/src/main/java/net/sourceforge/ondex/parser/owl/OWLMapper.java), hence the corresponding XML can have `<property name="rootsScanner">` as child element (`getRootsScanner()`/`setRootsScanner()` are public methods of the parent class).
 
-One thing to add about is that IDEs have nice tools to edit Spring files (for instance, see the [Spring Tool Suite](https://docs.spring.io/sts/nan/latest/NewAndNoteworthy.html) for Eclipse).
+One thing to add is that IDEs have nice tools to edit Spring files (for instance, see the [Spring Tool Suite](https://docs.spring.io/sts/nan/latest/NewAndNoteworthy.html) for Eclipse).
 
 
 # The OWL Parser
 
-As said above, the OWL parser is based on the parser library, OWL-specific extensions of it, XML Spring Bean files used to configure such parser components against the specific ontology that you need to import in ONDEX (e.g., Gene Ontology, Trait Ontology). Each of such ontologies require an XML configuration file. This, in turn might use the Spring `<import>` element. Typically, an [OWL/OBO ontology](http://obofoundry.org/) is configured by means of a top file for the ontology, which imports the [obo\_common\_mappings.xml](https://github.com/Rothamsted/ondex-knet-builder/blob/master/modules/owl-parser/src/main/assembly/resources/config/obo_common_mappings.xml), which, in turn, leverages [default\_mappings.xml](https://github.com/Rothamsted/ondex-knet-builder/blob/master/modules/owl-parser/src/main/assembly/resources/config/default_mappings.xml). These should have an obvious meaning, details are given in the follow.
+As said above, the OWL parser is based on the parser library, and it is an OWL-specific extensions of it. XML Spring Bean files used to configure such parser components against the specific ontology that you need to import in ONDEX (e.g., Gene Ontology, Trait Ontology). Each of such ontologies requires an XML configuration file. This, in turn, might use the Spring `<import>` element. Typically, an [OWL/OBO ontology](http://obofoundry.org/) is configured by means of a top file for the ontology, which imports the [obo\_common\_mappings.xml](https://github.com/Rothamsted/ondex-knet-builder/blob/master/modules/owl-parser/src/main/assembly/resources/config/obo_common_mappings.xml), which, in turn, leverages [default\_mappings.xml](https://github.com/Rothamsted/ondex-knet-builder/blob/master/modules/owl-parser/src/main/assembly/resources/config/default_mappings.xml). These should have an obvious meaning, details are given in the follow.
 
 
 ## The entry point OWLMapper, a.k.a. the Exploring Mapper
-An OWL parser is essentially an instance of the class [OWLMapper JavaBean](https://github.com/Rothamsted/ondex-knet-builder/blob/master/modules/owl-parser/src/main/java/net/sourceforge/ondex/parser/owl/OWLMapper.java), which, in turn, is a subclass of [ExploringMapper](https://github.com/Rothamsted/ondex-base/blob/master/core/parser-api/src/main/java/net/sourceforge/ondex/parser/ExploringMapper.java). As you can read in its Javadoc, this parses an input document through the exploration of a tree-like graph, starting from top/source nodes and following configured link types. In the case of OWL, the process will start from top-level OWL classes in an `rdfs:subClass` hierarchy and will proceed toward leaf nodes.
 
-Elements of the OWL mapper configuration are the concept class mapper and the concept mapper:
+An OWL parser is essentially an instance of the class [OWLMapper JavaBean](https://github.com/Rothamsted/ondex-knet-builder/blob/master/modules/owl-parser/src/main/java/net/sourceforge/ondex/parser/owl/OWLMapper.java), which, in turn, is a subclass of [ExploringMapper](https://github.com/Rothamsted/ondex-base/blob/master/core/parser-api/src/main/java/net/sourceforge/ondex/parser/ExploringMapper.java). As you can read in its Javadoc, this assumes the data format to parse is organised as graph, so it can parse an input document starting from top/entry source nodes and following configured link types. In the case of OWL, the process will start from top-level OWL classes in an `rdfs:subClass` hierarchy and will proceed toward leaf nodes. Variants are possibile by configuring the exploration of additional links, such as axioms representing the part-of relationship between instances of two classes.
+
+A concept class mapper and concept mapper are among the most basic element the OWL mapper is equpped with. This is how it looks like in the Spring XML configuration:
 
 ```xml
 <!-- This is in default_mappings.xml -->
@@ -72,12 +73,12 @@ Elements of the OWL mapper configuration are the concept class mapper and the co
 ...
 ```
 
-`defaultOwlMapper` is the bean configured in the `default_mappings.xml` file. In downstream files this configuration is inherited to define the bean named `owlMapper`, which is the one the plugi-in picks up to start parsing an OWL document. In Spring this inheritance is polymorphic: if you define your custom `conceptMapper`, this will override the default and will be the one assigned to the corresponding property above, thanks to the fact it's named in the `ref` attribute.
+`defaultOwlMapper` is the bean configured in the `default_mappings.xml` file. In downstream files, this configuration is inherited and used to define the bean named `owlMapper`, which is the one the plug-in picks up to start parsing an OWL document. In Spring this inheritance is polymorphic: if you define your custom `conceptMapper`, this will override the default and will be the one assigned to the corresponding property above, thanks to the fact it's named in the `ref` attribute. This polymorphism is widely used to factorise common configurations in our files and inherit from them as much as possible in OWL-specific configurations.
 
 
 ### Linkers
 
-Both the `owl:subClass` scanner and other scanners are configured in the OWL mapper by means of linkers, i.e., the `linkers` property of `OWLMapper`. For instance, this configuration follows suclasses and [part-of relationships](https://github.com/Rothamsted/ondex-knet-builder/blob/master/modules/owl-parser/src/main/java/net/sourceforge/ondex/parser/owl/OWLSomeScanner.java):
+Both the `owl:subClass` scanner and other scanners are configured in the OWL mapper by means of linkers, i.e., the `linkers` property of `OWLMapper`. For instance, the following configuration explores both suclasses and [part-of relationships](https://github.com/Rothamsted/ondex-knet-builder/blob/master/modules/owl-parser/src/main/java/net/sourceforge/ondex/parser/owl/OWLSomeScanner.java):
 
 ```xml
 <!-- This is in default_mappings.xml -->
@@ -150,7 +151,7 @@ As you can see, beans can be flexibly configured and combined by using Spring me
 
 ### Roots in the OWLMapper
 
-The explorer mapper has two ways to map roots elements to ONDEX, depending on how the property `doMapRootsToConcepts`.
+The explorer mapper has two ways to map roots elements to ONDEX, depending on how the property `doMapRootsToConcepts` is set.
 
 The following, taken from the Trait Ontology configuration, is the typical case where you want this property to be true:
 
@@ -185,7 +186,7 @@ The following, taken from the Trait Ontology configuration, is the typical case 
 In practice, all the TO classes are mapped to ONDEX concepts, including 'Plant Trait', and all concepts will become instances of the ONDEX concept class 'Trait Ontology Term'. You typically want this when the root OWL classes in your ontology can be used as instances and are not conceptually separated from the rest of the ontology, i.e., a biological sample can be annotated with "Plant Trait".
 
 
-A second way to map roots is when `doMapRootsToConcepts` is false. This is an example from the [Gene Ontology configuration](TODO):
+A second way to map roots is when `doMapRootsToConcepts` is false. This is an example from the [Gene Ontology configuration](https://github.com/Rothamsted/ondex-knet-builder/blob/master/modules/owl-parser/src/main/assembly/resources/config/go_cfg.xml):
 
 ```xml
 <bean id = "owlMapper" parent = "defaultOwlMapper">
@@ -216,7 +217,7 @@ A second way to map roots is when `doMapRootsToConcepts` is false. This is an ex
 </bean>
 ```
 
-Here, the root classes are rarely used to directly instantiate annotations and are conceptually separated from their subclasses, i.e., 'surface binding' has an instantive nature with respect to 'biological process' and you rarely finds biological entities annotated with the latter directly. Hence, the result of the above mapping is to have concept classes like 'biological process' and no concept corresponding to biological processes.
+Here, the root classes are rarely used to directly instantiate annotations and are conceptually separated from their subclasses, i.e., 'surface binding' has an instantive nature with respect to 'biological process' and you rarely find biological entities annotated with the latter directly. Hence, the result of the above mapping is to have concept classes like 'biological process' and no concept corresponding to biological processes (hence the ONDEX concept hierarchy starts from the direct subclasses of biological process).
 
 [OWLTopConceptClassMapper](https://github.com/Rothamsted/ondex-knet-builder/blob/master/modules/owl-parser/src/main/java/net/sourceforge/ondex/parser/owl/OWLTopConceptClassMapper.java) is the default concept class mapper that is used in such cases: this spawns a new concept class upon each new top class that the explorer mapper meets (i.e., when it meets classes like 'biological process') and then passes this concept class generated at the top of a subtree to all the subclasses that are reached from that top level (i.e., all the classes under the bio-process subtree become concepts that instantiate the bio-process concept class).
 This is repeated for each subtree (i.e., 'molecular function' and 'cellular compartment' subtrees receive their own concept classes; that happens thanks to the 'prototype' scope used in Spring configuration for the `OWLTopConceptClassMapper`-associated bean).
