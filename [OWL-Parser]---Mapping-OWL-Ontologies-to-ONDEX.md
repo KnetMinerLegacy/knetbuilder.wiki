@@ -277,8 +277,7 @@ meets (i.e., when it meets classes like 'biological process') and then passes th
 the top of a subtree to all the subclasses that are reached from that top level (i.e., all the classes under
 the bio-process subtree become concepts that instantiate the bio-process concept class).
 This is repeated for each subtree (i.e., 'molecular function' and 'cellular compartment' subtrees receive
-their own concept classes; that happens thanks to the 'prototype' scope used in Spring configuration for the
-`OWLTopConceptClassMapper`-associated bean).
+their own concept classes).
 
 
 ## Concept and Concept Class mappers
@@ -301,15 +300,15 @@ mentioned `OWLTopConceptClassMapper`:
 ```
 As described above this is used on the top of a subtree, the RDF describing the subtree's root class (e.g.,
 'Biological Process') is passed to the mapper, which, in turn, sends it to its component mappers (e.g.,
-`idMapper`, described below). These use the source RDF to gather the bit of information within their
-competence (IDs, names, etc) and eventually returns ONDEX entities based on them (Java strings,
-[ConceptAccession](https://github.com/Rothamsted/ondex-base/blob/master/core/api/src/main/java/net/sourceforge/ondex/core/ConceptAccession.java)s). At this point the concept class mapper takes these ONDEX bits and builds
+`idMapper`, `nameMapper`). The component mappers use the source RDF to gather the bit of information within their
+competence (IDs, names, etc) and eventually return ONDEX entities based on it (eg, Java strings,
+[ConceptAccession](https://github.com/Rothamsted/ondex-base/blob/master/core/api/src/main/java/net/sourceforge/ondex/core/ConceptAccession.java)s). At this point, the concept class mapper takes these ONDEX bits and builds
 a new ONDEX concept class. The `OWLMapper` uses such concept class whenever it needs, that is, whenever it has
-to build a concept from a new `owl:Class` it meets. As said above the stateful behaviour of
+to build a concept from a new `owl:Class` it meets. The stateful behaviour of
 `OWLTopConceptClassMapper` ensures it generates a new concept class only the first time its mapping method is
-invoked (i.e., upn the top class in a subtree).
+invoked (i.e., upon the top class in a subtree).
 
-A concept mapper (as many mappers in the parser architecture) works with the same composing approach. This is
+A concept mapper (as many mappers in the parser architecture) works according to the same composing approach. This is
 the default available in the OWL parser:
 
 ```xml
@@ -324,7 +323,7 @@ the default available in the OWL parser:
 ```
 
 Internally, the `DefaultConceptMapper` has a method that receives a concept class mapper, which is then used
-upon the building of a new concept. The `OWLMapper` invokes that method using the the concept class mapper
+for building new concept. The `OWLMapper` invokes that method using the concept class mapper,
 configured as explained above.
 
 
@@ -342,7 +341,7 @@ In the mappers described above there are many string mappers like descriptionMap
 the `OWLTextMapper` receives an RDF node (e.g. the URI of an `owl:Class`) and then extracts the value of a
 literal OWL property attached to that node (`obo:IAO_0000115` in this case). So, you might configure different
 text mappers to extract different textual properties (e.g., `rdfs:label`, `rdfs:comment`). In the
-`default_mappings.xml` file this mechanism is used to define mapping of common OBO properties (e.g.,
+`default_mappings.xml` file this mechanism is used to define mappings for common OBO properties (e.g.,
   `oboInOwl:hasExactSynonym`).
 
 
@@ -350,8 +349,8 @@ text mappers to extract different textual properties (e.g., `rdfs:label`, `rdfs:
 
 Further mappers that you find in the default configuration files are:
 
-  * Accessions mapper, which provides accessions to populate an ONDEX concept. For OBO ontologies, this default
-configurations are provided:
+  * *Accessions mapper*, which provide accessions to populate an ONDEX concept. For OBO ontologies, this default
+configurations is provided:
 
 ```xml
 <!-- Common accession mappers -->
@@ -370,7 +369,7 @@ configurations are provided:
 </bean>
 ```
 
-These maps the properties `oboInOwl:id` and `oboInOwl:hasAlternativeId`. The `dataSourcePrefix` and
+These beans map the properties `oboInOwl:id` and `oboInOwl:hasAlternativeId`. The `dataSourcePrefix` and
 `dataSourcesMapper` parameters can be used to tailor the mapper to a specific ontology.
 
 `dataSourcePrefix`, if specified, is used to both filter values with a given prefix (e.g., `GO:00002835`), and
@@ -381,7 +380,7 @@ replace (or just add) a prefix of your own (e.g., if it is set to `GenOnt_`, by 
 The `dataSourcesMapper` adds a data source to the accessions that are created by means of the above rules
 (see details below).
 
-In addition to override the default definitions, you can use the composite mapper, to map multiple properties
+In addition to overriding the default definitions, you can use the composite mapper, to map multiple properties
 of an OWL class to multiple types of accessions. This is an example from GO:
 
 ```xml
@@ -404,7 +403,7 @@ of an OWL class to multiple types of accessions. This is an example from GO:
 ```
 
 As you can see, the base `idAccMapper` is inherited to anchor the RDF accession property to `oboInOwl:id`,
-then a specific prefix and source are added.
+then a specific prefix and source are added. Moreover, the example shows how to use the `CompositeAccessionsMapper` to join the results from multiple mappers and return them all to an invoker mapper. There are several [composite components in the generic parser library](https://github.com/Rothamsted/ondex-base/tree/master/core/parser-api/src/main/java/net/sourceforge/ondex/parser) that work this way and can be used wherever a single component of a given type (e.g., a mapper a scanner) is accepted that returns multiple results.
 
   * Names mapper
 
@@ -439,19 +438,20 @@ to define a data source is by means of constants. For example, we have this for 
 
 Prototypes are convenience classes to define ONDEX entities (e.g., data sources, relation types), starting
 from constant value sets. For instance, the DataSourcePrototype just shown contains data that are used to
-instantiate a data source, using some [ONDEXGrap](TODO). This mechanism is managed in the TODO package.
+instantiate a data source, using some [ONDEXGrap](https://github.com/Rothamsted/ondex-base/tree/master/core/base/src/main/java/net/sourceforge/ondex/core/util/prototypes). 
+This mechanism is managed mostlu by means of the `[CachedGraphWrapper](https://github.com/Rothamsted/ondex-base/blob/master/core/base/src/main/java/net/sourceforge/ondex/core/util/CachedGraphWrapper.java)` helper.
 
 
 ## Other OBO common mappers
 
-In addition to the cases shown above (definitions, accesssions, names/synonims), there are a couple of other
+In addition to the cases shown above (definitions, accessions, names/synonyms), there are a couple of other
 OBO-specific mappers, defined in `obo_common_mappings.xml`, to deal with common cases in OBO-based ontologies:
 mappers
 
   - Cross references, e.g., `wpXrefAccMapper` to map Wikipedia references, `pmedXrefAccMapper` to map PMID
   references.
 
-  - Intersection linker, this is used to map declarations of type: A rdfs:subClass (B and C). The mapper is
+  - Intersection linker, this is used to map declarations of type: `A rdfs:subClass (B and C)`. The mapper is
   configured this way:
 
 ```xml
@@ -495,9 +495,8 @@ This is currently used with the is-a relationship:
 The baseMapper property maps two concepts (about OWL classes) to a relation with constant type. This mapper is
 used by the `OWLMapper`, which calls it in the top-down order, that is, if there is a relation like
 `A rdfs:subClassOf B`, it invokes this relation mapper passing B, A (because it traverses the OWL hierarchy
-top-down). Without `InvertingConceptRelMapper`, this invocation would produce `B is-a A`, which is obviusly
-wrong and we fix the problem this way. The inverting mapper just invokes its base relation mapper reverting
-the parameters it receives.
+top-down). Without `InvertingConceptRelMapper`, this invocation would produce `B is-a A`, which is obviously
+wrong and hence we fix the problem with the inverting relation mapper above. This just invokes its base relation mapper (i.e., the `baseMapper`) reverting the parameters it receives.
 
 
 ## Namespaces Helper
@@ -505,12 +504,13 @@ the parameters it receives.
 You might have already noticed expressions like `"#{ns.iri ( 'oboInOwl:hasExactSynonym' )}"`. This is
 [Spring Beans syntax](https://docs.spring.io/spring-integration/reference/html/spel.html). `ns` is defined as
 an instance of
-[`NamespaceUtils`](https://github.com/marco-brandizi/rdfutils/blob/master/rdfutils-core/src/main/java/info/marcobrandizi/rdfutils/namespaces/NamespaceUtils.java), which is a utility class to expand RDF/XML namespace-using
+[`NamespaceUtils`](https://github.com/marco-brandizi/rdfutils/blob/master/rdfutils-core/src/main/java/info/marcobrandizi/rdfutils/namespaces/NamespaceUtils.java), which is an utility class to expand RDF/XML namespace-using
 URIs to their full form. A number of common namespaces are defined
 [here](https://github.com/marco-brandizi/rdfutils/blob/master/rdfutils-core/src/main/java/info/marcobrandizi/rdfutils/namespaces/CommonNamespaces.java) and
 [here](https://github.com/Rothamsted/ondex-knet-builder/blob/master/modules/owl-parser/src/main/java/net/sourceforge/ondex/parser/owl/ONDEXNamespaces.java). As you can see, this is based on the
-[Java SPI mechanism](https://docs.oracle.com/javase/tutorial/sound/SPI-intro.html). You can add further
-namespaces  (to be expanded later) in a Spring configuration this way:
+[Java SPI mechanism](https://docs.oracle.com/javase/tutorial/sound/SPI-intro.html).
+
+You can add further namespaces in a Spring configuration (to be expanded later by meanse of the same SpEL syntax above) this way:
 
 ```xml
 <bean class="org.springframework.beans.factory.config.MethodInvokingFactoryBean">
@@ -532,8 +532,7 @@ namespaces  (to be expanded later) in a Spring configuration this way:
 TODO: I've never tested this approach.
 
 TO ONDEX developers: this is the purely Spring-based way. An alternative is adding the
-[default namespaces in the OWL parser](https://github.com/Rothamsted/ondex-knet-builder/blob/master/modules/owl-parser/src/main/java/net/sourceforge/ondex/parser/owl/ONDEXNamespaces.java).
-
+[default namespaces in the OWL parser](https://github.com/Rothamsted/ondex-knet-builder/blob/master/modules/owl-parser/src/main/java/net/sourceforge/ondex/parser/owl/ONDEXNamespaces.java). 
 
 ## Default Jena model
 
@@ -551,6 +550,6 @@ In the default Spring configuration file you find:
 This is the [Jena ontology container](https://jena.apache.org/documentation/javadoc/jena/org/apache/jena/ontology/OntModel.html) that is
 initially created empty and then populated with the contents from the OWL file that you pass to the OWL parser
 plug-in. This a basic Jena mechanism, which allows for configuration of features about the RDF view it
-manages. For instance, in this default configuration we disable all forms of automatic reasoning (by using
+manages. For instance, in this default configuration, we disable all forms of automatic reasoning (by using
 [OWL_MEM](https://jena.apache.org/documentation/javadoc/jena/org/apache/jena/ontology/OntModelSpec.html#OWL_MEM)) and we avoid certain validations, such as missing imported files (via `strictMode = false`, usually there
-is ONDEX-enough information in the top file being parsed).
+is ONDEX-enough information in the file being parsed, without need to lookup the imports). Obviously you can change the Jena model that is used for parsing (and its behaviour) by redefining this bean in your own configuration. However, you should be aware of possible performance issues (e.g., reasoners are nice, but often too slow).
