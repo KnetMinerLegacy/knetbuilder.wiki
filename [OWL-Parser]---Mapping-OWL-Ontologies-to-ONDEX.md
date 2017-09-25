@@ -194,6 +194,7 @@ the `linkers` property of `OWLMapper`. For instance, this configuration follows 
 
 As you can see, beans can be flexibly configured and combined by using Spring mechanisms like inheritance, imported files, polymorphic references.
 
+
 ### Roots in the OWLMapper
 
 The explorer mapper has two ways to map roots elements to ONDEX, depending on how the property
@@ -222,7 +223,7 @@ to be true:
 <bean id = "conceptClassMapper" class = "net.sourceforge.ondex.parser.ConstantConceptClassMapper">
 	<property name = "value">
 		<bean class = "net.sourceforge.ondex.core.util.prototypes.ConceptClassPrototype">
-			<property name = "id" value = "TO" />
+			<property name = "id" value = "TO_TERM" />
 			<property name = "fullName" value = "Trait Ontology Term" />
 			<property name= "description" value = "Term from the Trait Ontology (https://github.com/Planteome/plant-trait-ontology)" />
 		</bean>
@@ -278,6 +279,10 @@ the top of a subtree to all the subclasses that are reached from that top level 
 the bio-process subtree become concepts that instantiate the bio-process concept class).
 This is repeated for each subtree (i.e., 'molecular function' and 'cellular compartment' subtrees receive
 their own concept classes).
+
+*WARNING*: `OWLTopConceptClassMapper` doesn't work very well with ontology having multiple inheritance (ONDEX
+doesn't support that). If, let's say, A and B are two root classes in an ontology and there is some subclass
+inheriting from both A and B (either directly or transitively), then, if this mapper is used, that class will be assigned to the concept class A or B arbitrarily. Consider the use of the constant concept class mapper (and `doMapRootsToConcepts = true`) for such a case.
 
 
 ## Concept and Concept Class mappers
@@ -438,7 +443,7 @@ to define a data source is by means of constants. For example, we have this for 
 
 Prototypes are convenience classes to define ONDEX entities (e.g., data sources, relation types), starting
 from constant value sets. For instance, the DataSourcePrototype just shown contains data that are used to
-instantiate a data source, using some [ONDEXGrap](https://github.com/Rothamsted/ondex-base/tree/master/core/base/src/main/java/net/sourceforge/ondex/core/util/prototypes). 
+instantiate a data source, using some [ONDEXGrap](https://github.com/Rothamsted/ondex-base/tree/master/core/base/src/main/java/net/sourceforge/ondex/core/util/prototypes).
 This mechanism is managed mostlu by means of the `[CachedGraphWrapper](https://github.com/Rothamsted/ondex-base/blob/master/core/base/src/main/java/net/sourceforge/ondex/core/util/CachedGraphWrapper.java)` helper.
 
 
@@ -532,7 +537,7 @@ You can add further namespaces in a Spring configuration (to be expanded later b
 TODO: I've never tested this approach.
 
 TO ONDEX developers: this is the purely Spring-based way. An alternative is adding the
-[default namespaces in the OWL parser](https://github.com/Rothamsted/ondex-knet-builder/blob/master/modules/owl-parser/src/main/java/net/sourceforge/ondex/parser/owl/ONDEXNamespaces.java). 
+[default namespaces in the OWL parser](https://github.com/Rothamsted/ondex-knet-builder/blob/master/modules/owl-parser/src/main/java/net/sourceforge/ondex/parser/owl/ONDEXNamespaces.java).
 
 ## Default Jena model
 
