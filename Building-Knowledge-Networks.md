@@ -47,7 +47,7 @@ knetminer-data
 
 ## Your Organism Data
 
-Here we describe how to build a core network of genes, proteins and domains for a particular organism. As an example organism, we are going to use _Zea Mays_.
+Ondex contains parsers (or importers) for a range of data formats including FASTA, GFF3, Tabular, UniProt-XML, Pubmed-XML, PSIMII, OBO, OWL etc. The role of an Ondex parser is to transform the raw data into the graph model using the standardized Ondex metadata. Here we describe how to build a core network of genes, proteins and domains for a particular organism. As an example organism, we are going to use _Zea Mays_.
 
 ### Gene-Protein
 
