@@ -88,7 +88,7 @@ configured by means of a top file for the ontology, which imports the
 the follow.
 
 
-## The entry point OWLMapper, a.k.a. the Exploring Mapper
+## The entry point OWLMapper, a.k.a. the Exploring Mapper
 
 An OWL parser is essentially an instance of the class [OWLMapper JavaBean](https://github.com/Rothamsted/ondex-knet-builder/blob/master/modules/owl-parser/src/main/java/net/sourceforge/ondex/parser/owl/OWLMapper.java), which, in turn, is a subclass of
 [ExploringMapper](https://github.com/Rothamsted/ondex-base/blob/master/core/parser-api/src/main/java/net/sourceforge/ondex/parser/ExploringMapper.java). As you can read in its Javadoc, this parses an input document
