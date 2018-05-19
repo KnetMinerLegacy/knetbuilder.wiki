@@ -14,7 +14,7 @@
 ## ONDEX Mini (i.e., command line application)
 
   * [Latest Stable Release](http://ondex.rothamsted.ac.uk/nexus/content/groups/public/net/sourceforge/ondex/apps/ondex-mini/2.0/ondex-mini-2.0-packaged-distro.zip)
-  * [Latest Dev Release](http://ondex.rothamsted.ac.uk/nexus/content/groups/public-snapshots/net/sourceforge/ondex/apps/ondex-mini/2.0.1-SNAPSHOT/ondex-mini-2.0.1-20180517.230058-48-packaged-distro.zip)
+  * [Latest Dev Release](http://ondex.rothamsted.ac.uk/nexus/content/groups/public-snapshots/net/sourceforge/ondex/apps/ondex-mini/2.0.1-SNAPSHOT/ondex-mini-2.0.1-20180519.215750-49-packaged-distro.zip)
   * [Older Releases](http://ondex.rothamsted.ac.uk/nexus/content/groups/public/net/sourceforge/ondex/apps/ondex-mini)
   * [Older Dev Releases](http://ondex.rothamsted.ac.uk/nexus/content/groups/public-snapshots/net/sourceforge/ondex/apps/ondex-mini)
    
