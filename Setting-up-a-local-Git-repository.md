@@ -1,10 +1,10 @@
 # Setting up a local Git repository
 
-There are several guides explaining how to make GitHub authentication working from a command line client. Here I'm going to explain what it worked for me. Authentication is needed to write on the GH repository (i.e., to push), and for private repositories.  
+There are several guides explaining how to make GitHub authentication working from a command line client. Here I'm going to explain what it worked for me after having read several documents and made several attempts. Authentication is needed to write on a GH repository (i.e., to push), and to access private repositories.  
 
-I'm going to talk about HTTPS-based access only, since most of Rothamsted server cannot do ssh outside our intranet.  
+I'm going to talk about HTTPS-based access only since most of Rothamsted servers cannot do ssh outside our intranet.  
 
-What follows apply to the command line versions of git, visual clients (e.g., SmartGit, Eclipse e-git) might have their own way to store credentials which don't need the hereby kind of setup.
+What follows applies to the command line versions of git, visual clients (e.g., SmartGit, Eclipse e-git) might have their own way to store credentials, which don't need the hereby kind of setup.
 
 
 ## Linux 
@@ -32,10 +32,10 @@ Next, let's setup the credentials details. Use a web browser to go to GitHub -> 
 Don't grant your token unnecessary permissions. Usually, repo access, notifications access and user access are enough.  
 
 
-As final step, copy-paste of the key GH shows you to the file .git-credentials in your home, using this format:
+As a final step, copy-paste of the key GH shows you to the file .git-credentials in your home, using this format:
 
 ```ini
-https://marco-brandizi:2b08eXXXX@github.com
+https://marco-brandizi:2b08e***@github.com
 ```
 
 Now, `git` commands that require authentication should be working. You can start with operations like `git clone https://github.com/Rothamsted/xxx`
