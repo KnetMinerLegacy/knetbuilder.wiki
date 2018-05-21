@@ -1,7 +1,43 @@
 # Setting up a local Git repository
 
-There are several guides explaining how to make GitHub authentication working from a command line client. Here I'm going to explain what it worked for me. Authentication is needed to write on the GH repository (i.e., to push), and for private repositories.
+There are several guides explaining how to make GitHub authentication working from a command line client. Here I'm going to explain what it worked for me. Authentication is needed to write on the GH repository (i.e., to push), and for private repositories.  
+
+I'm going to talk about HTTPS-based access only, since most of Rothamsted server cannot do ssh outside our intranet.  
+
+What follows apply to the command line versions of git, visual clients (e.g., SmartGit, Eclipse e-git) might have their own way to store credentials which don't need the hereby kind of setup.
+
 
 ## Linux 
+
 Create `.gitconfig` in your home directory, having contents like this:
 
+```ini
+[credential]
+	helper = store
+[credential "https://github.com"]
+	username = marco-brandizi
+[push]
+	default = current
+[user]
+	name = marco-brandizi
+	email = marco.brandizi@gmail.com
+```
+
+(obviously, you need to change my details with yours).
+
+Next, let's setup the credentials details. Use a web browser to go to GitHub -> Settings -> Developer settings -> Personal access tokens. Create a specific-enough token and give it a sensible name, e.g. I've created 'Rothamsted Servers'.  
+
+**Do not reuse the same token for everything**, that's a security problem and having distinguished tokens allows you to detach your account from single projects when that's needed.  
+
+Don't grant your token unnecessary permissions. Usually, repo access, notifications access and user access are enough.  
+
+
+Copy-paste of the key GH shows you to the file .git-credentials in your home, using this format:
+
+```ini
+https://marco-brandizi:2b08eXXXX@github.com
+```
+
+Now, `git` commands that require authentication should be working.
+
+**Note**: You should protect `.git-credentials` (`chmod go-rwxs .git-credentials`). The file accepts clear account passwords too, in place of tokens. I guess there's no need to explain why tokens are safer.
