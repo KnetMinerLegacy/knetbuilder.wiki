@@ -32,13 +32,13 @@ Next, let's setup the credentials details. Use a web browser to go to GitHub -> 
 Don't grant your token unnecessary permissions. Usually, repo access, notifications access and user access are enough.  
 
 
-Copy-paste of the key GH shows you to the file .git-credentials in your home, using this format:
+As final step, copy-paste of the key GH shows you to the file .git-credentials in your home, using this format:
 
 ```ini
 https://marco-brandizi:2b08eXXXX@github.com
 ```
 
-Now, `git` commands that require authentication should be working.
+Now, `git` commands that require authentication should be working. You can start with operations like `git clone https://github.com/Rothamsted/xxx`
 
 **Note**: It's known that [git clients below 1.7.10 don't work with GH tokens](https://help.github.com/articles/https-cloning-errors/). Update your client in case of problems.
 
