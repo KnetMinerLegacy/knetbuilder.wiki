@@ -40,6 +40,6 @@ https://marco-brandizi:2b08e***@github.com
 
 Now, `git` commands that require authentication should be working. You can start with operations like `git clone https://github.com/Rothamsted/xxx`
 
-**Note**: It's known that [git clients below 1.7.10 don't work with GH tokens](https://help.github.com/articles/https-cloning-errors/). Update your client in case of problems.
+**Note**: It's known that [git clients below 1.7.10 don't work with GH tokens](https://help.github.com/articles/https-cloning-errors/). Update your git installation in case of problems.
 
-**Note**: You should protect `.git-credentials` (`chmod go-rwxs .git-credentials`). The file accepts clear account passwords too, in place of tokens. I guess there's no need to explain why tokens are safer.
+**Note**: You should protect `.git-credentials` (`chmod go-rwxs .git-credentials`). The file accepts clear account-level passwords too (the one you use via web), in place of tokens. I guess there's no need to explain why tokens are safer.
