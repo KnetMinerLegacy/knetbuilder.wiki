@@ -27,7 +27,7 @@ Create `.gitconfig` in your home directory, having contents like this:
 
 Next, let's setup the credentials details. Use a web browser to go to GitHub -> Settings -> Developer settings -> Personal access tokens. Create a specific-enough token and give it a sensible name, e.g. I've created 'Rothamsted Servers'.  
 
-**Do not reuse the same token for everything**, that's a security problem and having distinguished tokens allows you to detach your account from single projects when that's needed.  
+**Do not reuse the same token for everything**, that's a security weakness and having distinguished tokens allows you to detach your account from single projects when that's needed.  
 
 Don't grant your token unnecessary permissions. Usually, repo access, notifications access and user access are enough.  
 
