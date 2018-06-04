@@ -32,7 +32,7 @@ Next, let's setup the credentials details. Use a web browser to go to GitHub -> 
 Don't grant your token unnecessary permissions. Usually, repo access, notifications access and user access are enough.  
 
 
-As a final step, copy-paste of the key GH shows you to the file .git-credentials in your home, using this format:
+As a final step, copy-paste of the key GH shows you to the file `.git-credentials` in your home, using this format:
 
 ```ini
 https://marco-brandizi:2b08e***@github.com
