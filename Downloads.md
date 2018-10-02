@@ -6,7 +6,7 @@
 ## ONDEX Desktop Application
 
   * [Latest Stable Release](http://ondex.rothamsted.ac.uk/nexus/content/groups/public/net/sourceforge/ondex/apps/installer/2.1/installer-2.1-packaged-distro.zip)
-  * [Latest Dev Release](http://ondex.rothamsted.ac.uk/nexus/content/groups/public-snapshots/net/sourceforge/ondex/apps/installer/2.1.1-SNAPSHOT/installer-2.1.1-20180910.204204-24-packaged-distro.zip)
+  * [Latest Dev Release](http://ondex.rothamsted.ac.uk/nexus/content/groups/public-snapshots/net/sourceforge/ondex/apps/installer/2.1.1-SNAPSHOT/installer-2.1.1-20181002.130417-25-packaged-distro.zip)
   * [Older Releases](http://ondex.rothamsted.ac.uk/nexus/content/groups/public/net/sourceforge/ondex/apps/installer)
   * [Older Dev Releases](http://ondex.rothamsted.ac.uk/nexus/content/groups/public-snapshots/net/sourceforge/ondex/apps/installer)
 
@@ -14,7 +14,7 @@
 ## ONDEX Mini (i.e., command line application)
 
   * [Latest Stable Release](http://ondex.rothamsted.ac.uk/nexus/content/groups/public/net/sourceforge/ondex/apps/ondex-mini/2.1/ondex-mini-2.1-packaged-distro.zip)
-  * [Latest Dev Release](http://ondex.rothamsted.ac.uk/nexus/content/groups/public-snapshots/net/sourceforge/ondex/apps/ondex-mini/2.1.1-SNAPSHOT/ondex-mini-2.1.1-20180910.204057-24-packaged-distro.zip)
+  * [Latest Dev Release](http://ondex.rothamsted.ac.uk/nexus/content/groups/public-snapshots/net/sourceforge/ondex/apps/ondex-mini/2.1.1-SNAPSHOT/ondex-mini-2.1.1-20181002.130331-25-packaged-distro.zip)
   * [Older Releases](http://ondex.rothamsted.ac.uk/nexus/content/groups/public/net/sourceforge/ondex/apps/ondex-mini)
   * [Older Dev Releases](http://ondex.rothamsted.ac.uk/nexus/content/groups/public-snapshots/net/sourceforge/ondex/apps/ondex-mini)
    
