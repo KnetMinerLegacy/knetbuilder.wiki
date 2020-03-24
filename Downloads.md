@@ -9,7 +9,7 @@
   * [Latest Dev Release](https://knetminer.org/artifactory/repository/maven-snapshots/net/sourceforge/ondex/apps/installer/2.1.1-SNAPSHOT/installer-2.1.1-20190205.094153-1-packaged-distro.zip)
   * [Older Releases](https://knetminer.org/artifactory/service/rest/repository/browse/maven-public/net/sourceforge/ondex/apps/installer/)
 
-  * [Very Old Releases](http://ondex.rothamsted.ac.uk/nexus/content/groups/public/net/sourceforge/ondex/apps/installer)(**due to be dismissed*)
+  * [Very Old Releases](http://ondex.rothamsted.ac.uk/nexus/content/groups/public/net/sourceforge/ondex/apps/installer)(**due to be dismissed**)
 
 
 ## ONDEX Mini (i.e., command line application)
