@@ -6,7 +6,7 @@
 ## ONDEX Desktop Application
 
   * [Latest Stable Release](https://knetminer.org/artifactory/repository/maven-releases/net/sourceforge/ondex/apps/installer//installer--packaged-distro.zip)
-  * [Latest Dev Release](https://knetminer.org/artifactory/repository/maven-snapshots/net/sourceforge/ondex/apps/installer/2.1.2-SNAPSHOT/installer-2.1.2-20200330.131929-6-packaged-distro.zip)
+  * [Latest Dev Release](https://knetminer.org/artifactory/repository/maven-snapshots/net/sourceforge/ondex/apps/installer/2.1.2-SNAPSHOT/installer-2.1.2-20200330.164116-7-packaged-distro.zip)
   * [Older Releases](https://knetminer.org/artifactory/service/rest/repository/browse/maven-public/net/sourceforge/ondex/apps/installer/)
 
   * [Very Old Releases](http://ondex.rothamsted.ac.uk/nexus/content/groups/public/net/sourceforge/ondex/apps/installer) (**due to be dismissed**)
@@ -15,7 +15,7 @@
 ## ONDEX Mini (i.e., command line application)
 
   * [Latest Stable Release](https://knetminer.org/artifactory/repository/maven-releases/net/sourceforge/ondex/apps/ondex-mini//ondex-mini--packaged-distro.zip)
-  * [Latest Dev Release](https://knetminer.org/artifactory/repository/maven-snapshots/net/sourceforge/ondex/apps/ondex-mini/2.1.2-SNAPSHOT/ondex-mini-2.1.2-20200330.131849-6-packaged-distro.zip)
+  * [Latest Dev Release](https://knetminer.org/artifactory/repository/maven-snapshots/net/sourceforge/ondex/apps/ondex-mini/2.1.2-SNAPSHOT/ondex-mini-2.1.2-20200330.164040-7-packaged-distro.zip)
   * [Older Releases](https://knetminer.org/artifactory/service/rest/repository/browse/maven-public/net/sourceforge/ondex/apps/ondex-mini)
   
   * [Very Old Releases](http://ondex.rothamsted.ac.uk/nexus/content/groups/public/net/sourceforge/ondex/apps/ondex-mini) (**due to be dismissed**)
@@ -33,7 +33,7 @@ This is the command-line version for the OXL-to-RDF exporter, both the desktop a
 as a plugin.
  
   * [Latest Stable Release](https://knetminer.org/artifactory/repository/maven-releases/net/sourceforge/ondex/modules/rdf-export-2-cli//rdf-export-2-cli-.zip)
-  * [Latest Dev Release](https://knetminer.org/artifactory/repository/maven-snapshots/net/sourceforge/ondex/modules/rdf-export-2-cli/2.1.2-SNAPSHOT/rdf-export-2-cli-2.1.2-20200330.131453-6.zip)
+  * [Latest Dev Release](https://knetminer.org/artifactory/repository/maven-snapshots/net/sourceforge/ondex/modules/rdf-export-2-cli/2.1.2-SNAPSHOT/rdf-export-2-cli-2.1.2-20200330.163543-7.zip)
   * [Older Releases](https://knetminer.org/artifactory/service/rest/repository/browse/maven-public/net/sourceforge/ondex/modules/rdf-export-2-cli)
 
   * [Very Old Releases](http://ondex.rothamsted.ac.uk/nexus/content/groups/public/net/sourceforge/ondex/modules/rdf-export-2-cli/) (**due to be dismissed**)
