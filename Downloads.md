@@ -5,17 +5,22 @@
 
 ## ONDEX Desktop Application
 
-  * [Latest Stable Release](https://knetminer.org/artifactory/repository/maven-releases/net/sourceforge/ondex/apps/installer//installer--packaged-distro.zip)
-  * [Latest Dev Release](https://knetminer.org/artifactory/repository/maven-snapshots/net/sourceforge/ondex/apps/installer/2.1.2-SNAPSHOT/installer-2.1.2-20200330.164116-7-packaged-distro.zip)
+  * **NEW!** [Java 11 Test Release](https://knetminer.org/artifactory/repository/maven-snapshots/net/sourceforge/ondex/apps/installer/4.0-SNAPSHOT/installer-4.0-20200403.115509-1-packaged-distro.zip)
+  
+  * [Latest Stable Release](%ondexRelUrl)
+  * [Latest Dev Release](https://knetminer.org/artifactory/repository/maven-snapshots/net/sourceforge/ondex/apps/installer/4.0-SNAPSHOT/installer-4.0-20200403.115509-1-packaged-distro.zip)
+  
   * [Older Releases](https://knetminer.org/artifactory/service/rest/repository/browse/maven-public/net/sourceforge/ondex/apps/installer/)
 
   * [Very Old Releases](http://ondex.rothamsted.ac.uk/nexus/content/groups/public/net/sourceforge/ondex/apps/installer) (**due to be dismissed**)
 
-
 ## ONDEX Mini (i.e., command line application)
 
-  * [Latest Stable Release](https://knetminer.org/artifactory/repository/maven-releases/net/sourceforge/ondex/apps/ondex-mini//ondex-mini--packaged-distro.zip)
-  * [Latest Dev Release](https://knetminer.org/artifactory/repository/maven-snapshots/net/sourceforge/ondex/apps/ondex-mini/2.1.2-SNAPSHOT/ondex-mini-2.1.2-20200330.164040-7-packaged-distro.zip)
+  * **NEW!** [Java 11 Test Release](https://knetminer.org/artifactory/repository/maven-snapshots/net/sourceforge/ondex/apps/ondex-mini/4.0-SNAPSHOT/ondex-mini-4.0-20200403.115227-1-packaged-distro.zip)
+
+  * [Latest Stable Release](%miniRelUrl)
+  * [Latest Dev Release](https://knetminer.org/artifactory/repository/maven-snapshots/net/sourceforge/ondex/apps/ondex-mini/4.0-SNAPSHOT/ondex-mini-4.0-20200403.115227-1-packaged-distro.zip)
+
   * [Older Releases](https://knetminer.org/artifactory/service/rest/repository/browse/maven-public/net/sourceforge/ondex/apps/ondex-mini)
   
   * [Very Old Releases](http://ondex.rothamsted.ac.uk/nexus/content/groups/public/net/sourceforge/ondex/apps/ondex-mini) (**due to be dismissed**)
@@ -32,8 +37,11 @@ The zip includes data, configuration and example files.
 This is the command-line version for the OXL-to-RDF exporter, both the desktop application and the Mini have it embedded
 as a plugin.
  
-  * [Latest Stable Release](https://knetminer.org/artifactory/repository/maven-releases/net/sourceforge/ondex/modules/rdf-export-2-cli//rdf-export-2-cli-.zip)
-  * [Latest Dev Release](https://knetminer.org/artifactory/repository/maven-snapshots/net/sourceforge/ondex/modules/rdf-export-2-cli/2.1.2-SNAPSHOT/rdf-export-2-cli-2.1.2-20200330.163543-7.zip)
+  * **NEW!** [Java 11 Test Release](https://knetminer.org/artifactory/repository/maven-snapshots/net/sourceforge/ondex/modules/rdf-export-2-cli/4.0-SNAPSHOT/rdf-export-2-cli-4.0-20200403.114617-1.zip)
+
+  * [Latest Stable Release](%rdfExporterRelUrl)
+  * [Latest Dev Release](https://knetminer.org/artifactory/repository/maven-snapshots/net/sourceforge/ondex/modules/rdf-export-2-cli/4.0-SNAPSHOT/rdf-export-2-cli-4.0-20200403.114617-1.zip)
+ 
   * [Older Releases](https://knetminer.org/artifactory/service/rest/repository/browse/maven-public/net/sourceforge/ondex/modules/rdf-export-2-cli)
 
   * [Very Old Releases](http://ondex.rothamsted.ac.uk/nexus/content/groups/public/net/sourceforge/ondex/modules/rdf-export-2-cli/) (**due to be dismissed**)
