@@ -40,7 +40,7 @@ as a plugin.
   * **NEW!** [Java 11 Test Release](https://knetminer.org/artifactory/repository/maven-snapshots/net/sourceforge/ondex/modules/rdf-export-2-cli/4.0-SNAPSHOT/rdf-export-2-cli-4.0-20200603.223146-11.zip)
 
   * [Latest Stable Release](https://knetminer.org/artifactory/repository/maven-releases/net/sourceforge/ondex/modules/rdf-export-2-cli/3.0-RC1/rdf-export-2-cli-3.0-RC1.zip)
-  * [Latest Dev Release](https://knetminer.org/artifactory/repository/maven-snapshots/net/sourceforge/ondex/modules/rdf-export-2-cli/3.0.1-SNAPSHOT/rdf-export-2-cli-3.0.1-20200610.115933-22.zip)
+  * [Latest Dev Release](https://knetminer.org/artifactory/repository/maven-snapshots/net/sourceforge/ondex/modules/rdf-export-2-cli/3.0.1-SNAPSHOT/rdf-export-2-cli-3.0.1-20200610.123609-23.zip)
  
   * [Older Releases](https://knetminer.org/artifactory/service/rest/repository/browse/maven-public/net/sourceforge/ondex/modules/rdf-export-2-cli)
 
