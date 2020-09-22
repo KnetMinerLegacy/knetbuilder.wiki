@@ -117,7 +117,7 @@ Download the protein-domain information from [BioMart](http://plants.ensembl.org
 The downloaded tabular file looks should look like this:
 
 | Protein stable ID | Interpro ID | Interpro Short Description | Interpro Description |
-|--- | --- | --- | --- | --- |
+|--- | --- | --- | --- |
 PGSC0003DMT400092517| IPR025558| DUF4283| Domain of unknown function DUF4283
 PGSC0003DMT400092522| IPR009518| PSII_PsbX| Photosystem II PsbX
 PGSC0003DMT400092528| IPR003105| SRA_YDG| SRA-YDG
