@@ -1,53 +1,51 @@
-The KnetMiner web application requires as input a genome-scale knowledge network (GSKN). More background about GSKNs can be found in our paper [Hassani-Pak et al. 2016](http://www.sciencedirect.com/science/article/pii/S2212066116300308). Here we provide an overview of the steps involved in building GSKNs for new species. GSKNs can be created using either the Ondex Desktop or Command Line Interface (CLI). This guide will use the Ondex CLI to build knowledge networks and Ondex Desktop to inspect them. 
+The KnetMiner web application requires as input a genome-scale knowledge graphs (KG). More background about the KnetMiner KGs can be found in our paper [Hassani-Pak et al. 2016](http://www.sciencedirect.com/science/article/pii/S2212066116300308). Here we provide an overview of the steps involved in building KGs for new species. KGs can be created using the Ondex CLI (aka KnetBuilder). This guide will use Ondex CLI to build KGs and Ondex Desktop to inspect them. 
 
 ## Software Requirements
- - Linux server with 16GB RAM or more
+ - Linux server with 48GB RAM or more
  - JAVA 8
- - Ondex-CLI [download](https://github.com/Rothamsted/ondex-knet-builder/wiki/Downloads)
- - Ondex-Desktop [download](https://github.com/Rothamsted/ondex-knet-builder/wiki/Downloads)
+ - ondex-knet-builder v3.0 [download](https://github.com/Rothamsted/ondex-knet-builder/wiki/Downloads)
+ - Ondex-Desktop [TODO: download](https://github.com/Rothamsted/ondex-knet-builder/wiki/Downloads)
 
 ## Data Requirements
- - Maize GFF3
- - Maize peptide FASTA
- - Maize protein domains
- - Maize-Arabidopsis orthologs
- - Maize-UniProt BLAST
- - Arabidopsis knowledge network v.102016 [download](https://rrescloud.rothamsted.ac.uk/index.php/s/02b658dd5647c41beab4febd640f4c19)
+ - Potato GFF3
+ - Potato peptide FASTA
+ - Potato protein domains
+ - Potato-Arabidopsis orthologs
+ - Potato-UniProt Plants BLAST
+ - Arabidopsis KG v.102016 [download](https://rrescloud.rothamsted.ac.uk/index.php/s/02b658dd5647c41beab4febd640f4c19)
 
 ## Folder structure
 The datasets and workflows used here are located in a specific folder structure:
 
 ```
-knetminer-data
+release-48
 |
-|-- homology (parental folder for all homology related information)
+|-- generic (generic datasets cross species)
 |   |
-|   |-- BioMart (homology information from BioMart)
-|   |-- Decypher (BLAST or Decypher outputs)
+|   |-- Ensembl Compara 
+|   |-- UniProt Plants XML
 |
 |-- ontologies (GO, TO, ec2go etc.)
 | 
 |-- organisms (organism-specific information)
 |   |
-|   |-- Maize (subfolders contain data, workflow and network)
-|   |   |-- Gene-Protein (maize gff3, fasta)
-|   |   |-- Protein-Domain (maize protein-domains in tabular format)
-|   |   |-- PubMed (maize publications from PubMed in XML format) 
+|   |-- Solanum_tuberosum 
+|   |   |-- gff3, protein_fa, mapping.txt
+|   |   |-- protein_domains.txt (protein-domains in tabular format)
+|   |   |-- pubmed.xml (maize publications from PubMed in XML format) 
+|   |   |-- custom
+|   |   |     |-- blast_uniprot.txt
+|   |   |     |-- gene_names_uniprot.txt
 |   |
-|   |-- Arabidopsis ()
+|   |-- Arabidopsis_thaliana ()
 |
-|-- references (reviewed proteomes from UniProtKB)
 |
-|-- knets (workflows and GSKNs for KnetMiner)
-|   |
-|   |-- Maize (Maize GSKN workflow and OXL file)
-|   |-- Arabidopsis (Arabidopsis GSKN workflow and OXL file)
 ```
 
 
 ## Your Organism Data
 
-Ondex contains parsers (or importers) for a range of data formats including FASTA, GFF3, Tabular, UniProt-XML, Pubmed-XML, PSIMII, OBO, OWL etc. The role of an Ondex parser is to transform the raw data into the graph model using the standardized Ondex metadata. Here we describe how to build a core network of genes, proteins and domains for a particular organism. As an example organism, we are going to use _Zea Mays_.
+Ondex contains parsers (or importers) for a range of data formats including FASTA, GFF3, Tabular, UniProt-XML, Pubmed-XML, PSIMII, OBO, OWL etc. The role of an Ondex parser is to transform the raw data into the graph model using the standardized Ondex metadata. Here we describe how to build a core network of genes, proteins and domains for a particular organism. As an example organism, we are going to use _Solanum tuberosum_.
 
 ### Gene-Protein
 
@@ -72,11 +70,11 @@ We are now going to create an Ondex workflow file (my_workflow.xml) that instruc
       <Arg name="graphId">default</Arg>
     </Graph>
     <Parser name="fastagff">
-      <Arg name="GFF3 File">knetminer-data/organisms/Maize/Gene-Protein/genes.gff3</Arg>
-      <Arg name="Fasta File">knetminer-data/organisms/Maize/Gene-Protein/pep.all.fa</Arg>
-      <Arg name="Mapping File">knetminer-data/organisms/Maize/Gene-Protein/mart_export.txt</Arg>
-      <Arg name="TaxId">4577</Arg>
-      <Arg name="Accession">ENSEMBL</Arg>
+      <Arg name="GFF3 File">organisms/Solanum_tuberosum/gff3</Arg>
+      <Arg name="Fasta File">organisms/Solanum_tuberosum/pep.all.fa</Arg>
+      <Arg name="Mapping File">organisms/Solanum_tuberosum/mapping.txt</Arg>
+      <Arg name="TaxId">4113</Arg>
+      <Arg name="Accession">ENSEMBL-PLANTS</Arg>
       <Arg name="DataSource">ENSEMBL</Arg>
       <Arg name="Column of the genes">0</Arg>
       <Arg name="Column of the proteins">1</Arg>
@@ -86,11 +84,11 @@ We are now going to create an Ondex workflow file (my_workflow.xml) that instruc
       <Arg name="pretty">true</Arg>
       <Arg name="ExportIsolatedConcepts">true</Arg>
       <Arg name="GZip">true</Arg>
-      <Arg name="ExportFile">knetminer-data/organisms/Maize/Gene-Protein/Gene-Protein.oxl</Arg>
+      <Arg name="ExportFile">organisms/Solanum_tuberosum/kg_1.oxl</Arg>
       <Arg name="graphId">default</Arg>
     </Export>
     <Export name="graphinfo">
-      <Arg name="ExportFile">knetminer-data/organisms/Maize/Gene-Protein/Gene-Protein-Stats.xml</Arg>
+      <Arg name="ExportFile">organisms/Solanum_tuberosum/kg_1_stats.xml</Arg>
       <Arg name="graphId">default</Arg>
     </Export>
   </Workflow>
@@ -99,13 +97,13 @@ We are now going to create an Ondex workflow file (my_workflow.xml) that instruc
 
 To run the workflow go to the Ondex-CLI root folder and type:
 
-  `bash runme.sh knetminer-data/organisms/Maize/Gene-Protein/my_workflow.xml`
+  `TODO: bash runme.sh knetminer-data/organisms/Maize/Gene-Protein/my_workflow.xml`
 
-The above command requires the knetminer-data folder to be located within the Ondex-CLI root folder. Once the workflow has completed, it should create a `Gene-Protein.oxl` in the folder specified by the OXL Exporter. You can open this file in Ondex Desktop and use the Ondex Metagraph and Legend (see Figure below) for some useful information. _Check:_ Are the gene and protein numbers same as in the gff and fasta file? Are the gene and protein concepts connected via a relation? Search for certain gene names and check if gene/protein names are correct?
+The above command requires the knetminer-data folder to be located within the Ondex-CLI root folder. Once the workflow has completed, it should create a `kg_1.oxl` in the folder specified by the OXL Exporter. You can open this file in Ondex Desktop and use the Ondex Metagraph and Legend (see Figure below) for some useful information. _Check:_ Are the gene and protein numbers same as in the gff and fasta file? Are the gene and protein concepts connected via a relation? Search for certain gene names and check if gene/protein names are correct?
 
 ![Ondex Metagraph and Legend](https://user-images.githubusercontent.com/5624714/27186069-2e37e446-51df-11e7-8ec4-128a227dae94.png)
 
-You can also check the Gene-Protein-Stats.xml report that was generated by the `graphinfo` Exporter. 
+You can also check the kg_1_stats.xml report that was generated by the `graphinfo` Exporter. 
 
 _Note:_ If you cannot see relations between genes and proteins then the fastagff parser was not able to establish the link automatically and you need to provide the gene-protein id mapping as an additional parameter "Mapping File" and specify the gene and protein id columns. 
 
@@ -114,15 +112,15 @@ If everything looks OK, congratulations, you have your beginner's network of gen
 
 ### Protein-Domains
 
-Download the protein-domain information from [BioMart](http://plants.ensembl.org/biomart/martview/), choose "Zea Mays". Click on "Features", unselect everything under "Attributes" and select only "Protein stable ID". Open "Protein Domains" and select "Pfam ID", "InterPro ID", "InterPro short description" and "InterPro description". Under "Filters->Protein Domains" you can select "Limit to genes with Interpro ID(s)".
+Download the protein-domain information from [BioMart](http://plants.ensembl.org/biomart/martview/), choose "Solanum tuberosum". Click on "Features", unselect everything under "Attributes" and select only "Protein stable ID". Open "Protein Domains" and select "InterPro ID", "InterPro short description" and "InterPro description". Under "Filters->Protein Domains" you can select "Limit to genes with Interpro ID(s)".
 
 The downloaded tabular file looks should look like this:
 
-| Protein stable ID | Pfam ID | Interpro ID | Interpro Short Description | Interpro Description |
+| Protein stable ID | Interpro ID | Interpro Short Description | Interpro Description |
 |--- | --- | --- | --- | --- |
-|GRMZM5G836994_P01 |PF01348| IPR002866| Maturase_MatK |Maturase MatK |
-|GRMZM5G836994_P01 |PF01348| IPR024937| Domain_X | Domain X |
-|Zm00001d024998_P093 |PF02785|IPR000022|Carboxyl_trans| Carboxyl transferase|
+PGSC0003DMT400092517| IPR025558| DUF4283| Domain of unknown function DUF4283
+PGSC0003DMT400092522| IPR009518| PSII_PsbX| Photosystem II PsbX
+PGSC0003DMT400092528| IPR003105| SRA_YDG| SRA-YDG
 
 Now Ondex has a generic parser for tabular files, called `tabParser2`, that can be configured via XML. The XML schema can be found [here](https://github.com/Rothamsted/ondex-knet-builder/blob/master/modules/tab-parser-2/src/main/resources/tab_parser.xsd).
  
@@ -142,7 +140,7 @@ The `tabParser2` configuration for the above protein-domain table could look lik
 	<concept id = "prot">
 		<class>Protein</class>
 		<data-source>ENSEMBL</data-source>
-		<accession data-source="ENSEMBL">
+		<accession data-source="ENSEMBL-PLANTS">
 		       <column index='0' />
 		</accession>
 	</concept>
@@ -182,15 +180,15 @@ We are now going to create a new workflow (my_workflow_2.xml) with instructions 
       <Arg name="graphId">default</Arg>
     </Graph>
     <Parser name="tabParser2">
-      <Arg name="InputFile">knetminer-data/organisms/Maize/Protein-Domain/mart_export.txt</Arg>
-      <Arg name="configFile">knetminer-data/organisms/Maize/Protein-Domain/config.xml</Arg>
+      <Arg name="InputFile">organisms/Solanum_tuberosum/protein_domains.txt</Arg>
+      <Arg name="configFile">organisms/Solanum_tuberosum/protein_domain_config.xml</Arg>
       <Arg name="graphId">default</Arg>
     </Parser>
     <Export name="oxl">
       <Arg name="pretty">true</Arg>
       <Arg name="ExportIsolatedConcepts">true</Arg>
       <Arg name="GZip">true</Arg>
-      <Arg name="ExportFile">knetminer-data/organisms/Maize/Protein-Domain/Protein-Domain.oxl</Arg>
+      <Arg name="ExportFile">organisms/Solanum_tuberosum/kg_2.oxl</Arg>
       <Arg name="graphId">default</Arg>
     </Export>
   </Workflow>
@@ -199,7 +197,7 @@ We are now going to create a new workflow (my_workflow_2.xml) with instructions 
 
 All we need to do again is to run Ondex-CLI with the above workflow:
 
-`bash runme.sh knetminer-data/organisms/Maize/Protein-Domain/my_workflow_2.xml`
+`TODO: bash runme.sh knetminer-data/organisms/Maize/Protein-Domain/my_workflow_2.xml`
 
 ## Orthologs and BLAST
 
@@ -207,7 +205,7 @@ Or next goal is to create networks for public homology information and for our o
 
 ### Ensembl Homology
 
-To download the public data we use Ensembl [BioMart](http://plants.ensembl.org/biomart/martview/) and choose "Zea Mays". 
+To download the public data we use Ensembl [BioMart](http://plants.ensembl.org/biomart/martview/) and choose "Solanum tuberosum". 
 
 Click on "attributes", click on "Homologs", for now we'll get the homologs for _A. thaliana_. Under "Gene", unselect everything under "Gene Attributes" and select only "Protein stable ID". Then open "Orthologs" and select "Arabidopsis thaliana protein stable ID", "Homology type", "%id. target", "%id. query". 
 
