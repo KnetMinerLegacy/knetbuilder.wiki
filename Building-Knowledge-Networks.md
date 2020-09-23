@@ -172,11 +172,11 @@ All we need to do again is to run Ondex-CLI with the above workflow:
 
 ## Homology to Arabidopsis KG
 
-Or next goal is to connect our organisms data to a rich knowledge graph for Arabidopsis that can be licensed from Rothamsted. 
+Our next goal is to connect our organisms data to a rich knowledge graph for Arabidopsis that can be licensed from Rothamsted. 
 
 ### Ensembl Compara Data
 
-To download the compara data we use Ensembl [BioMart](http://plants.ensembl.org/biomart/martview/) and choose "Solanum tuberosum". 
+To download the Compara data we use Ensembl [BioMart](http://plants.ensembl.org/biomart/martview/) and choose "Solanum tuberosum". 
 
 Click on "attributes", click on "Homologs", for now we'll get the homologs for _A. thaliana_. Under "Gene", unselect everything under "Gene Attributes" and select only "Protein stable ID". Then open "Orthologs" and select "Arabidopsis thaliana protein stable ID", "Homology type", "%id. target", "%id. query". 
 
