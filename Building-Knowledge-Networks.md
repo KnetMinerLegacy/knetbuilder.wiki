@@ -1,4 +1,4 @@
-The KnetMiner web application requires as input a genome-scale knowledge graphs (KG). More background about the KnetMiner KGs can be found in our paper [Hassani-Pak et al. 2016](http://www.sciencedirect.com/science/article/pii/S2212066116300308). Here we provide an overview of the steps involved in building KGs for new species. KGs can be created using the Ondex CLI (aka KnetBuilder). This guide will use Ondex CLI to build KGs and Ondex Desktop to inspect them. 
+The KnetMiner web application requires, as input, a genome-scale knowledge graph (KG). More background about the KnetMiner KGs can be found in our paper [Hassani-Pak et al. 2016](http://www.sciencedirect.com/science/article/pii/S2212066116300308). Here we provide an overview of the steps involved in building KGs for new species. KGs can be created using the Ondex CLI (aka KnetBuilder). This guide will use Ondex CLI to build KGs and Ondex Desktop to inspect them. 
 
 ## Software Requirements
  - Linux server with 32GB RAM or more
