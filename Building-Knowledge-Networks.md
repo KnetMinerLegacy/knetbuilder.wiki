@@ -2,7 +2,7 @@ The KnetMiner web application requires, as input, a genome-scale knowledge graph
 
 ## Software and Hardware Requirements
  - Linux server with 32GB RAM or more
- - JAVA 8
+ - JAVA 8 (Java 11 if you want use the snapshot/development version)
  - ondex-knet-builder v3.0 [download](https://knetminer.org/artifactory/repository/maven-releases/net/sourceforge/ondex/apps/ondex-mini/3.0/ondex-mini-3.0-packaged-distro.zip)
  - Ondex-Desktop [download](https://github.com/Rothamsted/ondex-knet-builder/wiki/Downloads)
 
@@ -94,7 +94,7 @@ PGSC0003DMT400092517| IPR025558| DUF4283| Domain of unknown function DUF4283
 PGSC0003DMT400092522| IPR009518| PSII_PsbX| Photosystem II PsbX
 PGSC0003DMT400092528| IPR003105| SRA_YDG| SRA-YDG
 
-Now Ondex has a generic parser for tabular files, called `tabParser2`, that can be configured via XML. The XML schema can be found [here](https://github.com/Rothamsted/knetbuilder/blob/master/ondex-knet-builder/modules/tab-parser-2/src/main/resources/tab_parser.xsd).
+Now Ondex has a generic parser for tabular files, called `tabParser2`, that can be configured via XML. The XML schema can be found [here](https://github.com/Rothamsted/knetbuilder/blob/master/ondex-knet-builder/modules/tab-parser-2/src/main/resources/tab_parser.xsd) ([human-readable version](https://htmlpreview.github.io/?https://raw.githubusercontent.com/Rothamsted/knetbuilder/master/ondex-knet-builder/modules/tab-parser-2/doc/tab_parser_doc/schemas/tab_parser_xsd/schema-overview.html)).
  
 The `tabParser2` configuration for the above protein-domain table could look like this:
 
