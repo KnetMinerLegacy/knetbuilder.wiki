@@ -1,7 +1,7 @@
 The KnetMiner web application requires, as input, a genome-scale knowledge graph (KG). More introductory background information about the KnetMiner KGs can be found in our paper [Hassani-Pak et al. 2016](http://www.sciencedirect.com/science/article/pii/S2212066116300308). Here we provide an overview of the steps involved in building KGs for new species. Knowledge Graphs can be created using the Ondex CLI (AKA KnetBuilder). This guide will use Ondex CLI to build KGs and the application called Ondex Desktop to inspect them. 
 
 ## Software and Hardware Requirements
- - Linux server with 32GB RAM or more
+ - Linux server with 24 GB RAM or more
  - JAVA 8 (Java 11 if you want use the snapshot/development version)
  - ondex-knet-builder v3.0 [download](https://knetminer.org/artifactory/repository/maven-releases/net/sourceforge/ondex/apps/ondex-mini/3.0/ondex-mini-3.0-packaged-distro.zip)
  - Ondex-Desktop [download](https://github.com/Rothamsted/ondex-knet-builder/wiki/Downloads)
