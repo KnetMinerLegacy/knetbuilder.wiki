@@ -15,7 +15,7 @@ We are going to use _Solanum tuberosum_ (potato) as an example organism.
  - Potato-Arabidopsis orthologs [download](http://plants.ensembl.org/biomart/martview?VIRTUALSCHEMANAME=plants_mart&ATTRIBUTES=stuberosum_eg_gene.default.homologs.ensembl_gene_id|stuberosum_eg_gene.default.homologs.ensembl_transcript_id|stuberosum_eg_gene.default.homologs.athaliana_eg_homolog_ensembl_peptide|stuberosum_eg_gene.default.homologs.athaliana_eg_homolog_orthology_type|stuberosum_eg_gene.default.homologs.athaliana_eg_homolog_perc_id|stuberosum_eg_gene.default.homologs.athaliana_eg_homolog_perc_id_r1&FILTERS=stuberosum_eg_gene.default.filters.with_athaliana_eg_homolog.only&VISIBLEPANEL=resultspanel)
  - Arabidopsis KG v45 [download](https://knetminer.com/tutorial/knetbuilder/arabidopsis_45.oxl) (not part of tutorial-data.zip)
 
-Download and unzip `ondex-knet-builder` which will create a top-level (root) folder called something like "ondex-mini". Now create a `tutorial-data` folder anywhere on your file system. You can download the individual datasets to the `tutorial-data` folder or download and unzip the [tutorial-data.zip](https://knetminer.com/tutorial/knetbuilder/tutorial-data.zip) data bundle (_Note:_Does not contain the arabidopsis-45.oxl which needs to be downloaded separately).
+Download and unzip `ondex-knet-builder` which will create a top-level (root) folder called something like "ondex-mini". Now create a `tutorial-data` folder anywhere on your file system. You can download the individual datasets to the `tutorial-data` folder or download and unzip the [tutorial-data.zip](https://knetminer.com/tutorial/knetbuilder/tutorial-data.zip) data bundle (_Note:_ Does not contain the arabidopsis-45.oxl which needs to be downloaded separately).
 
 ## Building networks from your data
 Ondex contains parsers (or importers) for a range of data formats including FASTA, GFF3, Tabular, UniProt-XML, Pubmed-XML, OWL etc. The role of an Ondex parser is to transform the raw data into the graph model using the standardized Ondex metadata. Here we describe how to build a core network of genes, proteins and domains for a particular organism.
@@ -233,7 +233,7 @@ The 'tabParser2' configuration for the above tabular file could look like this:
 	<concept id="protL">
 		<class>Protein</class>
 		<data-source>EnsemblCompara</data-source>
-		<accession data-source="ENSEMBL-PLANTS">
+		<accession data-source="TAIR">
 			<column index='1' />
 		</accession>
 	</concept>
@@ -241,8 +241,8 @@ The 'tabParser2' configuration for the above tabular file could look like this:
 	<concept id="protR">
 		<class>Protein</class>
 		<data-source>EnsemblCompara</data-source>
-		<accession data-source="TAIR">
-			<column index='2' />
+		<accession data-source="ENSEMBL-PLANTS">
+			<column index='6' />
 		</accession>
 	</concept>
 	
@@ -250,13 +250,13 @@ The 'tabParser2' configuration for the above tabular file could look like this:
 		<type>ortho</type>
 		<evidence>EnsemblCompara</evidence>
 		<attribute name="Homology_type" type="TEXT">
-			<column index='3' />
-		</attribute>
-		<attribute name="%Identity_Arabidopsis" type="NUMBER">
 			<column index='4' />
 		</attribute>
+		<attribute name="%Identity_Arabidopsis" type="NUMBER">
+			<column index='3' />
+		</attribute>
 		<attribute name="%Identity_Potato" type="NUMBER">
-			<column index='5' />
+			<column index='8' />
 		</attribute>
 	</relation>
 </parser>
