@@ -1,6 +1,6 @@
 The KnetMiner web application requires, as input, a genome-scale knowledge graph (KG). More background about the KnetMiner KGs can be found in our paper [Hassani-Pak et al. 2016](http://www.sciencedirect.com/science/article/pii/S2212066116300308). Here we provide an overview of the steps involved in building KGs for new species. KGs can be created using the Ondex CLI (aka KnetBuilder). This guide will use Ondex CLI to build KGs and Ondex Desktop to inspect them. 
 
-## Software Requirements
+## Software and Hardware Requirements
  - Linux server with 32GB RAM or more
  - JAVA 8
  - ondex-knet-builder v3.0 [download](https://knetminer.org/artifactory/repository/maven-releases/net/sourceforge/ondex/apps/ondex-mini/3.0/ondex-mini-3.0-packaged-distro.zip)
@@ -71,7 +71,7 @@ We are now going to create an Ondex workflow file (my_workflow.xml) that instruc
 
 To run the workflow go to the Ondex-CLI root folder and type:
 
-  `TODO: bash runme.sh tutorial-data/my_workflow.xml`
+  `bash runme.sh tutorial-data/my_workflow.xml`
 
 Once the workflow has completed, it should create a `kg_1.oxl` in the folder specified by the OXL Exporter. You can open this file in Ondex Desktop and it would look similar to the Figure below. Use the Ondex Metagraph and Legend for some useful information. _Check:_ Are the gene and protein numbers same as in the gff and fasta file? Are the gene and protein concepts connected via a relation? Search for certain gene names and check if gene/protein names are correct?
 
@@ -169,7 +169,7 @@ We are now going to create a new workflow (my_workflow_2.xml) with instructions 
 
 All we need to do again is to run Ondex-CLI with the above workflow:
 
-`TODO: bash runme.sh tutorial-data/my_workflow_2.xml`
+`bash runme.sh tutorial-data/my_workflow_2.xml`
 
 ## Homology to Arabidopsis KG
 
@@ -314,7 +314,7 @@ We are going to skip building an individual workflow for the compara data and in
 </Ondex>
 ```
 
-_NOTE_: Make sure the PC or server which runs the workflow has sufficient memory (15-20 GB RAM). The resulting network will be very large but it still can be opened in Ondex. Ondex won't be able to visualise the entire network but it can produce some useful information and provide simple search and filter tools for first-pass quality checks of the GSKN before deploying it in KnetMiner for further checks.
+_NOTE_: All data and config files used in this workflow are available in `tutorial-data`. Make sure the PC or server which runs the workflow has sufficient memory (32 GB RAM or more). The resulting network will be very large but it still can be opened in Ondex if enough memory is available. Ondex won't be able to visualise the entire network but it can produce some useful information and provide simple search and filter tools for first-pass quality checks of the knowledge graph before deploying it in KnetMiner for further checks.
 
 The final OXL (in this case named `tutorial-data/kg-final.oxl`) will be used in the KnetMiner server.
 
