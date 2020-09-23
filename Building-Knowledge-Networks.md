@@ -7,18 +7,19 @@ The KnetMiner web application requires, as input, a genome-scale knowledge graph
  - Ondex-Desktop [download](https://github.com/Rothamsted/ondex-knet-builder/wiki/Downloads)
 
 ## Data Requirements
+We are going to use _Solanum tuberosum_ (potato) as an example organism.
  - Potato [GFF3](ftp://ftp.ensemblgenomes.org/pub/plants/release-48/gff3/solanum_tuberosum/Solanum_tuberosum.SolTub_3.0.48.gff3.gz)
  - Potato peptide [FASTA](ftp://ftp.ensemblgenomes.org/pub/plants/release-48/fasta/solanum_tuberosum/pep/Solanum_tuberosum.SolTub_3.0.pep.all.fa.gz)
  - Potato gene-protein [mapping](http://plants.ensembl.org/biomart/martview?VIRTUALSCHEMANAME=plants_mart&ATTRIBUTES=stuberosum_eg_gene.default.feature_page.ensembl_gene_id|stuberosum_eg_gene.default.feature_page.ensembl_peptide_id&FILTERS=&VISIBLEPANEL=resultspanel)
  - Potato [protein domains](http://plants.ensembl.org/biomart/martview?VIRTUALSCHEMANAME=plants_mart&ATTRIBUTES=stuberosum_eg_gene.default.feature_page.ensembl_peptide_id|stuberosum_eg_gene.default.feature_page.interpro|stuberosum_eg_gene.default.feature_page.interpro_short_description|stuberosum_eg_gene.default.feature_page.interpro_description&FILTERS=stuberosum_eg_gene.default.filters.with_interpro.only&VISIBLEPANEL=resultspanel)
  - Potato-Arabidopsis [orthologs](http://plants.ensembl.org/biomart/martview?VIRTUALSCHEMANAME=plants_mart&ATTRIBUTES=stuberosum_eg_gene.default.homologs.ensembl_gene_id|stuberosum_eg_gene.default.homologs.ensembl_transcript_id|stuberosum_eg_gene.default.homologs.athaliana_eg_homolog_ensembl_peptide|stuberosum_eg_gene.default.homologs.athaliana_eg_homolog_orthology_type|stuberosum_eg_gene.default.homologs.athaliana_eg_homolog_perc_id|stuberosum_eg_gene.default.homologs.athaliana_eg_homolog_perc_id_r1&FILTERS=stuberosum_eg_gene.default.filters.with_athaliana_eg_homolog.only&VISIBLEPANEL=resultspanel)
- - Arabidopsis KG v42
+ - [Arabidopsis KG v42](https://rothamsted-my.sharepoint.com/:u:/g/personal/keywan_hassani-pak_rothamsted_ac_uk/ET73_crtOyVDuCbVquLTTFABGEnqK9N7r5RDYYExsz1lAg?e=3BWanX)
 
-Download the individual datasets to a `tutorial-data` folder or download all tutorial-data here(TODO: provide download link).
+Download [ondex-knet-builder](https://github.com/Rothamsted/ondex-knet-builder/wiki/Downloads) and create in its root a new `tutorial-data` folder. You can download the individual datasets to the `tutorial-data` folder or download the [tutorial-data.zip](https://rothamsted-my.sharepoint.com/:u:/g/personal/keywan_hassani-pak_rothamsted_ac_uk/EThTTWKK1c9LvrOpHt7aHIABE9r6H4ErZvYj_PAQu1QW6w?e=IMRhyo) bundle in one go.
 
-## Your Organism Data
+## Building networks from your data
+Ondex contains parsers (or importers) for a range of data formats including FASTA, GFF3, Tabular, UniProt-XML, Pubmed-XML, OWL etc. The role of an Ondex parser is to transform the raw data into the graph model using the standardized Ondex metadata. Here we describe how to build a core network of genes, proteins and domains for a particular organism.
 
-Ondex contains parsers (or importers) for a range of data formats including FASTA, GFF3, Tabular, UniProt-XML, Pubmed-XML, PSIMII, OBO, OWL etc. The role of an Ondex parser is to transform the raw data into the graph model using the standardized Ondex metadata. Here we describe how to build a core network of genes, proteins and domains for a particular organism. As an example organism, we are going to use _Solanum tuberosum_. So download [ondex-knet-builder](https://github.com/Rothamsted/ondex-knet-builder/wiki/Downloads) and copy the [tutorial_data](TODO) to the ROOT of your unzipped ondex-knet-builder folder.
 
 ### Gene-Protein
 
