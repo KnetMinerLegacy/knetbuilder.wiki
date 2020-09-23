@@ -94,7 +94,7 @@ PGSC0003DMT400092517| IPR025558| DUF4283| Domain of unknown function DUF4283
 PGSC0003DMT400092522| IPR009518| PSII_PsbX| Photosystem II PsbX
 PGSC0003DMT400092528| IPR003105| SRA_YDG| SRA-YDG
 
-Now Ondex has a generic parser for tabular files, called `tabParser2`, that can be configured via XML. The XML schema can be found [here](https://github.com/Rothamsted/ondex-knet-builder/blob/master/modules/tab-parser-2/src/main/resources/tab_parser.xsd).
+Now Ondex has a generic parser for tabular files, called `tabParser2`, that can be configured via XML. The XML schema can be found [here](https://github.com/Rothamsted/knetbuilder/blob/master/ondex-knet-builder/modules/tab-parser-2/src/main/resources/tab_parser.xsd).
  
 The `tabParser2` configuration for the above protein-domain table could look like this:
 
