@@ -13,9 +13,9 @@ We are going to use _Solanum tuberosum_ (potato) as an example organism.
  - Potato gene-protein mapping [download](http://plants.ensembl.org/biomart/martview?VIRTUALSCHEMANAME=plants_mart&ATTRIBUTES=stuberosum_eg_gene.default.feature_page.ensembl_gene_id|stuberosum_eg_gene.default.feature_page.ensembl_peptide_id&FILTERS=&VISIBLEPANEL=resultspanel) - Save as mart_export.txt or mapping.txt
  - Potato protein domains [download](http://plants.ensembl.org/biomart/martview?VIRTUALSCHEMANAME=plants_mart&ATTRIBUTES=stuberosum_eg_gene.default.feature_page.ensembl_peptide_id|stuberosum_eg_gene.default.feature_page.interpro|stuberosum_eg_gene.default.feature_page.interpro_short_description|stuberosum_eg_gene.default.feature_page.interpro_description&FILTERS=stuberosum_eg_gene.default.filters.with_interpro.only&VISIBLEPANEL=resultspanel)
  - Potato-Arabidopsis orthologs [download](http://plants.ensembl.org/biomart/martview?VIRTUALSCHEMANAME=plants_mart&ATTRIBUTES=stuberosum_eg_gene.default.homologs.ensembl_gene_id|stuberosum_eg_gene.default.homologs.ensembl_transcript_id|stuberosum_eg_gene.default.homologs.athaliana_eg_homolog_ensembl_peptide|stuberosum_eg_gene.default.homologs.athaliana_eg_homolog_orthology_type|stuberosum_eg_gene.default.homologs.athaliana_eg_homolog_perc_id|stuberosum_eg_gene.default.homologs.athaliana_eg_homolog_perc_id_r1&FILTERS=stuberosum_eg_gene.default.filters.with_athaliana_eg_homolog.only&VISIBLEPANEL=resultspanel)
- - Arabidopsis KG v42 [download](https://rothamsted-my.sharepoint.com/:u:/g/personal/keywan_hassani-pak_rothamsted_ac_uk/ET73_crtOyVDuCbVquLTTFABGEnqK9N7r5RDYYExsz1lAg?e=3BWanX)
+ - Arabidopsis KG v42 [download](https://knetminer.com/tutorial/knetbuilder/arabidopsis_45.oxl) (not part of tutorial-data.zip)
 
-Download and unzip [ondex-knet-builder](https://knetminer.org/artifactory/repository/maven-releases/net/sourceforge/ondex/apps/ondex-mini/3.0/ondex-mini-3.0-packaged-distro.zip) which will create a top-level (root) folder called something like "ondex-mini". Change to this folder and create a new sub-folder called `tutorial-data`. You can download the individual datasets to this `tutorial-data` folder or download the [tutorial-data.zip](https://rothamsted-my.sharepoint.com/:u:/g/personal/keywan_hassani-pak_rothamsted_ac_uk/EThTTWKK1c9LvrOpHt7aHIABE9r6H4ErZvYj_PAQu1QW6w?e=IMRhyo) bundle in one go and place it in the ondex-mini root folder.
+Download and unzip [ondex-knet-builder](https://knetminer.com/artifactory/repository/maven-releases/net/sourceforge/ondex/apps/ondex-mini/3.0/ondex-mini-3.0-packaged-distro.zip) which will create a top-level (root) folder called something like "ondex-mini". Change to this folder and create a new sub-folder called `tutorial-data`. You can download the individual datasets to this `tutorial-data` folder or download the [tutorial-data.zip](https://knetminer.com/tutorial/knetbuilder/tutorial-data.zip) bundle in one go and place it in the ondex-mini root folder.
 
 ## Building networks from your data
 Ondex contains parsers (or importers) for a range of data formats including FASTA, GFF3, Tabular, UniProt-XML, Pubmed-XML, OWL etc. The role of an Ondex parser is to transform the raw data into the graph model using the standardized Ondex metadata. Here we describe how to build a core network of genes, proteins and domains for a particular organism.
@@ -43,36 +43,45 @@ We are now going to create an Ondex workflow file (my_workflow.xml) that instruc
       <Arg name="GraphName">default</Arg>
       <Arg name="graphId">default</Arg>
     </Graph>
+    <!-- Gene-Protein -->
     <Parser name="fastagff">
-      <Arg name="GFF3 File">tutorial-data/gff3</Arg>
-      <Arg name="Fasta File">tutorial-data/pep.all.fa</Arg>
-      <Arg name="Mapping File">tutorial-data/mapping.txt</Arg>
-      <Arg name="TaxId">4113</Arg>
+      <Arg name="GFF3 File">${baseDir}/gff3</Arg>
+      <Arg name="Fasta File">${baseDir}/protein_fa</Arg>
+      <Arg name="Mapping File">${baseDir}/mapping.txt</Arg>
+      <Arg name="TaxId">4113</Arg>	<!-- Set to TAXID of your organism -->
       <Arg name="Accession">ENSEMBL-PLANTS</Arg>
       <Arg name="DataSource">ENSEMBL</Arg>
       <Arg name="Column of the genes">0</Arg>
       <Arg name="Column of the proteins">1</Arg>
       <Arg name="graphId">default</Arg>
     </Parser>
+
     <Export name="oxl">
       <Arg name="pretty">true</Arg>
       <Arg name="ExportIsolatedConcepts">true</Arg>
       <Arg name="GZip">true</Arg>
-      <Arg name="ExportFile">tutorial-data/kg_1.oxl</Arg>
+      <Arg name="ExportFile">${baseDir}/kg_1.oxl</Arg>
       <Arg name="graphId">default</Arg>
     </Export>
+
     <Export name="graphinfo">
-      <Arg name="ExportFile">tutorial-data/kg_1_stats.xml</Arg>
+      <Arg name="ExportFile">${baseDir}/kg_1_stats.xml</Arg>
       <Arg name="graphId">default</Arg>
     </Export>
   </Workflow>
 </Ondex>
 ```
 
-To run the workflow go to the Ondex-CLI root folder and type:
+To run the workflow, you need to load Java, go to the Ondex-CLI root folder and execute the `runme.sh`:
 
 ```bash
-bash runme.sh tutorial-data/my_workflow.xml`
+module load Java/1.8.0_192
+cd /home/data/knetminer/software/ondex-mini-3.0/
+export JAVA_TOOL_OPTIONS="-Xmx8G"
+echo $JAVA_TOOL_OPTIONS
+
+./runme.sh /home/data/knetminer/pub/tutorial-data/workflow.xml "baseDir=/home/data/knetminer/pub/tutorial-data/" 
+
 ```
 
 Once the workflow has completed, it should create a `kg_1.oxl` in the folder specified by the OXL Exporter. You can open this file in Ondex Desktop and it would look similar to the Figure below. Use the Ondex Metagraph and Legend for some useful information. _Check:_ Are the gene and protein numbers same as in the gff and fasta file? Are the gene and protein concepts connected via a relation? Search for certain gene names and check if gene/protein names are correct?
@@ -163,15 +172,15 @@ We are now going to create a new workflow (my_workflow_2.xml) with instructions 
       <Arg name="graphId">default</Arg>
     </Graph>
     <Parser name="tabParser2">
-      <Arg name="InputFile">tutorial-data/protein_domains.txt</Arg>
-      <Arg name="configFile">tutorial-data/protein_domain_config.xml</Arg>
+      <Arg name="InputFile">${baseDir}/protein_domains.txt</Arg>
+      <Arg name="configFile">${baseDir}/protein_domain_config.xml</Arg>
       <Arg name="graphId">default</Arg>
     </Parser>
     <Export name="oxl">
       <Arg name="pretty">true</Arg>
       <Arg name="ExportIsolatedConcepts">true</Arg>
       <Arg name="GZip">true</Arg>
-      <Arg name="ExportFile">tutorial-data/kg_2.oxl</Arg>
+      <Arg name="ExportFile">${baseDir}/kg_2.oxl</Arg>
       <Arg name="graphId">default</Arg>
     </Export>
   </Workflow>
@@ -180,7 +189,7 @@ We are now going to create a new workflow (my_workflow_2.xml) with instructions 
 
 All we need to do again is to run Ondex-CLI with the above workflow:
 
-`bash runme.sh tutorial-data/my_workflow_2.xml`
+`bash runme.sh /home/data/knetminer/pub/tutorial-data/my_workflow_2.xml "baseDir=/home/data/knetminer/pub/tutorial-data/" `
 
 ## Homology to Arabidopsis KG
 
@@ -267,10 +276,10 @@ We are going to skip building an individual workflow for the compara data and in
     
     <!-- Gene-Protein -->
     <Parser name="fastagff">
-      <Arg name="GFF3 File">tutorial-data/gff3</Arg>
-      <Arg name="Fasta File">tutorial-data/pep.all.fa</Arg>
-      <Arg name="Mapping File">tutorial-data/mapping.txt</Arg>
-      <Arg name="TaxId">4113</Arg>
+      <Arg name="GFF3 File">${baseDir}/gff3</Arg>
+      <Arg name="Fasta File">${baseDir}/protein_fa</Arg>
+      <Arg name="Mapping File">${baseDir}/mapping.txt</Arg>
+      <Arg name="TaxId">4113</Arg>	<!-- Set to TAXID of your organism -->
       <Arg name="Accession">ENSEMBL-PLANTS</Arg>
       <Arg name="DataSource">ENSEMBL</Arg>
       <Arg name="Column of the genes">0</Arg>
@@ -280,21 +289,21 @@ We are going to skip building an individual workflow for the compara data and in
 	
     <!-- Protein Domain -->
     <Parser name="tabParser2">
-      <Arg name="InputFile">tutorial-data/protein_domains.txt</Arg>
-      <Arg name="configFile">tutorial-data/protein_domain_config.xml</Arg>
+      <Arg name="InputFile">${baseDir}/protein_domains.txt</Arg>
+      <Arg name="configFile">${baseDir}/protein_domains_config.xml</Arg>
       <Arg name="graphId">default</Arg>
     </Parser>
 
     <!-- Homology -->
     <Parser name="tabParser2">
-      <Arg name="InputFile">tutorial-data/compara.txt</Arg>
-      <Arg name="configFile">tutorial-data/compara_config.xml</Arg>
+      <Arg name="InputFile">${baseDir}/compara.txt</Arg>
+      <Arg name="configFile">${baseDir}/compara_config.xml</Arg>
       <Arg name="graphId">default</Arg>
     </Parser>
 	
-    <!-- Arabidopsis knowledge network from Rothamsted -->
+    <!-- Arabidopsis KG from Rothamsted -->
     <Parser name="oxl">
-      <Arg name="InputFile">tutorial-data/ArabidopsisKG_201610.oxl</Arg>
+      <Arg name="InputFile">${baseDir}/arabidopsis_45.oxl</Arg>
       <Arg name="graphId">default</Arg>
     </Parser>
 	
@@ -306,6 +315,7 @@ We are going to skip building an individual workflow for the compara data and in
       <Arg name="graphId">default</Arg>
     </Mapping>
     
+	<!-- Collapsing -->
     <Transformer name="relationcollapser">
       <Arg name="CloneAttributes">true</Arg>
       <Arg name="CopyTagReferences">true</Arg>
@@ -313,19 +323,29 @@ We are going to skip building an individual workflow for the compara data and in
       <Arg name="RelationType">collapse_me</Arg>
     </Transformer>
 
-    <!-- Export knowledge network -->
+    <!-- Export knowledge graph -->
     <Export name="oxl">
       <Arg name="pretty">true</Arg>
       <Arg name="ExportIsolatedConcepts">true</Arg>
       <Arg name="GZip">true</Arg>
-      <Arg name="ExportFile">tutorial-data/kg-final.oxl</Arg>
+      <Arg name="ExportFile">${baseDir}/kg-final.oxl</Arg>
       <Arg name="graphId">default</Arg>
     </Export>
   </Workflow>
 </Ondex>
 ```
+Run the workflow like this
 
-_NOTE_: All data and config files used in this workflow are available in `tutorial-data`. Make sure the PC or server which runs the workflow has sufficient memory (32 GB RAM or more). The resulting network will be very large but it still can be opened in Ondex if enough memory is available. Ondex won't be able to visualise the entire network but it can produce some useful information and provide simple search and filter tools for first-pass quality checks of the knowledge graph before deploying it in KnetMiner for further checks.
+```bash
+module load Java/1.8.0_192
+export JAVA_TOOL_OPTIONS="-Xmx24G"
+echo $JAVA_TOOL_OPTIONS
+
+cd /home/data/knetminer/software/ondex-mini-3.0/
+./runme.sh /home/data/knetminer/pub/tutorial-data/workflow.xml "baseDir=/home/data/knetminer/pub/tutorial-data/" 
+```
+
+All data and config files used in this workflow are located in a `tutorial-data` folder and the path is provided via `baseDir=` to KnetBuilder (ondex-mini). To run this workflow you will require JAVA 8 and 24 GB RAM. The resulting knowledge graph will have over a million relationships but it still can be opened in Ondex if enough memory is available. Ondex won't be able to visualise the entire KG but it can produce some useful information and provide simple search and filter tools for first-pass quality checks of the knowledge graph before deploying it in KnetMiner for further checks.
 
 The final OXL (in this case named `tutorial-data/kg-final.oxl`) will be used in the KnetMiner server.
 
