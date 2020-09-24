@@ -10,8 +10,8 @@ The KnetMiner web application requires, as input, a genome-scale knowledge graph
 We are going to use _Solanum tuberosum_ (potato) as an example organism.
  - Potato GFF3 [download](ftp://ftp.ensemblgenomes.org/pub/plants/release-48/gff3/solanum_tuberosum/Solanum_tuberosum.SolTub_3.0.48.gff3.gz)
  - Potato peptide FASTA [download](ftp://ftp.ensemblgenomes.org/pub/plants/release-48/fasta/solanum_tuberosum/pep/Solanum_tuberosum.SolTub_3.0.pep.all.fa.gz)
- - Potato gene-protein mapping [download](http://plants.ensembl.org/biomart/martview?VIRTUALSCHEMANAME=plants_mart&ATTRIBUTES=stuberosum_eg_gene.default.feature_page.ensembl_gene_id|stuberosum_eg_gene.default.feature_page.ensembl_peptide_id&FILTERS=&VISIBLEPANEL=resultspanel) - Save as mart_export.txt or mapping.txt
- - Potato protein domains [download](http://plants.ensembl.org/biomart/martview?VIRTUALSCHEMANAME=plants_mart&ATTRIBUTES=stuberosum_eg_gene.default.feature_page.ensembl_peptide_id|stuberosum_eg_gene.default.feature_page.interpro|stuberosum_eg_gene.default.feature_page.interpro_short_description|stuberosum_eg_gene.default.feature_page.interpro_description&FILTERS=stuberosum_eg_gene.default.filters.with_interpro.only&VISIBLEPANEL=resultspanel)
+ - Potato gene-protein mapping [download](http://plants.ensembl.org/biomart/martview?VIRTUALSCHEMANAME=plants_mart&ATTRIBUTES=stuberosum_eg_gene.default.feature_page.ensembl_gene_id|stuberosum_eg_gene.default.feature_page.ensembl_peptide_id&FILTERS=&VISIBLEPANEL=resultspanel) - Save as mapping.txt
+ - Potato protein domains [download](http://plants.ensembl.org/biomart/martview?VIRTUALSCHEMANAME=plants_mart&ATTRIBUTES=stuberosum_eg_gene.default.feature_page.ensembl_peptide_id|stuberosum_eg_gene.default.feature_page.interpro|stuberosum_eg_gene.default.feature_page.interpro_short_description|stuberosum_eg_gene.default.feature_page.interpro_description&FILTERS=stuberosum_eg_gene.default.filters.with_interpro.only&VISIBLEPANEL=resultspanel) - Save as pep.all.fa
  - Potato-Arabidopsis orthologs [download](http://plants.ensembl.org/biomart/martview?VIRTUALSCHEMANAME=plants_mart&ATTRIBUTES=stuberosum_eg_gene.default.homologs.ensembl_gene_id|stuberosum_eg_gene.default.homologs.ensembl_transcript_id|stuberosum_eg_gene.default.homologs.athaliana_eg_homolog_ensembl_peptide|stuberosum_eg_gene.default.homologs.athaliana_eg_homolog_orthology_type|stuberosum_eg_gene.default.homologs.athaliana_eg_homolog_perc_id|stuberosum_eg_gene.default.homologs.athaliana_eg_homolog_perc_id_r1&FILTERS=stuberosum_eg_gene.default.filters.with_athaliana_eg_homolog.only&VISIBLEPANEL=resultspanel)
  - Arabidopsis KG v45 [download](https://knetminer.com/tutorial/knetbuilder/arabidopsis_45.oxl) (not part of tutorial-data.zip)
 
@@ -84,16 +84,16 @@ echo $JAVA_TOOL_OPTIONS
 
 ```
 
-**Note about memory**: most of datasets probably will require that you tell Java to use more memory (RAM) than the small default we usually set in the launching scripts above. In Bash, this can be done by running this, before running ondex-mini or Ondex Desktop:
+**Note about memory**: most of datasets probably will require that you tell Java to use more memory (RAM) than the small default we usually set in the launching scripts above. In Bash, this can be done by setting an environment variable by typing this command in your terminal before running either ondex-mini or Ondex Desktop:
 
 ```bash
 export JAVA_TOOL_OPTIONS="-Xmx8G"
 ```
 
-which allocates 8 Gb of RAM for Java (and hence, Ondex). Don't set this with more than 80% of the RAM you have in your system, since that could make it unstable and even crash. The instruction above is needed every time you start a new bash session (or once only, if you put it in your [Bash configuration file](https://www.gnu.org/software/bash/manual/html_node/Bash-Startup-Files.html)).
+This tells the Java runtime to allocate 8 Gb of RAM for Java (and hence, Ondex). Don't set this to more than 80% of the RAM you have in your computer, because that could make it unstable and even crash. The instruction above is needed every time you start a new bash session (or once only, if you put it in your [Bash configuration file](https://www.gnu.org/software/bash/manual/html_node/Bash-Startup-Files.html)).
 
 
-Once the workflow has completed, it should create a `kg_1.oxl` in the folder specified by the OXL Exporter. You can open this file in Ondex Desktop and it would look similar to the Figure below. Use the Ondex Metagraph and Legend for some useful information. _Check:_ Are the gene and protein numbers same as in the gff and fasta file? Are the gene and protein concepts connected via a relation? Search for certain gene names and check if gene/protein names are correct?
+Once the workflow has completed, it should create a new file named `kg_1.oxl` in the folder specified by the OXL Exporter. This file can be opened and viewed in Ondex Desktop and it should generate a graphic like that shown in the Figure below. One can use the Ondex Metagraph and Legend to explore options, browse some useful information and do basic data sanity checks. _Check:_ Are the gene and protein numbers same as in the gff and fasta file? Are the gene and protein concepts connected via a relation? Search for certain gene names and check if gene/protein names are correct?
 
 ![Ondex Metagraph and Legend](https://user-images.githubusercontent.com/5624714/27186069-2e37e446-51df-11e7-8ec4-128a227dae94.png)
 
@@ -114,7 +114,7 @@ PGSC0003DMT400092517| IPR025558| DUF4283| Domain of unknown function DUF4283
 PGSC0003DMT400092522| IPR009518| PSII_PsbX| Photosystem II PsbX
 PGSC0003DMT400092528| IPR003105| SRA_YDG| SRA-YDG
 
-Now Ondex has a generic parser for tabular files, called `tabParser2`, that can be configured via XML. The XML schema can be found [here](https://github.com/Rothamsted/knetbuilder/blob/master/ondex-knet-builder/modules/tab-parser-2/src/main/resources/tab_parser.xsd) ([human-readable version](https://htmlpreview.github.io/?https://raw.githubusercontent.com/Rothamsted/knetbuilder/master/ondex-knet-builder/modules/tab-parser-2/doc/tab_parser_doc/schemas/tab_parser_xsd/schema-overview.html)).
+Fortunately, Ondex has a flexible generic parser for tabular files, called `tabParser2`, that can be configured via XML. The XML schema can be found [here](https://github.com/Rothamsted/knetbuilder/blob/master/ondex-knet-builder/modules/tab-parser-2/src/main/resources/tab_parser.xsd) ([human-readable version](https://htmlpreview.github.io/?https://raw.githubusercontent.com/Rothamsted/knetbuilder/master/ondex-knet-builder/modules/tab-parser-2/doc/tab_parser_doc/schemas/tab_parser_xsd/schema-overview.html)).
  
 The `tabParser2` configuration for the above protein-domain table could look like this:
 
@@ -187,7 +187,7 @@ We are now going to create a new workflow (my_workflow_2.xml) with instructions 
 </Ondex>
 ```
 
-All we need to do again is to run Ondex-CLI with the above workflow:
+As before, we now run Ondex-CLI again with the above workflow:
 
 `bash runme.sh /home/data/knetminer/pub/tutorial-data/my_workflow_2.xml "baseDir=/home/data/knetminer/pub/tutorial-data/" `
 
