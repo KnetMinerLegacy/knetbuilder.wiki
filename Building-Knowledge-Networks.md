@@ -197,27 +197,19 @@ Our next goal is to connect our organisms data to a rich knowledge graph for Ara
 
 ### Ensembl Compara Data
 
-To download the Compara data we use Ensembl [BioMart](http://plants.ensembl.org/biomart/martview/) and choose "Solanum tuberosum". 
+Download the full [Ensembl homologies dataset] and filter rows that contain your species of interest (eg. solanum_tuberosum) and arabidopsis_thaliana.
 
-Click on "attributes", click on "Homologs", for now we'll get the homologs for _A. thaliana_. Under "Gene", unselect everything under "Gene Attributes" and select only "Protein stable ID". Then open "Orthologs" and select "Arabidopsis thaliana protein stable ID", "Homology type", "%id. target", "%id. query". 
+An example `compara.txt` file along with the matching tabParser2 `compara_config.xml` is provided in the tutorial-data.
 
-Then, scroll back up and click "Results" on the top left corner. You'll see a few example results, click on "Export all results to"'s "Go" button to get all results as a tab-delimited file. The header of that file should look something like this:
 
 ```
-Gene stable ID	Protein stable ID	Arabidopsis thaliana protein or transcript stable ID	Arabidopsis thaliana homology type	%id. target Arabidopsis thaliana gene identical to query gene	%id. query gene identical to target Arabidopsis thaliana gene
-PGSC0003DMG400042093	PGSC0003DMT400092522	AT2G06520.1	ortholog_one2many	59.1667	61.2069
-PGSC0003DMG400042126	PGSC0003DMT400092555	AT1G05120.2	ortholog_many2many	57.8512	7.99087
-PGSC0003DMG400042126	PGSC0003DMT400092555	AT1G02670.3	ortholog_many2many	44.6281	7.82609
-PGSC0003DMG400042168	PGSC0003DMT400092597	AT4G29530.1	ortholog_one2one	56	51.4286
+AT5G01150	AT5G01150.1	arabidopsis_thaliana	29.7405	ortholog_many2many	PGSC0003DMG400020332	PGSC0003DMT400052378	solanum_tuberosum	30.9129	NULL	NULL	NULL	0.00	0	181051656
+AT5G01160	AT5G01160.2	arabidopsis_thaliana	48.6111	ortholog_one2one	PGSC0003DMG402020324	PGSC0003DMT400052354	solanum_tuberosum	40.3226	NULL	NULL	NULL	81.34	1	145692276
+AT5G01170	AT5G01170.1	arabidopsis_thaliana	49.8239	ortholog_many2many	PGSC0003DMG400020347	PGSC0003DMT400052416	solanum_tuberosum	42.9439	NULL	NULL	NULL	0.00	0	173225540
 (etc.)
 ```
 
-Note lines with a potato protein but no Arabidopsis ortholog should be deleted:
-
-    awk '{if ( $3 != "") print}' your_file > compara.txt
-
-
-The 'tabParser2' configuration for the above tabular file could look like this:
+We want to transform this data into a (Protein)-[ortholog]->(Protein) graph with some properties added to the homology relationship. The 'tabParser2' configuration for the above tabular file looks like this:
 
 ```xml
 <?xml version = "1.0" encoding = "UTF-8" ?>
