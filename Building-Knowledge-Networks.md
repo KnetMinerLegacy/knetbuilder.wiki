@@ -197,10 +197,9 @@ Our next goal is to connect our organisms data to a rich knowledge graph for Ara
 
 ### Ensembl Compara Data
 
-Download the full [Ensembl homologies dataset] and filter rows that contain your species of interest (eg. solanum_tuberosum) and arabidopsis_thaliana.
+Download the full [Ensembl homologies dataset](ftp://ftp.ensemblgenomes.org/pub/pan_ensembl/release-48/tsv/ensembl-compara/homologies/Compara.101.protein_default.homologies.tsv.gz) and filter rows that contain your species of interest (eg. solanum_tuberosum) and arabidopsis_thaliana. Alternatively you can download smaller subsets using Ensembl BioMart.
 
 An example `compara.txt` file along with the matching tabParser2 `compara_config.xml` is provided in the tutorial-data.
-
 
 ```
 AT5G01150	AT5G01150.1	arabidopsis_thaliana	29.7405	ortholog_many2many	PGSC0003DMG400020332	PGSC0003DMT400052378	solanum_tuberosum	30.9129	NULL	NULL	NULL	0.00	0	181051656
@@ -209,7 +208,7 @@ AT5G01170	AT5G01170.1	arabidopsis_thaliana	49.8239	ortholog_many2many	PGSC0003DM
 (etc.)
 ```
 
-We want to transform this data into a (Protein)-[ortholog]->(Protein) graph with some properties added to the homology relationship. The 'tabParser2' configuration for the above tabular file looks like this:
+We want to transform this data into a (Protein)-[ortholog]->(Protein) graph with some properties added to the homology relationship. The 'tabParser2' configuration for the above tabular file would look like this:
 
 ```xml
 <?xml version = "1.0" encoding = "UTF-8" ?>
