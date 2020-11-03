@@ -233,7 +233,7 @@ The 'tabParser2' configuration for the above tabular file could look like this:
 	<concept id="protL">
 		<class>Protein</class>
 		<data-source>EnsemblCompara</data-source>
-		<accession data-source="ENSEMBL-PLANTS">
+		<accession data-source="TAIR">
 			<column index='1' />
 		</accession>
 	</concept>
@@ -241,8 +241,8 @@ The 'tabParser2' configuration for the above tabular file could look like this:
 	<concept id="protR">
 		<class>Protein</class>
 		<data-source>EnsemblCompara</data-source>
-		<accession data-source="TAIR">
-			<column index='2' />
+		<accession data-source="ENSEMBL-PLANTS">
+			<column index='6' />
 		</accession>
 	</concept>
 	
@@ -250,13 +250,13 @@ The 'tabParser2' configuration for the above tabular file could look like this:
 		<type>ortho</type>
 		<evidence>EnsemblCompara</evidence>
 		<attribute name="Homology_type" type="TEXT">
-			<column index='3' />
-		</attribute>
-		<attribute name="%Identity_1" type="NUMBER">
 			<column index='4' />
 		</attribute>
-		<attribute name="%Identity_2" type="NUMBER">
-			<column index='5' />
+		<attribute name="%Identity_Arabidopsis" type="NUMBER">
+			<column index='3' />
+		</attribute>
+		<attribute name="%Identity_Potato" type="NUMBER">
+			<column index='8' />
 		</attribute>
 	</relation>
 </parser>
