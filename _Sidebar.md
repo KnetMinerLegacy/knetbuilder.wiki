@@ -1,6 +1,6 @@
 ### Recent Plug-Ins
 [RDF Exporter](https://github.com/Rothamsted/knetbuilder/tree/master/ondex-knet-builder/modules/rdf-export-2)  
-[Neo4j Exporter](https://github.com/Rothamsted/knetbuilder/tree/master/ondex-knet-builder/modules/neo4j-export)
+[Neo4j Exporter](https://github.com/Rothamsted/knetbuilder/tree/master/ondex-knet-builder/modules/neo4j-export)  
 [New Tab/CSV Importer](https://github.com/Rothamsted/knetbuilder/tree/master/ondex-knet-builder/modules/tab-parser-2)
 
 ### Recent Related External Tools
