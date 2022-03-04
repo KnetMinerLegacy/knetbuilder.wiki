@@ -1,5 +1,12 @@
 The KnetMiner web application requires, as input, a genome-scale knowledge graph (KG). More introductory background information about the KnetMiner KGs can be found in our paper [Hassani-Pak et al. 2016](http://www.sciencedirect.com/science/article/pii/S2212066116300308). Here we provide an overview of the steps involved in building KGs for new species. Knowledge Graphs can be created using the Ondex CLI (AKA KnetBuilder). This guide will use Ondex CLI to build KGs and the application called Ondex Desktop to inspect them. 
 
+## Summary
+- [Software and Hardware Requirements](#software-and-hardware-requirements)
+- [Data Requirements](#data-requirements)
+- [Building networks from your data](#building-networks-from-your-data)
+- [Homology to Arabidopsis KG](#homology-to-arabidopsis-kg)
+- [Troubleshooting](#troubleshooting)
+
 ## Software and Hardware Requirements
  - Linux server with 24 GB RAM or more
  - JAVA 8 (Java 11 if you want use the snapshot/development version)
@@ -340,3 +347,19 @@ All data and config files used in this workflow are located in a `tutorial-data`
 
 The final OXL (in this case named `tutorial-data/kg-final.oxl`) will be used in the KnetMiner server.
 
+## Troubleshooting
+
+### Running KnetBuilder tools under Windows
+We don't support Windows for all of the tools available from, the KnetBuilder framework. A Linux or macOS system is recommended for such tools. If you are under Windows, the most straightforward way to do so is to use some virtual machine software, such as VirtualBox or VMWARE (or even to use Docker).  
+
+For the workflow tools and the desktop application, PowerShell scripts (`.ps1`) extension are available to launch these tools.  
+
+For other tools (eg, RDF exporter, KnetMiner initialiser), you might be able to run the available `.sh` scripts from systems like CygWin or WSL, however, that isn't supported.
+
+In particular, in CygWin:
+  * you might need to fix line ends for these scripts (eg, via [dos2unix](https://linux.die.net/man/1/dos2unix))
+  * You might need to change a `.sh` that launches Java to fix the CLASSPATH format it uses:
+    ```bash
+    # Add this in the script, after CLASSPATH has been set
+    export CLASSPATH="`cygpath --path --windows $CLASSPATH:$mydir:$mydir/lib/*`" 
+    ``
