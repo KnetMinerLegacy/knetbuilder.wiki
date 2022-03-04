@@ -362,4 +362,4 @@ In particular, in CygWin:
     ```bash
     # Add this in the script, after CLASSPATH has been set
     export CLASSPATH="`cygpath --path --windows $CLASSPATH:$mydir:$mydir/lib/*`" 
-    ``
+    ```
