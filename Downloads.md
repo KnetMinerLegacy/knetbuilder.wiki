@@ -6,7 +6,7 @@
 ## ONDEX Desktop Application
 
   * [Latest Stable Release](https://knetminer.org/artifactory/repository/maven-releases/net/sourceforge/ondex/apps/installer/5.0/installer-5.0-packaged-distro.zip) (requires Java 11)
-  * [Latest Dev Release](https://knetminer.org/artifactory/repository/maven-snapshots/net/sourceforge/ondex/apps/installer/5.0.1-SNAPSHOT/installer-5.0.1-20221014.101933-50-packaged-distro.zip) (requires Java 11)
+  * [Latest Dev Release](https://knetminer.org/artifactory/repository/maven-snapshots/net/sourceforge/ondex/apps/installer/5.0.1-SNAPSHOT/installer-5.0.1-20221014.102911-51-packaged-distro.zip) (requires Java 11)
   
   * [Older Releases](https://knetminer.org/artifactory/service/rest/repository/browse/maven-public/net/sourceforge/ondex/apps/installer/)
 
