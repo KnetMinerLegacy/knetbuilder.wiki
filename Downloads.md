@@ -5,7 +5,7 @@
 
 ## ONDEX Desktop Application
 
-  * [Latest Stable Release](https://knetminer.org/artifactory/repository/maven-releases/net/sourceforge/ondex/apps/installer/5.1/installer-5.1-packaged-distro.zip) (requires Java 11)
+  * [Latest Stable Release](https://knetminer.org/artifactory/repository/maven-releases/net/sourceforge/ondex/apps/installer/5.2/installer-5.2-packaged-distro.zip) (requires Java 11)
   * [Latest Dev Release](https://knetminer.org/artifactory/repository/maven-snapshots/net/sourceforge/ondex/apps/installer/5.1.1-SNAPSHOT/installer-5.1.1-20230302.101950-3-packaged-distro.zip) (requires Java 11)
   
   * [Older Releases](https://knetminer.org/artifactory/service/rest/repository/browse/maven-public/net/sourceforge/ondex/apps/installer/)
@@ -13,7 +13,7 @@
 
 ## ONDEX Mini (i.e., command line application)
 
-  * [Latest Stable Release](https://knetminer.org/artifactory/repository/maven-releases/net/sourceforge/ondex/apps/ondex-mini/5.1/ondex-mini-5.1-packaged-distro.zip) (requires Java 11)
+  * [Latest Stable Release](https://knetminer.org/artifactory/repository/maven-releases/net/sourceforge/ondex/apps/ondex-mini/5.2/ondex-mini-5.2-packaged-distro.zip) (requires Java 11)
   * [Latest Dev Release](https://knetminer.org/artifactory/repository/maven-snapshots/net/sourceforge/ondex/apps/ondex-mini/5.1.1-SNAPSHOT/ondex-mini-5.1.1-20230302.101950-3-packaged-distro.zip) (requires Java 11)
 
   * [Older Releases](https://knetminer.org/artifactory/service/rest/repository/browse/maven-public/net/sourceforge/ondex/apps/ondex-mini)
@@ -30,7 +30,7 @@ The zip includes data, configuration and example files.
 This is the command-line version for the OXL-to-RDF exporter, both the desktop application and the Mini have it embedded
 as a plugin.
  
-  * [Latest Stable Release](https://knetminer.org/artifactory/repository/maven-releases/net/sourceforge/ondex/modules/rdf-export-2-cli/5.1/rdf-export-2-cli-5.1.zip) (requires Java 11)
+  * [Latest Stable Release](https://knetminer.org/artifactory/repository/maven-releases/net/sourceforge/ondex/modules/rdf-export-2-cli/5.2/rdf-export-2-cli-5.2.zip) (requires Java 11)
   * [Latest Dev Release](https://knetminer.org/artifactory/repository/maven-snapshots/net/sourceforge/ondex/modules/rdf-export-2-cli/5.1.1-SNAPSHOT/rdf-export-2-cli-5.1.1-20230302.101950-4.zip) (requires Java 11)
  
   * [Older Releases](https://knetminer.org/artifactory/service/rest/repository/browse/maven-public/net/sourceforge/ondex/modules/rdf-export-2-cli)
